@@ -1,0 +1,38 @@
+.app-container {
+  background-color: #0f172a;
+  min-height: 100vh;
+}
+
+.dashboard-view {
+  position: relative;
+}
+
+.back-button {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(-5px);
+}
+
+.studio-back {
+  top: auto;
+  bottom: 1rem;
+  left: 1rem;
+  opacity: 0.6;
+}
+
+.studio-back:hover {
+  opacity: 1;
+}

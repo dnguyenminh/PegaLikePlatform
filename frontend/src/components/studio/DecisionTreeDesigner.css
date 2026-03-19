@@ -1,0 +1,91 @@
+.tree-designer-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: white;
+}
+
+.rule-type-badge.tree { background: rgba(167, 139, 250, 0.15); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.3); }
+
+.tree-content {
+    flex: 1;
+    padding: 3rem;
+    display: flex;
+    justify-content: center;
+    overflow-y: auto;
+    background: radial-gradient(circle at center, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+}
+
+.tree-visualizer {
+    width: 100%;
+    max-width: 1000px;
+    padding: 3rem;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+}
+
+.tree-node {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-left: 2rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.tree-node.root { border-left: none; padding-left: 0; }
+
+.condition {
+    background: rgba(15, 23, 42, 0.8);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    font-family: monospace;
+    font-weight: 700;
+    color: #818cf8;
+    width: fit-content;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.branch {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 1rem;
+}
+
+.result {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    width: fit-content;
+}
+
+.result.approved { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+.result.review { background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+.result.rejected { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+.btn-add-node {
+    margin-top: 2rem;
+    background: transparent;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    color: #64748b;
+    padding: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add-node:hover { background: rgba(255,255,255,0.05); color: white; border-color: white; }
+
+.tree-properties {
+    width: 300px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+}

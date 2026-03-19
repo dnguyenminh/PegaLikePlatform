@@ -1,0 +1,48 @@
+.blueprint-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.1), transparent);
+}
+
+.blueprint-header {
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.header-content h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem; }
+.header-content p { color: #64748b; font-size: 1.1rem; }
+
+.step-indicator { display: flex; gap: 1rem; }
+.indicator-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); transition: 0.3s; }
+.indicator-dot.active { background: #6366f1; box-shadow: 0 0 15px #6366f1; }
+.indicator-dot.done { background: #10b981; }
+
+.blueprint-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem; }
+
+.step-content { max-width: 800px; width: 100%; text-align: center; }
+.step-content h2 { font-size: 2rem; margin-bottom: 2rem; }
+
+.blueprint-input {
+    width: 100%;
+    min-height: 200px;
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    resize: none;
+}
+
+.proposal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.proposal-card { padding: 2rem; border-radius: 20px; text-align: left; }
+.proposal-card h3 { font-size: 0.8rem; color: #6366f1; text-transform: uppercase; margin-bottom: 1rem; }
+.proposal-card ul { list-style: none; padding: 0; }
+.proposal-card li { margin-bottom: 0.5rem; font-weight: 600; }
+
+.success-icon { font-size: 5rem; margin-bottom: 2rem; }
+.success p { color: #94a3b8; margin-bottom: 2rem; }

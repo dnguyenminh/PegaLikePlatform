@@ -1,0 +1,151 @@
+.decision-table-container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+}
+
+.type-tag.decision {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+.table-workspace {
+    padding: 2rem;
+    overflow: auto;
+    background: radial-gradient(circle at center, rgba(30, 41, 59, 0.2), transparent);
+}
+
+.decision-grid-wrapper {
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1px;
+    overflow: hidden;
+}
+
+.decision-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.decision-grid th, .decision-grid td {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0;
+}
+
+.col-group {
+    padding: 0.75rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+}
+
+.col-group.condition {
+    background: rgba(99, 102, 241, 0.1);
+    color: #a5b4fc;
+}
+
+.col-group.result {
+    background: rgba(16, 185, 129, 0.1);
+    color: #6ee7b7;
+}
+
+.row-num {
+    width: 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.02);
+    color: #64748b;
+    font-family: monospace;
+}
+
+.prop-header {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: left;
+    background: rgba(30, 41, 59, 0.6);
+}
+
+.prop-header .label {
+    font-weight: 600;
+    color: white;
+}
+
+.prop-header .property {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-family: monospace;
+}
+
+.prop-header .operator {
+    font-weight: 800;
+    color: #6366f1;
+}
+
+.editable-cell input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1rem;
+    color: white;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.editable-cell input:focus {
+    background: rgba(99, 102, 241, 0.1);
+    outline: none;
+}
+
+.actions-cell {
+    width: 50px;
+    text-align: center;
+}
+
+.row-action-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: opacity 0.2s;
+}
+
+.row-action-btn:hover {
+    opacity: 1;
+}
+
+.data-dictionary {
+    margin-top: 2rem;
+}
+
+.data-dictionary h5 {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.dict-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.dict-item {
+    background: rgba(15, 23, 42, 0.4);
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-family: monospace;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.dict-item:hover {
+    color: #6366f1;
+}
