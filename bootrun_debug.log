@@ -1,0 +1,462 @@
+> Task :clean
+> Task :pega-agentic:clean UP-TO-DATE
+> Task :pega-app:clearReports
+> Task :pega-app:clean UP-TO-DATE
+> Task :pega-case:cleanFrontend UP-TO-DATE
+> Task :pega-case:clean UP-TO-DATE
+> Task :pega-core:clean UP-TO-DATE
+> Task :pega-data:cleanFrontend UP-TO-DATE
+> Task :pega-data:clean UP-TO-DATE
+> Task :pega-decision:cleanFrontend UP-TO-DATE
+> Task :pega-decision:clean UP-TO-DATE
+> Task :pega-devops:clean UP-TO-DATE
+> Task :pega-e2e:clean UP-TO-DATE
+> Task :pega-integration:cleanFrontend UP-TO-DATE
+> Task :pega-integration:clean UP-TO-DATE
+> Task :pega-notification:clean UP-TO-DATE
+> Task :pega-reporting:cleanFrontend UP-TO-DATE
+> Task :pega-reporting:clean UP-TO-DATE
+> Task :pega-security:cleanFrontend UP-TO-DATE
+> Task :pega-security:clean UP-TO-DATE
+> Task :pega-sla:cleanFrontend UP-TO-DATE
+> Task :pega-sla:clean UP-TO-DATE
+> Task :pega-ui:cleanFrontend UP-TO-DATE
+> Task :pega-ui:clean UP-TO-DATE
+> Task :pega-workflow:cleanFrontend UP-TO-DATE
+> Task :pega-workflow:clean UP-TO-DATE
+
+> Task :pega-core:compileJava
+Note: Some input files use preview features of Java SE 21.
+Note: Recompile with -Xlint:preview for details.
+
+> Task :pega-core:processResources
+> Task :pega-core:classes
+> Task :pega-core:jar
+
+> Task :pega-agentic:compileJava
+Note: C:\projects\kotlin\PegaLikePlatform\pega-agentic\src\main\java\vn\com\fecredit\bpm\agentic\service\AgenticFabric.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :pega-agentic:processResources
+> Task :pega-agentic:classes
+> Task :pega-agentic:jar
+
+> Task :pega-case:compileJava
+Note: C:\projects\kotlin\PegaLikePlatform\pega-case\src\main\java\vn\com\fecredit\bpm\case_\service\CaseServiceImpl.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :pega-case:installFrontend UP-TO-DATE
+
+> Task :pega-case:buildFrontend
+
+> @bpm/case-ui@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+"default" and "useEffect" are imported from external module "react" but never used in "src/routes.jsx", "src/CaseApp.jsx", "src/pages/CaseTypeListPage.jsx", "src/components/DataModelTab.jsx", "src/components/WorkflowTab.jsx", "src/components/SettingsTab.jsx", "src/components/ViewsTab.jsx", "src/components/ContextPanel.jsx" and "src/pages/CaseTypeDesignerPage.jsx".
+[32m✓[39m 10 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36mcase-module.js                    [39m[1m[2m 0.82 kB[22m[1m[22m[2m │ gzip: 0.46 kB[22m
+[2mdist/[22m[36mCaseTypeListPage-_jaNTh5n.js      [39m[1m[2m 3.64 kB[22m[1m[22m[2m │ gzip: 1.27 kB[22m
+[2mdist/[22m[36mCaseTypeDesignerPage-CTBaU6tN.js  [39m[1m[2m39.65 kB[22m[1m[22m[2m │ gzip: 7.63 kB[22m
+[32m✓ built in 307ms[39m
+
+> Task :pega-case:copyFrontendToResources
+> Task :pega-case:processResources
+> Task :pega-case:classes
+> Task :pega-case:jar
+
+> Task :pega-data:compileJava
+Note: C:\projects\kotlin\PegaLikePlatform\pega-data\src\main\java\vn\com\fecredit\bpm\data\engine\DataEngine.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :pega-data:installFrontend UP-TO-DATE
+
+> Task :pega-data:buildFrontend
+
+> @bpm/data-ui@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+"default" is imported from external module "react" but never used in "src/routes.jsx".
+[32m✓[39m 8 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36mdata-module.js                         [39m[1m[2m 1.06 kB[22m[1m[22m[2m │ gzip: 0.52 kB[22m
+[2mdist/[22m[36mDataHomePage-DEdqccgU.js               [39m[1m[2m 2.35 kB[22m[1m[22m[2m │ gzip: 1.02 kB[22m
+[2mdist/[22m[36mDataPageDesignerPage-D58dQKrU.js       [39m[1m[2m 6.30 kB[22m[1m[22m[2m │ gzip: 1.54 kB[22m
+[2mdist/[22m[36mDataTransformDesignerPage-CPBgAk1R.js  [39m[1m[2m 7.92 kB[22m[1m[22m[2m │ gzip: 2.20 kB[22m
+[2mdist/[22m[36mClassInventoryPage-cBwqwLA4.js         [39m[1m[2m14.79 kB[22m[1m[22m[2m │ gzip: 4.16 kB[22m
+[32m✓ built in 262ms[39m
+
+> Task :pega-data:copyFrontendToResources
+> Task :pega-data:processResources
+> Task :pega-data:classes
+> Task :pega-data:jar
+> Task :pega-decision:compileJava
+> Task :pega-decision:installFrontend UP-TO-DATE
+
+> Task :pega-decision:buildFrontend
+
+> @bpm/decision-ui@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 8 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36mdecisionApi-DB0m6cje.js        [39m[1m[2m 1.00 kB[22m[1m[22m[2m │ gzip: 0.50 kB[22m
+[2mdist/[22m[36mdecision-module.js             [39m[1m[2m 1.32 kB[22m[1m[22m[2m │ gzip: 0.58 kB[22m
+[2mdist/[22m[36mRulesHomePage-CypGbu_Y.js      [39m[1m[2m 1.95 kB[22m[1m[22m[2m │ gzip: 0.91 kB[22m
+[2mdist/[22m[36mDecisionTreePage-L-H8KIDf.js   [39m[1m[2m 9.79 kB[22m[1m[22m[2m │ gzip: 2.64 kB[22m
+[2mdist/[22m[36mWhenRulePage-CtQuh7Qb.js       [39m[1m[2m 9.99 kB[22m[1m[22m[2m │ gzip: 2.94 kB[22m
+[2mdist/[22m[36mDecisionTablePage-CfCGbhlb.js  [39m[1m[2m13.00 kB[22m[1m[22m[2m │ gzip: 3.34 kB[22m
+[32m✓ built in 302ms[39m
+
+> Task :pega-decision:copyFrontendToResources
+> Task :pega-decision:processResources
+> Task :pega-decision:classes
+> Task :pega-decision:jar
+
+> Task :pega-devops:compileJava
+Note: C:\projects\kotlin\PegaLikePlatform\pega-devops\src\main\java\vn\com\fecredit\bpm\devops\service\ImportExportServiceImpl.java uses preview features of Java SE 21.
+Note: Recompile with -Xlint:preview for details.
+
+> Task :pega-devops:processResources
+> Task :pega-devops:classes
+> Task :pega-devops:jar
+
+> Task :pega-integration:compileJava
+Note: C:\projects\kotlin\PegaLikePlatform\pega-integration\src\main\java\vn\com\fecredit\bpm\integration\service\MappingParsingServiceImpl.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :pega-integration:installFrontend UP-TO-DATE
+
+> Task :pega-integration:buildFrontend
+
+> @bpm/integration-ui@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+"default" is imported from external module "react" but never used in "src/routes.jsx".
+[32m✓[39m 8 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36mintegrationApi-CNHSOrk3.js       [39m[1m[2m0.73 kB[22m[1m[22m[2m │ gzip: 0.43 kB[22m
+[2mdist/[22m[36mintegration-module.js            [39m[1m[2m1.17 kB[22m[1m[22m[2m │ gzip: 0.53 kB[22m
+[2mdist/[22m[36mConnectorDetailPage-CJDXnQ2g.js  [39m[1m[2m3.00 kB[22m[1m[22m[2m │ gzip: 1.22 kB[22m
+[2mdist/[22m[36mConnectorListPage-D0sK-hOL.js    [39m[1m[2m3.28 kB[22m[1m[22m[2m │ gzip: 1.24 kB[22m
+[2mdist/[22m[36mConnectorTestPage-C_lcdkyt.js    [39m[1m[2m3.41 kB[22m[1m[22m[2m │ gzip: 1.27 kB[22m
+[2mdist/[22m[36mConnectorWizardPage-B5pbM_Nl.js  [39m[1m[2m5.34 kB[22m[1m[22m[2m │ gzip: 1.66 kB[22m
+[32m✓ built in 228ms[39m
+
+> Task :pega-integration:copyFrontendToResources
+> Task :pega-integration:processResources
+> Task :pega-integration:classes
+> Task :pega-integration:jar
+
+> Task :pega-notification:compileJava
+
+Note: C:\projects\kotlin\PegaLikePlatform\pega-notification\src\main\java\vn\com\fecredit\bpm\notification\service\CorrespondenceServiceImpl.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+> Task :pega-notification:processResources
+> Task :pega-notification:classes
+> Task :pega-notification:jar
+> Task :pega-sla:compileJava
+> Task :pega-sla:installFrontend UP-TO-DATE
+
+> Task :pega-sla:buildFrontend
+
+> @bpm/sla-ui@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+"default" is imported from external module "react" but never used in "src/routes.jsx".
+[32m✓[39m 6 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36msla-module.js                [39m[1m[2m0.85 kB[22m[1m[22m[2m │ gzip: 0.47 kB[22m
+[2mdist/[22m[36mSLAListPage-Deza6aov.js      [39m[1m[2m3.48 kB[22m[1m[22m[2m │ gzip: 1.45 kB[22m
+[2mdist/[22m[36mSLADesignerPage-DR8Igw1n.js  [39m[1m[2m6.61 kB[22m[1m[22m[2m │ gzip: 1.84 kB[22m
+[32m✓ built in 177ms[39m
+
+> Task :pega-sla:copyFrontendToResources
+> Task :pega-sla:processResources
+> Task :pega-sla:classes
+> Task :pega-sla:jar
+
+> Task :pega-reporting:compileJava
+Note: C:\projects\kotlin\PegaLikePlatform\pega-reporting\src\main\java\vn\com\fecredit\bpm\reporting\service\ReportDefinitionServiceImpl.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: C:\projects\kotlin\PegaLikePlatform\pega-reporting\src\main\java\vn\com\fecredit\bpm\reporting\service\ReportService.java uses preview features of Java SE 21.
+Note: Recompile with -Xlint:preview for details.
+
+> Task :pega-reporting:installFrontend UP-TO-DATE
+
+> Task :pega-reporting:buildFrontend
+
+> @bpm/reporting-ui@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+"default" is imported from external module "react" but never used in "src/routes.jsx".
+[32m✓[39m 6 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36mreporting-module.js             [39m[1m[2m0.88 kB[22m[1m[22m[2m │ gzip: 0.48 kB[22m
+[2mdist/[22m[36mReportListPage-Diw68iXd.js      [39m[1m[2m3.13 kB[22m[1m[22m[2m │ gzip: 1.44 kB[22m
+[2mdist/[22m[36mReportDesignerPage-DOUPsZBm.js  [39m[1m[2m7.28 kB[22m[1m[22m[2m │ gzip: 1.80 kB[22m
+[32m✓ built in 190ms[39m
+
+> Task :pega-reporting:copyFrontendToResources
+> Task :pega-reporting:processResources
+> Task :pega-reporting:classes
+> Task :pega-reporting:jar
+
+> Task :pega-security:compileJava
+C:\projects\kotlin\PegaLikePlatform\pega-security\src\main\java\vn\com\fecredit\bpm\security\domain\Operator.java:27: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+    private boolean isActive = true;
+                    ^
+Note: C:\projects\kotlin\PegaLikePlatform\pega-security\src\main\java\vn\com\fecredit\bpm\security\service\SSOProfileService.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: C:\projects\kotlin\PegaLikePlatform\pega-security\src\main\java\vn\com\fecredit\bpm\security\domain\sso\SSOProfile.java uses preview features of Java SE 21.
+Note: Recompile with -Xlint:preview for details.
+1 warning
+
+> Task :pega-security:installFrontend UP-TO-DATE
+
+> Task :pega-security:buildFrontend
+
+> @bpm/security-ui@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+"default" is imported from external module "react" but never used in "src/routes.jsx".
+[32m✓[39m 6 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36msecurity-module.js                [39m[1m[2m1.03 kB[22m[1m[22m[2m │ gzip: 0.52 kB[22m
+[2mdist/[22m[36mSecurityHomePage-DR2Vuouu.js      [39m[1m[2m1.56 kB[22m[1m[22m[2m │ gzip: 0.74 kB[22m
+[2mdist/[22m[36mPrivilegeEditorPage-BXdtab_8.js   [39m[1m[2m3.14 kB[22m[1m[22m[2m │ gzip: 1.15 kB[22m
+[2mdist/[22m[36mAccessRoleEditorPage-CWopYs7J.js  [39m[1m[2m3.49 kB[22m[1m[22m[2m │ gzip: 1.31 kB[22m
+[32m✓ built in 221ms[39m
+
+> Task :pega-security:copyFrontendToResources
+> Task :pega-security:processResources
+> Task :pega-security:classes
+> Task :pega-security:jar
+> Task :pega-ui:compileJava
+> Task :pega-ui:installFrontend UP-TO-DATE
+
+> Task :pega-ui:buildFrontend
+
+> @bpm/ui-studio@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 30 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[35mui-module.css                       [39m[1m[2m16.61 kB[22m[1m[22m[2m │ gzip: 3.85 kB[22m
+[2mdist/[22m[36mClassInventory-C0Yh_n29.js          [39m[1m[2m 0.22 kB[22m[1m[22m[2m │ gzip: 0.19 kB[22m
+[2mdist/[22m[36mActivityDesigner-FNWxvcOj.js        [39m[1m[2m 0.23 kB[22m[1m[22m[2m │ gzip: 0.20 kB[22m
+[2mdist/[22m[36mSLADesigner-Bv1e2eyd.js             [39m[1m[2m 0.23 kB[22m[1m[22m[2m │ gzip: 0.20 kB[22m
+[2mdist/[22m[36mDataTransformDesigner-BAOvd84l.js   [39m[1m[2m 0.24 kB[22m[1m[22m[2m │ gzip: 0.20 kB[22m
+[2mdist/[22m[36mDecisionTreeDesigner-Xu8BhEe6.js    [39m[1m[2m 2.70 kB[22m[1m[22m[2m │ gzip: 0.68 kB[22m
+[2mdist/[22m[36mPredictiveAnalyticsOps-JYl01Oto.js  [39m[1m[2m 3.23 kB[22m[1m[22m[2m │ gzip: 0.80 kB[22m
+[2mdist/[22m[36mGenAIBlueprint-BRnWhVtd.js          [39m[1m[2m 3.55 kB[22m[1m[22m[2m │ gzip: 0.99 kB[22m
+[2mdist/[22m[36mui-module.js                        [39m[1m[2m 3.92 kB[22m[1m[22m[2m │ gzip: 1.16 kB[22m
+[2mdist/[22m[36mRuleDesignerShell-D5bNn1EN.js       [39m[1m[2m 5.40 kB[22m[1m[22m[2m │ gzip: 1.90 kB[22m
+[2mdist/[22m[36mIntegrationHub-aVSwriva.js          [39m[1m[2m 6.59 kB[22m[1m[22m[2m │ gzip: 1.37 kB[22m
+[2mdist/[22m[36mDecisionTableDesigner-b7Lof-nP.js   [39m[1m[2m 6.65 kB[22m[1m[22m[2m │ gzip: 1.73 kB[22m
+[2mdist/[22m[36mSecurityDesigner-BqmKwOmF.js        [39m[1m[2m 6.95 kB[22m[1m[22m[2m │ gzip: 1.55 kB[22m
+[2mdist/[22m[36mAdminConsole-BhQO3p9p.js            [39m[1m[2m 8.79 kB[22m[1m[22m[2m │ gzip: 1.80 kB[22m
+[2mdist/[22m[36mUISectionDesigner-KfH0bQVd.js       [39m[1m[2m 8.91 kB[22m[1m[22m[2m │ gzip: 2.10 kB[22m
+[2mdist/[22m[36mFlowDesigner-B3pctE9D.js            [39m[1m[2m10.12 kB[22m[1m[22m[2m │ gzip: 2.57 kB[22m
+[2mdist/[22m[36mGenericRuleDesigner-CfNF3_KD.js     [39m[1m[2m15.45 kB[22m[1m[22m[2m │ gzip: 4.17 kB[22m
+[2mdist/[22m[36mReportDesigner-CFPt_-aL.js          [39m[1m[2m16.72 kB[22m[1m[22m[2m │ gzip: 3.65 kB[22m
+[32m✓ built in 398ms[39m
+
+> Task :pega-ui:copyFrontendToResources
+> Task :pega-ui:processResources
+> Task :pega-ui:classes
+> Task :pega-ui:jar
+
+> Task :pega-workflow:compileJava
+Note: C:\projects\kotlin\PegaLikePlatform\pega-workflow\src\main\java\vn\com\fecredit\bpm\workflow\service\FlowValidator.java uses preview features of Java SE 21.
+Note: Recompile with -Xlint:preview for details.
+
+> Task :pega-workflow:installFrontend UP-TO-DATE
+
+> Task :pega-workflow:buildFrontend
+
+> @bpm/workflow-ui@1.0.0 build
+> vite build
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 10 modules transformed.
+rendering chunks...
+computing gzip size...
+"default" is imported from external module "react" but never used in "src/routes.jsx".
+[2mdist/[22m[36mworkflowApi-C-6KwNZ2.js       [39m[1m[2m 0.83 kB[22m[1m[22m[2m │ gzip: 0.46 kB[22m
+[2mdist/[22m[36mworkflow-module.js            [39m[1m[2m 1.00 kB[22m[1m[22m[2m │ gzip: 0.51 kB[22m
+[2mdist/[22m[36mFlowInstancePage-C7UqYprl.js  [39m[1m[2m 2.25 kB[22m[1m[22m[2m │ gzip: 1.03 kB[22m
+[2mdist/[22m[36mFlowListPage-DEvJZls8.js      [39m[1m[2m 2.61 kB[22m[1m[22m[2m │ gzip: 1.07 kB[22m
+[2mdist/[22m[36mFlowDesignerPage-C4Vt6Zqx.js  [39m[1m[2m22.01 kB[22m[1m[22m[2m │ gzip: 6.03 kB[22m
+[32m✓ built in 249ms[39m
+
+> Task :pega-workflow:copyFrontendToResources
+> Task :pega-workflow:processResources
+> Task :pega-workflow:classes
+> Task :pega-workflow:jar
+
+> Task :pega-app:compileJava
+C:\projects\kotlin\PegaLikePlatform\pega-app\src\main\java\vn\com\fecredit\bpm\app\config\TestSecurityConfig.java:18: warning: [removal] csrf() in HttpSecurity has been deprecated and marked for removal
+            .csrf().disable()
+            ^
+1 warning
+
+> Task :pega-app:installShellFrontend UP-TO-DATE
+> Task :pega-app:buildShellFrontend UP-TO-DATE
+> Task :pega-app:processResources
+> Task :pega-app:classes
+> Task :pega-app:resolveMainClassName
+
+> Task :pega-app:bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-03-27T04:39:33.723+07:00  INFO 16584 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : Starting PegaBpmBackendApplication using Java 21.0.9 with PID 16584 (C:\projects\kotlin\PegaLikePlatform\pega-app\build\classes\java\main started by ASUS in C:\projects\kotlin\PegaLikePlatform\pega-app)
+2026-03-27T04:39:33.727+07:00 DEBUG 16584 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : Running with Spring Boot v3.5.0, Spring v6.2.7
+2026-03-27T04:39:33.728+07:00  INFO 16584 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : The following 1 profile is active: "dev"
+2026-03-27T04:39:35.368+07:00  INFO 16584 --- [bpm-platform] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-27T04:39:35.675+07:00  INFO 16584 --- [bpm-platform] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 294 ms. Found 53 JPA repository interfaces.
+2026-03-27T04:39:38.561+07:00  INFO 16584 --- [bpm-platform] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-27T04:39:38.582+07:00  INFO 16584 --- [bpm-platform] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-27T04:39:38.583+07:00  INFO 16584 --- [bpm-platform] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-03-27T04:39:38.696+07:00  INFO 16584 --- [bpm-platform] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-27T04:39:38.697+07:00  INFO 16584 --- [bpm-platform] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4870 ms
+2026-03-27T04:39:39.285+07:00 DEBUG 16584 --- [bpm-platform] [           main] v.c.f.b.a.c.TestFriendlyResponseFilter   : Filter 'testFriendlyResponseFilter' configured for use
+2026-03-27T04:39:39.288+07:00 DEBUG 16584 --- [bpm-platform] [           main] v.c.f.b.a.s.TenantResolutionFilter       : Filter 'tenantResolutionFilter' configured for use
+2026-03-27T04:39:39.588+07:00  INFO 16584 --- [bpm-platform] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-27T04:39:39.676+07:00  INFO 16584 --- [bpm-platform] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-03-27T04:39:39.733+07:00  INFO 16584 --- [bpm-platform] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-27T04:39:39.925+07:00  INFO 16584 --- [bpm-platform] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-27T04:39:40.188+07:00  INFO 16584 --- [bpm-platform] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:antigravity_bpm_dev user=SA
+2026-03-27T04:39:40.192+07:00  INFO 16584 --- [bpm-platform] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-27T04:39:40.240+07:00  WARN 16584 --- [bpm-platform] [           main] org.hibernate.dialect.Dialect            : HHH000511: The 2.3.232 version for [org.hibernate.dialect.PostgreSQLDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 12.0.0. Check the community dialects project for available legacy versions.
+2026-03-27T04:39:40.251+07:00  WARN 16584 --- [bpm-platform] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-27T04:39:40.285+07:00  INFO 16584 --- [bpm-platform] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-27T04:39:40.644+07:00  INFO 16584 --- [bpm-platform] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-27T04:39:40.676+07:00 DEBUG 16584 --- [bpm-platform] [           main] o.h.t.d.sql.spi.DdlTypeRegistry          : addDescriptor(2003, org.hibernate.type.descriptor.sql.internal.ArrayDdlTypeImpl@261c5d1f) replaced previous registration(org.hibernate.type.descriptor.sql.internal.ArrayDdlTypeImpl@570089c4)
+2026-03-27T04:39:40.676+07:00 DEBUG 16584 --- [bpm-platform] [           main] o.h.t.d.sql.spi.DdlTypeRegistry          : addDescriptor(6, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@409df37d) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@2ab1c7a9)
+2026-03-27T04:39:41.089+07:00 ERROR 16584 --- [bpm-platform] [           main] j.LocalContainerEntityManagerFactoryBean : Failed to initialize JPA EntityManagerFactory: Table [flow_instances] contains physical column name [case_id] referred to by multiple logical column names: [caseId], [case_id]
+2026-03-27T04:39:41.090+07:00  WARN 16584 --- [bpm-platform] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Table [flow_instances] contains physical column name [case_id] referred to by multiple logical column names: [caseId], [case_id]
+2026-03-27T04:39:41.092+07:00  INFO 16584 --- [bpm-platform] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-27T04:39:41.096+07:00  INFO 16584 --- [bpm-platform] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-27T04:39:41.104+07:00  INFO 16584 --- [bpm-platform] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-03-27T04:39:41.134+07:00  INFO 16584 --- [bpm-platform] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-03-27T04:39:41.166+07:00 ERROR 16584 --- [bpm-platform] [           main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Table [flow_instances] contains physical column name [case_id] referred to by multiple logical column names: [caseId], [case_id]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1826) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:753) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar:3.5.0]
+	at vn.com.fecredit.bpm.app.PegaBpmBackendApplication.main(PegaBpmBackendApplication.java:18) ~[main/:na]
+Caused by: org.hibernate.DuplicateMappingException: Table [flow_instances] contains physical column name [case_id] referred to by multiple logical column names: [caseId], [case_id]
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl$TableColumnNameBinding.bindPhysicalToLogical(InFlightMetadataCollectorImpl.java:1135) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl$TableColumnNameBinding.addBinding(InFlightMetadataCollectorImpl.java:1104) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.addColumnNameBinding(InFlightMetadataCollectorImpl.java:1174) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.addColumnNameBinding(InFlightMetadataCollectorImpl.java:1155) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.AnnotatedColumn.addColumnBinding(AnnotatedColumn.java:479) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.AnnotatedColumn.linkWithValue(AnnotatedColumn.java:445) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.BasicValueBinder.linkWithValue(BasicValueBinder.java:1296) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.BasicValueBinder.make(BasicValueBinder.java:1258) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.PropertyBinder.makePropertyAndValue(PropertyBinder.java:280) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.PropertyBinder.makePropertyValueAndBind(PropertyBinder.java:311) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.PropertyBinder.createBasicBinder(PropertyBinder.java:1251) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.PropertyBinder.bindBasic(PropertyBinder.java:1141) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.PropertyBinder.bindProperty(PropertyBinder.java:913) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.PropertyBinder.buildProperty(PropertyBinder.java:811) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.PropertyBinder.processElementAnnotations(PropertyBinder.java:732) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.EntityBinder.processIdPropertiesIfNotAlready(EntityBinder.java:1088) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.EntityBinder.handleIdentifier(EntityBinder.java:419) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.EntityBinder.bindEntityClass(EntityBinder.java:251) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.internal.AnnotationBinder.bindClass(AnnotationBinder.java:404) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.source.internal.annotations.AnnotationMetadataSourceProcessorImpl.processEntityHierarchies(AnnotationMetadataSourceProcessorImpl.java:266) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess$1.processEntityHierarchies(MetadataBuildingProcess.java:281) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:324) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1442) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1513) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.7.jar:6.2.7]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390) ~[spring-orm-6.2.7.jar:6.2.7]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.7.jar:6.2.7]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.7.jar:6.2.7]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366) ~[spring-orm-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822) ~[spring-beans-6.2.7.jar:6.2.7]
+	... 15 common frames omitted
+
+
+> Task :pega-app:bootRun FAILED
+
+
+FAILURE: Build failed with an exception.
+[Incubating] Problems report is available at: file:///C:/projects/kotlin/PegaLikePlatform/build/reports/problems/problems-report.html
+
+* What went wrong:
+Execution failed for task ':pega-app:bootRun'.
+> Process 'command 'C:\Users\ASUS\scoop\apps\corretto21-jdk\current\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 28s
+98 actionable tasks: 63 executed, 35 up-to-date

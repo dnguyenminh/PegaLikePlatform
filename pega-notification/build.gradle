@@ -3,5 +3,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.apache.commons:commons-text:1.11.0'
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
+
+// Micro-Frontend integration
+apply from: rootProject.file('gradle/frontend.gradle')

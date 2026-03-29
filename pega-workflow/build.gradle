@@ -1,13 +1,14 @@
-dependencies {
-    implementation project(':pega-core')
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.flywaydb:flyway-core'
-    implementation 'com.fasterxml.jackson.core:jackson-databind'
-    runtimeOnly 'org.postgresql:postgresql'
+// pega-workflow — aggregator module
+// Depends on all sub-modules and re-exports them via api configuration
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.awaitility:awaitility:4.2.0'
-    testImplementation 'org.mockito:mockito-core'
-    testRuntimeOnly 'com.h2database:h2'
+plugins {
+    id 'java-library'
 }
+
+dependencies {
+    api project(':pega-workflow:flow')
+    api project(':pega-workflow:activity')
+}
+
+// Frontend stays with parent module
+apply from: rootProject.file('gradle/frontend.gradle')

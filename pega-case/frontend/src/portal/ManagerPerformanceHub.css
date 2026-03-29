@@ -1,0 +1,97 @@
+.manager-hub-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: white;
+}
+
+.hub-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hub-title h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+.hub-title p { color: #64748b; font-size: 1rem; }
+
+.hub-actions { display: flex; gap: 1rem; }
+
+.hub-tabs {
+    display: flex;
+    padding: 0 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hub-content {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    overflow-y: auto;
+}
+
+.stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.stat-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stat-card label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 700; }
+.stat-card .value { font-size: 2rem; font-weight: 800; }
+.stat-card .trend { font-size: 0.8rem; font-weight: 700; }
+.stat-card .trend.up { color: #10b981; }
+.stat-card .trend.down { color: #ef4444; }
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+.grid-item {
+    padding: 1.5rem;
+    border-radius: 16px;
+}
+
+.grid-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem; color: #94a3b8; }
+
+.efficiency-chart {
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.efficiency-chart .bar {
+    flex: 1;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.alerts-list { display: flex; flex-direction: column; gap: 1rem; }
+.alert-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border-left: 4px solid #64748b;
+}
+
+.alert-item.high { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+.alert-item.medium { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.05); }
+
+.alert-id { font-family: monospace; font-weight: 700; }
+.alert-msg { font-size: 0.85rem; }

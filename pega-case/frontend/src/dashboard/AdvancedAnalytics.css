@@ -1,0 +1,43 @@
+.advanced-analytics {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.advanced-analytics .premium-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.advanced-analytics .premium-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.05), transparent 40%);
+    pointer-events: none;
+}
+
+.advanced-analytics h2 {
+    letter-spacing: -0.05em;
+}
+
+.advanced-analytics h3 {
+    letter-spacing: -0.02em;
+}
+
+@keyframes grow-bar {
+    from { height: 0; opacity: 0; }
+    to { height: var(--final-height); opacity: 1; }
+}
+
+.advanced-analytics .chart-bar {
+    animation: grow-bar 1s ease-out forwards;
+}
+
+.advanced-analytics .glass-inset {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}

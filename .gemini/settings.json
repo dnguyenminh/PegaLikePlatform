@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp"
+      ]
+    },
+    "intellij": {
+      "type": "sse",
+      "url": "http://localhost:64342/sse",
+      "headers": {
+        "IJ_MCP_SERVER_PROJECT_PATH": ""
+      }
+    },
+    "knowledge-base": {
+      "command": "node",
+      "args": ["C:/projects/nodejs/knowledge-base-server/knowledge-base-server/bin/kb.js", "mcp"]
+    }
+  }
+}

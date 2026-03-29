@@ -1,0 +1,15 @@
+{
+  "moduleId": "integration",
+  "displayName": "Integration Hub",
+  "icon": "🔗",
+  "order": 5,
+  "portalType": "STUDIO",
+  "assetPath": "/ui/modules/integration/",
+  "entryPoint": "integration-module.js",
+  "navItems": [
+    { "label": "Integration", "path": "/studio/integration", "icon": "🔗" }
+  ],
+  "routes": [
+    { "path": "/studio/integration/*", "component": "IntegrationApp" }
+  ]
+}

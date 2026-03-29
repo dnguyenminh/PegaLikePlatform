@@ -1,0 +1,15 @@
+{
+  "moduleId": "reporting",
+  "displayName": "Report Designer",
+  "icon": "📊",
+  "order": 8,
+  "portalType": "STUDIO",
+  "assetPath": "/ui/modules/reporting/",
+  "entryPoint": "reporting-module.js",
+  "navItems": [
+    { "label": "Reports", "path": "/studio/reports", "icon": "📊" }
+  ],
+  "routes": [
+    { "path": "/studio/reports/*", "component": "ReportingApp" }
+  ]
+}

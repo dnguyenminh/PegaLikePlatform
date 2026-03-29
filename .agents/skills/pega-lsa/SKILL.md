@@ -84,5 +84,30 @@ LSAs must enforce the **Platform Rule Resolution Algorithm** to ensure behavior 
 - **Shadowing**: Enforce "Closest Class Wins" to allow specialized behavior in child classes without altering parent rules.
 - **Service Standard**: Never re-implement resolution logic in sub-modules; always delegate to the `RuleResolutionService` in `pega-core`.
 
+## 7. Knowledge Base Integration (BẮT BUỘC)
+
+Khi cần tra cứu bất kỳ thông tin nào về Pega Platform architecture, rule resolution, class hierarchy, deployment patterns, hoặc best practices, LSA PHẢI sử dụng MCP Knowledge Base tools theo thứ tự ưu tiên:
+
+1. **`mcp_knowledge_base_kb_search_smart`**: Tìm kiếm thông minh kết hợp keyword + semantic. Dùng cho câu hỏi kiến trúc (VD: "Pega rule resolution algorithm", "class inheritance pattern").
+2. **`mcp_knowledge_base_kb_search`**: Tìm kiếm full-text chính xác. Dùng khi cần tìm thuật ngữ cụ thể hoặc tên rule type.
+3. **`mcp_knowledge_base_kb_read`**: Đọc chi tiết tài liệu theo ID sau khi tìm được kết quả phù hợp.
+4. **`mcp_knowledge_base_kb_context`**: Lấy briefing tổng quan về một chủ đề trước khi đọc chi tiết, tiết kiệm token.
+
+### Quy tắc sử dụng:
+- **LUÔN tra cứu knowledge base TRƯỚC** khi đưa ra quyết định kiến trúc, thiết kế rule engine, hoặc governance patterns.
+- **Trích dẫn nguồn**: Ghi rõ document ID hoặc title từ knowledge base khi tham chiếu trong design documents.
+- **Cross-reference**: Khi thiết kế architecture, tra cứu cả Pega documentation lẫn project codebase (`pega-core`, `pega-case`, etc.) để đảm bảo feature parity.
+- **Cập nhật knowledge base**: Khi phát hiện patterns mới hoặc architectural decisions quan trọng, dùng `mcp_knowledge_base_kb_write` để lưu lại cho team.
+
+### Ví dụ workflow:
+```
+1. Nhận yêu cầu: "Thiết kế Rule Resolution Service cho pega-core"
+2. Tra cứu: kb_search_smart("Pega rule resolution algorithm inheritance")
+3. Đọc chi tiết: kb_read(id=<relevant_doc_id>)
+4. So sánh với codebase: readCode("pega-core/src/.../RuleResolutionService.java")
+5. Viết design document có tham chiếu Pega documentation
+```
+
 ---
 *Reference Pattern: Financial Consolidation - Infinity '25 Benchmark*
+*Knowledge Base: Pega Platform '25 full documentation (3000+ documents indexed)*

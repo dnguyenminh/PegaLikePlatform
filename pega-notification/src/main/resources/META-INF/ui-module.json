@@ -1,0 +1,14 @@
+{
+  "moduleId": "notification",
+  "displayName": "Notifications",
+  "icon": "🔔",
+  "order": 9,
+  "assetPath": "/ui/modules/notification/",
+  "entryPoint": "notification-module.js",
+  "navItems": [
+    { "label": "Notifications", "path": "/studio/notifications", "icon": "🔔" }
+  ],
+  "routes": [
+    { "path": "/studio/notifications/*", "component": "NotificationApp" }
+  ]
+}

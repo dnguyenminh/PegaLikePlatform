@@ -1,0 +1,69 @@
+/**
+ * Reusable Gradle script cho các module có sub-frontend.
+ * Cross-platform: dùng project.exec với npm (không dùng shell scripts).
+ *
+ * Apply bằng: apply from: rootProject.file('gradle/frontend.gradle')
+ *
+ * Tasks:
+ *   installFrontend          : npm install
+ *   buildFrontend            : npm run build (library mode → dist/)
+ *   copyFrontendToResources  : copy dist/ → src/main/resources/static/modules/<moduleId>/
+ *   cleanFrontend            : xóa dist/ và resources/static/modules/<moduleId>/
+ */
+
+def frontendDir = file("${projectDir}/frontend")
+
+if (frontendDir.exists()) {
+
+    def moduleId = project.name.replaceFirst(/^pega-/, '')
+    def resourcesDir = file("${projectDir}/src/main/resources/static/modules/${moduleId}")
+    def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+    def npmCmd = isWindows ? ['cmd', '/c', 'npm'] : ['npm']
+
+    tasks.register('installFrontend') {
+        group = 'frontend'
+        description = "npm install cho ${project.name}/frontend"
+        doNotTrackState('node_modules contains symlinks that cannot be snapshotted')
+        outputs.upToDateWhen { file("${frontendDir}/node_modules").exists() }
+        doLast {
+            exec {
+                workingDir frontendDir
+                commandLine npmCmd + ['install']
+            }
+        }
+    }
+
+    tasks.register('buildFrontend') {
+        group = 'frontend'
+        description = "Vite library build cho ${project.name}/frontend"
+        dependsOn 'installFrontend'
+        inputs.dir("${frontendDir}/src")
+        inputs.file("${frontendDir}/vite.config.js")
+        inputs.file("${frontendDir}/package.json")
+        outputs.dir("${frontendDir}/dist")
+        doLast {
+            exec {
+                workingDir frontendDir
+                commandLine npmCmd + ['run', 'build']
+            }
+        }
+    }
+
+    tasks.register('copyFrontendToResources', Copy) {
+        group = 'frontend'
+        description = "Copy ${project.name} frontend assets vào JAR resources"
+        dependsOn 'buildFrontend'
+        from "${frontendDir}/dist"
+        into resourcesDir
+    }
+
+    tasks.register('cleanFrontend', Delete) {
+        group = 'frontend'
+        description = "Xóa dist/ và resources của ${project.name}/frontend"
+        delete "${frontendDir}/dist"
+        delete resourcesDir
+    }
+
+    processResources.dependsOn 'copyFrontendToResources'
+    clean.dependsOn 'cleanFrontend'
+}

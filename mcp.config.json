@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    }
+  },
+  "meta": {
+    "for": "github-copilot-cli",
+    "created": "2026-03-23T00:32:27.082Z"
+  }
+}

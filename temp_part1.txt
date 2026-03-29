@@ -1,0 +1,100 @@
+# Tài Liệu Yêu Cầu Nghiệp Vụ (BRD) — BPM Platform Infinity 25
+
+## Giới Thiệu
+
+Tài liệu này là Business Requirements Document (BRD) mô tả đầy đủ kiến trúc và chức năng của BPM Platform — nền tảng quản lý quy trình nghiệp vụ cấp doanh nghiệp, lấy cảm hứng từ Pega Infinity 25. Nền tảng được xây dựng trên Java 21 + Spring Boot 3.5 (backend) và React 19 + Vite (frontend), áp dụng kiến trúc Situational Layer Cake, mô hình Case-centric workflow, và Metadata-Driven UI.
+
+Nền tảng vận hành theo kiến trúc Meta-model và Schema-less: các thực thể nghiệp vụ được lưu trữ dưới dạng Siêu dữ liệu (Rules) với JSONB trong PostgreSQL, thay vì bảng/cột vật lý cứng. Kiến trúc UI phân tách thành Dual Portal: Dev Studio (cho Architect/Developer/BA) và Operator Portal (cho Case Worker/Manager).
+
+Tài liệu bao gồm 5 phần chính:
+- **Phần A**: Danh mục đầy đủ 158 loại Rule (28 nhóm)
+- **Phần B**: Thiết kế OOP của Pega Engine (Class Hierarchy, Rule Resolution)
+- **Phần C**: Màn hình thiết kế (Designer Screens) cho tất cả Rule Types
+- **Phần D**: Phương pháp thiết kế BPM (từng bước tạo quy trình hoàn chỉnh)
+- **Phần E**: Kiến trúc Portal (Dev Studio, App Studio, Operator Portal, Admin Console)
+
+Package naming chuẩn: `vn.com.fecredit.bpm.*`
+
+> **Tham khảo Pega Infinity '25:** Tài liệu này sử dụng screenshots chụp trực tiếp từ Pega Infinity '25.1.2 Community Edition (ứng dụng Financial Consolidation) làm tài liệu tham khảo thiết kế.
+
+![App Studio Overview — Pega Infinity '25](../../screenshots/01-app-studio-overview.png)
+
+*Hình: Pega Infinity '25 App Studio — Tổng quan ứng dụng Financial Consolidation, nền tảng tham khảo cho BPM Platform*
+
+---
+
+## Bảng Thuật Ngữ
+
+- **BPM_Platform**: Toàn bộ hệ thống BPM Platform chạy trên Spring Boot + React, port 8080.
+- **Rule**: Đơn vị metadata cơ bản trong hệ thống, lưu trữ dưới dạng JSONB. Mỗi Rule có ruleType, name, appliesTo, version, status.
+- **Rule_Resolution**: Thuật toán tìm quy tắc phù hợp nhất theo ngữ cảnh (Situational Layer Cake).
+- **Layer_Cake**: Kiến trúc phân lớp quy tắc: Global → Application → Division → Unit → Case.
+- **Class_Hierarchy**: Cây kế thừa class: @baseclass → Work- → Data- → Embed- → Code-.
+- **Pattern_Inheritance**: Kế thừa bằng cách strip name segments: A-B-C → A-B → A → @baseclass.
+- **Directed_Inheritance**: Kế thừa chỉ định trực tiếp qua trường `directedInheritance` hoặc `parentClass`.
+- **Shadowing_Policy**: Chính sách dừng tìm kiếm tại class đầu tiên chứa ruleKey tương ứng.
+- **Ruleset**: Tập hợp các quy tắc nghiệp vụ có phiên bản. Lifecycle: OPEN → LOCKED → AVAILABLE.
+- **CaseType**: Định nghĩa blueprint cho một loại Case, bao gồm Stages, Processes, Steps.
+- **Case**: Một đơn vị công việc (work item) trong hệ thống với vòng đời: New → Open → Pending → Resolved.
+- **Stage**: Giai đoạn chính trong vòng đời Case.
+- **Process**: Quy trình con trong một Stage, có thể chạy tuần tự hoặc song song.
+- **Step**: Bước công việc trong một Process.
+- **Assignment**: Đơn vị công việc được giao cho người dùng hoặc hàng đợi.
+- **Flow**: Sơ đồ luồng BPMN định nghĩa trình tự thực thi các Shape.
+- **Shape**: Phần tử trong Flow: Start, End, Assignment, Decision, Fork, Join, SubProcess, Utility, Notify, Wait.
+- **Dev_Studio**: Portal dành cho System Architect, Developer, BA — thiết kế rules và cấu hình hệ thống.
+- **App_Studio**: Góc nhìn low-code trong STUDIO portal cho Citizen Developer.
+- **Operator_Portal**: Portal dành cho Case Worker, Manager, Supervisor — xử lý công việc hàng ngày.
+- **Admin_Console**: Giao diện quản trị hệ thống: monitoring, cấu hình, quản lý tenant.
+- **Designer_Screen**: Màn hình nhập liệu trực quan để tạo/chỉnh sửa Rule metadata.
+- **Semantic_Form_Engine**: Engine tự động sinh UI Form từ JSON Schema metadata (Metadata-Driven UI).
+- **Constellation_DX**: Kiến trúc UI tách biệt logic render khỏi data, sử dụng JSON metadata.
+- **AccessGroup**: Nhóm quyền truy cập của user, có cờ `defaultPortal` (STUDIO hoặc OPERATOR).
+- **PortalType**: Enum với hai giá trị: STUDIO và OPERATOR.
+- **Clipboard**: Bộ nhớ dữ liệu trong phiên làm việc, triển khai bằng ScopedValue (Java 21).
+- **Data_Page**: Lớp truy cập dữ liệu có cache (Data Virtualization).
+- **SLA**: Service Level Agreement — thỏa thuận mức dịch vụ với Goal, Deadline, Passed-Deadline.
+- **Connector**: Định nghĩa kết nối tới hệ thống bên ngoài (REST, SOAP, SQL, Kafka, File, Email...).
+- **Service**: Định nghĩa API được expose ra bên ngoài (REST, SOAP, JMS, MQ, File, Email...).
+- **DecisionTable**: Bảng quyết định với chiến lược FIRST_HIT, ALL_HITS, WEIGHTED.
+- **DecisionTree**: Cây quyết định với các nhánh điều kiện lồng nhau.
+- **When_Rule**: Quy tắc Boolean với logic string (A AND B OR C).
+- **Data_Transform**: Quy tắc biến đổi dữ liệu giữa các Page trên Clipboard.
+- **Activity**: Mã xử lý tuần tự với các Step gọi method (Property-Set, Obj-Save, Connect-...).
+- **Harness**: Container UI cho một màn hình (PERFORM/REVIEW/CONFIRM/NEW).
+- **Section**: Đơn vị UI tái sử dụng được, chứa layout và field controls.
+- **Theme**: Bộ design token cho giao diện (colors, fonts, spacing).
+- **Worklist**: Hàng đợi cá nhân của một Operator.
+- **Workbasket**: Hàng đợi chia sẻ của một nhóm.
+- **GenAI_Blueprint**: Module tạo ứng dụng bằng AI từ mô tả nghiệp vụ.
+- **Prediction_Studio**: Module phân tích dự đoán và ML (Adaptive Models).
+- **Agentic_Copilot**: AI Agent tự động thực hiện công việc trong quy trình.
+- **Virtual_Thread**: Luồng ảo Java 21 (Project Loom) cho xử lý đồng thời hiệu quả.
+- **Scoped_Value**: Cơ chế truyền context an toàn qua Virtual Threads (Java 21).
+
+---
+
+## Yêu Cầu
+
+---
+
+## PHẦN A: DANH MỤC ĐẦY ĐỦ CÁC LOẠI RULE (Rule Types Catalog)
+
+> **Tham khảo Pega Infinity '25:** Dev Studio Records Panel hiển thị 16 nhóm Rule chính, mỗi nhóm mở rộng ra danh sách Rule Types chi tiết.
+
+![Dev Studio — Records Panel hiển thị 16 nhóm Rule Categories](../../screenshots/08-dev-studio-records-panel.png)
+
+*Hình: Dev Studio Records Panel — Danh mục 16 nhóm Rule chính trong Pega Infinity '25*
+
+### Yêu Cầu A1: Kiến Trúc Rule Meta-Model Tổng Quát
+
+**User Story:** Là một Platform Architect, tôi muốn hệ thống lưu trữ tất cả Rule dưới dạng JSONB schema-less trong một bảng duy nhất, để có thể mở rộng loại Rule mới mà không cần thay đổi schema database.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL lưu trữ tất cả 158 loại Rule trong một bảng `rules` với cấu trúc: `id` (UUID), `rule_type` (VARCHAR), `name` (VARCHAR), `applies_to` (VARCHAR), `version` (VARCHAR), `status` (VARCHAR), `content` (JSONB), `tenant_id` (UUID), `created_by` (VARCHAR), `created_at` (TIMESTAMP), `updated_at` (TIMESTAMP).
+2. THE BPM_Platform SHALL phân loại 158 loại Rule thành 28 nhóm chủ đề kỹ thuật theo cấu trúc được định nghĩa trong tài liệu Rule Meta-Models.
+3. WHEN một Rule mới được tạo, THE BPM_Platform SHALL validate JSON payload của trường `content` theo schema tương ứng với `rule_type` trước khi lưu.
+4. THE BPM_Platform SHALL hỗ trợ versioning cho mỗi Rule với format `MM.mm.pp` (Major.Minor.Patch).
+5. WHEN một Rule được cập nhật, THE BPM_Platform SHALL tạo version mới thay vì ghi đè version cũ.
+6. THE BPM_Platform SHALL hỗ trợ 4 trạng thái Rule: `DRAFT`, `CHECKED_IN`, `LOCKED`, `AVAILABLE`.

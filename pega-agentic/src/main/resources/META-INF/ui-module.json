@@ -1,0 +1,14 @@
+{
+  "moduleId": "agentic",
+  "displayName": "Agentic AI",
+  "icon": "🤖",
+  "order": 11,
+  "assetPath": "/ui/modules/agentic/",
+  "entryPoint": "agentic-module.js",
+  "navItems": [
+    { "label": "Agentic AI", "path": "/studio/agentic", "icon": "🤖" }
+  ],
+  "routes": [
+    { "path": "/studio/agentic/*", "component": "AgenticApp" }
+  ]
+}

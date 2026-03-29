@@ -1,0 +1,243 @@
+> Task :pega-core:compileJava UP-TO-DATE
+> Task :pega-core:processResources UP-TO-DATE
+> Task :pega-core:classes UP-TO-DATE
+> Task :pega-core:jar UP-TO-DATE
+> Task :pega-agentic:compileJava UP-TO-DATE
+> Task :pega-agentic:processResources UP-TO-DATE
+> Task :pega-agentic:classes UP-TO-DATE
+> Task :pega-agentic:jar UP-TO-DATE
+> Task :pega-case:compileJava UP-TO-DATE
+> Task :pega-case:installFrontend UP-TO-DATE
+> Task :pega-case:buildFrontend UP-TO-DATE
+> Task :pega-case:copyFrontendToResources UP-TO-DATE
+> Task :pega-case:processResources UP-TO-DATE
+> Task :pega-case:classes UP-TO-DATE
+> Task :pega-case:jar UP-TO-DATE
+> Task :pega-data:compileJava UP-TO-DATE
+> Task :pega-data:installFrontend UP-TO-DATE
+> Task :pega-data:buildFrontend UP-TO-DATE
+> Task :pega-data:copyFrontendToResources UP-TO-DATE
+> Task :pega-data:processResources UP-TO-DATE
+> Task :pega-data:classes UP-TO-DATE
+> Task :pega-data:jar UP-TO-DATE
+> Task :pega-decision:compileJava UP-TO-DATE
+> Task :pega-decision:installFrontend UP-TO-DATE
+> Task :pega-decision:buildFrontend UP-TO-DATE
+> Task :pega-decision:copyFrontendToResources UP-TO-DATE
+> Task :pega-decision:processResources UP-TO-DATE
+> Task :pega-decision:classes UP-TO-DATE
+> Task :pega-decision:jar UP-TO-DATE
+> Task :pega-devops:compileJava UP-TO-DATE
+> Task :pega-devops:processResources UP-TO-DATE
+> Task :pega-devops:classes UP-TO-DATE
+> Task :pega-devops:jar UP-TO-DATE
+> Task :pega-integration:compileJava UP-TO-DATE
+> Task :pega-integration:installFrontend UP-TO-DATE
+> Task :pega-integration:buildFrontend UP-TO-DATE
+> Task :pega-integration:copyFrontendToResources UP-TO-DATE
+> Task :pega-integration:processResources UP-TO-DATE
+> Task :pega-integration:classes UP-TO-DATE
+> Task :pega-integration:jar UP-TO-DATE
+> Task :pega-notification:compileJava UP-TO-DATE
+> Task :pega-notification:processResources UP-TO-DATE
+> Task :pega-notification:classes UP-TO-DATE
+> Task :pega-notification:jar UP-TO-DATE
+> Task :pega-sla:compileJava UP-TO-DATE
+> Task :pega-sla:installFrontend UP-TO-DATE
+> Task :pega-sla:buildFrontend UP-TO-DATE
+> Task :pega-sla:copyFrontendToResources UP-TO-DATE
+> Task :pega-sla:processResources UP-TO-DATE
+> Task :pega-sla:classes UP-TO-DATE
+> Task :pega-sla:jar UP-TO-DATE
+> Task :pega-reporting:compileJava UP-TO-DATE
+> Task :pega-reporting:installFrontend UP-TO-DATE
+> Task :pega-reporting:buildFrontend UP-TO-DATE
+> Task :pega-reporting:copyFrontendToResources UP-TO-DATE
+> Task :pega-reporting:processResources UP-TO-DATE
+> Task :pega-reporting:classes UP-TO-DATE
+> Task :pega-reporting:jar UP-TO-DATE
+> Task :pega-security:compileJava UP-TO-DATE
+> Task :pega-security:installFrontend UP-TO-DATE
+> Task :pega-security:buildFrontend UP-TO-DATE
+> Task :pega-security:copyFrontendToResources UP-TO-DATE
+> Task :pega-security:processResources UP-TO-DATE
+> Task :pega-security:classes UP-TO-DATE
+> Task :pega-security:jar UP-TO-DATE
+> Task :pega-ui:compileJava UP-TO-DATE
+> Task :pega-ui:installFrontend UP-TO-DATE
+> Task :pega-ui:buildFrontend UP-TO-DATE
+> Task :pega-ui:copyFrontendToResources UP-TO-DATE
+> Task :pega-ui:processResources UP-TO-DATE
+> Task :pega-ui:classes UP-TO-DATE
+> Task :pega-ui:jar UP-TO-DATE
+> Task :pega-workflow:compileJava UP-TO-DATE
+> Task :pega-workflow:installFrontend UP-TO-DATE
+> Task :pega-workflow:buildFrontend UP-TO-DATE
+> Task :pega-workflow:copyFrontendToResources UP-TO-DATE
+> Task :pega-workflow:processResources UP-TO-DATE
+> Task :pega-workflow:classes UP-TO-DATE
+> Task :pega-workflow:jar UP-TO-DATE
+> Task :pega-app:compileJava UP-TO-DATE
+> Task :pega-app:installShellFrontend UP-TO-DATE
+> Task :pega-app:buildShellFrontend UP-TO-DATE
+> Task :pega-app:processResources UP-TO-DATE
+> Task :pega-app:classes UP-TO-DATE
+> Task :pega-app:resolveMainClassName UP-TO-DATE
+
+> Task :pega-app:bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-03-27T17:30:17.439+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : Starting PegaBpmBackendApplication using Java 21.0.9 with PID 39712 (C:\projects\kotlin\PegaLikePlatform\pega-app\build\classes\java\main started by ASUS in C:\projects\kotlin\PegaLikePlatform\pega-app)
+2026-03-27T17:30:17.443+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : The following 1 profile is active: "test"
+2026-03-27T17:30:18.925+07:00  INFO 39712 --- [bpm-platform] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-27T17:30:19.225+07:00  INFO 39712 --- [bpm-platform] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 287 ms. Found 52 JPA repository interfaces.
+2026-03-27T17:30:21.499+07:00  INFO 39712 --- [bpm-platform] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-27T17:30:21.522+07:00  INFO 39712 --- [bpm-platform] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-27T17:30:21.523+07:00  INFO 39712 --- [bpm-platform] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-03-27T17:30:21.621+07:00  INFO 39712 --- [bpm-platform] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-27T17:30:21.623+07:00  INFO 39712 --- [bpm-platform] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4076 ms
+2026-03-27T17:30:22.322+07:00  INFO 39712 --- [bpm-platform] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-27T17:30:22.424+07:00  INFO 39712 --- [bpm-platform] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-03-27T17:30:22.469+07:00  INFO 39712 --- [bpm-platform] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-27T17:30:22.626+07:00  INFO 39712 --- [bpm-platform] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-27T17:30:22.891+07:00  INFO 39712 --- [bpm-platform] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:antigravity_bpm_test user=SA
+2026-03-27T17:30:22.894+07:00  INFO 39712 --- [bpm-platform] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-27T17:30:22.931+07:00  WARN 39712 --- [bpm-platform] [           main] org.hibernate.dialect.Dialect            : HHH000511: The 2.3.232 version for [org.hibernate.dialect.PostgreSQLDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 12.0.0. Check the community dialects project for available legacy versions.
+2026-03-27T17:30:22.939+07:00  WARN 39712 --- [bpm-platform] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-27T17:30:22.972+07:00  INFO 39712 --- [bpm-platform] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-27T17:30:23.315+07:00  INFO 39712 --- [bpm-platform] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-27T17:30:26.134+07:00  INFO 39712 --- [bpm-platform] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-27T17:30:26.391+07:00  INFO 39712 --- [bpm-platform] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-27T17:30:28.084+07:00  INFO 39712 --- [bpm-platform] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-27T17:30:32.358+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.bpm.security.service.JwtService    : RSA key pair generated for JWT signing
+2026-03-27T17:30:33.243+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.bpm.ui.service.RuleSchemaRegistry  : RuleSchemaRegistry initialized with 91 schemas: [Rule-Service-REST, Rule-Admin-DB-Table, Rule-Connect-Email, Rule-Connect-SOAP, Rule-Connect-HTTP, Rule-Navigation, Rule-Obj-SLADefinition, Rule-Service-Java, Rule-Decision-Strategy, Rule-Connect-MQ, Rule-Service-MQ, Rule-Connect-SAP, Rule-Obj-Property, Rule-Declare-Expressions, Rule-Obj-Folder, Rule-Admin-Product, Rule-Connect-EJB, Rule-Parse-Excel, Rule-Connect-DotNet, Rule-Declare-Onchange, Rule-Obj-Class, Rule-Obj-MapValue, Rule-Obj-Ticket, Rule-Declare-Trigger, Rule-Service-Email, Rule-Router-ToSkilledGroup, Rule-Connect-JMS, Rule-RuleTest-Case, Rule-Declare-Index, Rule-Access-Deny-Obj, Rule-File-Binary, Rule-Obj-FieldValue, Rule-Admin-Feature, Rule-Connect-REST, Rule-Security-OIDCProfile, Rule-Service-EJB, Rule-Obj-FlowAction, Rule-HTML-Paragraph, Rule-HTML-Property, Rule-Decision-AdaptiveModel, Rule-Map-JSON, Rule-Parse-Delimited, Rule-Access-Role-Name, Rule-Ruleset-Name, Rule-Admin-System-Settings, Rule-File-Text, Rule-Access-When, Rule-Access-Attribute, Rule-Security-KEK, Rule-Service-HTTP, Rule-Connect-Kafka, Rule-Service-SOAP, Rule-Access-Policy, Rule-Connect-Java, Rule-Connect-SalesForce, Rule-Obj-ActivityType, Rule-Parse-XML, Rule-Obj-Corr, Rule-Admin-Patch, Rule-Obj-Activity, Rule-HTML-Harness, Rule-Access-Role-Obj, Rule-Obj-Flow, Rule-Agentic-Copilot, Rule-Declare-Pages, Rule-Access-Setting, Rule-Obj-Validate, Rule-Security-SAMLAuthProfile, Rule-Access-Privilege, Rule-Service-JMS, Rule-Declare-DecisionTable, Rule-Ruleset-Version, Rule-Obj-Cover, Rule-HTML-Section, Rule-Async-QueueProcessor, Rule-Obj-When, Rule-Declare-CaseMatch, Rule-Obj-CaseType, Rule-UI-Theme, Rule-Obj-Report-Definition, Rule-Obj-AttachResource, Rule-Obj-Workbasket, Rule-Parse-JSON, Rule-Async-JobScheduler, Rule-Security-OAuthProvider, Rule-Obj-WorkLink, Rule-Application, Rule-Admin-AuthProfile, Rule-Service-File, Rule-Connect-CMIS, Rule-Obj-Skill]
+2026-03-27T17:30:33.615+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.b.a.service.LLMClientRegistry      : Registered LLMClient for provider: OPENAI
+2026-03-27T17:30:33.616+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.b.a.service.LLMClientRegistry      : Registered LLMClient for provider: ANTHROPIC
+2026-03-27T17:30:33.616+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.b.a.service.LLMClientRegistry      : Registered LLMClient for provider: GOOGLE
+2026-03-27T17:30:33.617+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.b.a.service.LLMClientRegistry      : Registered LLMClient for provider: AZURE
+2026-03-27T17:30:33.617+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.b.a.service.LLMClientRegistry      : Registered LLMClient for provider: AWS_BEDROCK
+2026-03-27T17:30:34.967+07:00  WARN 39712 --- [bpm-platform] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 45a1dca0-a9eb-4c36-836c-52f5def123e8
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-03-27T17:30:38.396+07:00  INFO 39712 --- [bpm-platform] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-03-27T17:30:38.735+07:00  INFO 39712 --- [bpm-platform] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-03-27T17:30:38.760+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : Started PegaBpmBackendApplication in 22.18 seconds (process running for 22.81)
+2026-03-27T17:30:39.097+07:00  INFO 39712 --- [bpm-platform] [           main] v.c.f.bpm.app.config.DataInitializer     : Creating SysAdmin AccessGroup with STUDIO portal...
+2026-03-27T17:30:39.170+07:00  INFO 39712 --- [bpm-platform] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-03-27T17:30:39.214+07:00 ERROR 39712 --- [bpm-platform] [           main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.dao.InvalidDataAccessApiUsageException: org.hibernate.TransientObjectException: persistent instance references an unsaved transient instance of 'vn.com.fecredit.bpm.security.domain.AccessRole' (save the transient instance before flushing)
+	at org.springframework.orm.jpa.EntityManagerFactoryUtils.convertJpaAccessExceptionIfPossible(EntityManagerFactoryUtils.java:368) ~[spring-orm-6.2.7.jar:6.2.7]
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:246) ~[spring-orm-6.2.7.jar:6.2.7]
+	at org.springframework.orm.jpa.JpaTransactionManager.doCommit(JpaTransactionManager.java:566) ~[spring-orm-6.2.7.jar:6.2.7]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.processCommit(AbstractPlatformTransactionManager.java:795) ~[spring-tx-6.2.7.jar:6.2.7]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.commit(AbstractPlatformTransactionManager.java:758) ~[spring-tx-6.2.7.jar:6.2.7]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.commitTransactionAfterReturning(TransactionAspectSupport.java:698) ~[spring-tx-6.2.7.jar:6.2.7]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:416) ~[spring-tx-6.2.7.jar:6.2.7]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.2.7.jar:6.2.7]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.7.jar:6.2.7]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138) ~[spring-tx-6.2.7.jar:6.2.7]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.7.jar:6.2.7]
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:165) ~[spring-data-jpa-3.5.0.jar:3.5.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.7.jar:6.2.7]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223) ~[spring-aop-6.2.7.jar:6.2.7]
+	at jdk.proxy2/jdk.proxy2.$Proxy176.save(Unknown Source) ~[na:na]
+	at vn.com.fecredit.bpm.app.config.DataInitializer.lambda$seedAccessGroup$0(DataInitializer.java:52) ~[main/:na]
+	at java.base/java.util.Optional.orElseGet(Optional.java:364) ~[na:na]
+	at vn.com.fecredit.bpm.app.config.DataInitializer.seedAccessGroup(DataInitializer.java:36) ~[main/:na]
+	at vn.com.fecredit.bpm.app.config.DataInitializer.run(DataInitializer.java:31) ~[main/:na]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$5(SpringApplication.java:789) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-6.2.7.jar:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-6.2.7.jar:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-6.2.7.jar:6.2.7]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:797) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:788) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:773) ~[spring-boot-3.5.0.jar:3.5.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:773) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar:3.5.0]
+	at vn.com.fecredit.bpm.app.PegaBpmBackendApplication.main(PegaBpmBackendApplication.java:18) ~[main/:na]
+Caused by: java.lang.IllegalStateException: org.hibernate.TransientObjectException: persistent instance references an unsaved transient instance of 'vn.com.fecredit.bpm.security.domain.AccessRole' (save the transient instance before flushing)
+	at org.hibernate.internal.ExceptionConverterImpl.convert(ExceptionConverterImpl.java:157) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.internal.ExceptionConverterImpl.convert(ExceptionConverterImpl.java:167) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.internal.ExceptionConverterImpl.convert(ExceptionConverterImpl.java:173) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.internal.SessionImpl.doFlush(SessionImpl.java:1433) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.internal.SessionImpl.managedFlush(SessionImpl.java:491) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.internal.SessionImpl.flushBeforeTransactionCompletion(SessionImpl.java:2354) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.internal.SessionImpl.beforeTransactionCompletion(SessionImpl.java:1978) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.beforeTransactionCompletion(JdbcCoordinatorImpl.java:439) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl.beforeCompletionCallback(JdbcResourceLocalTransactionCoordinatorImpl.java:169) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl$TransactionDriverControlImpl.commit(JdbcResourceLocalTransactionCoordinatorImpl.java:267) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.transaction.internal.TransactionImpl.commit(TransactionImpl.java:101) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.springframework.orm.jpa.JpaTransactionManager.doCommit(JpaTransactionManager.java:562) ~[spring-orm-6.2.7.jar:6.2.7]
+	... 36 common frames omitted
+Caused by: org.hibernate.TransientObjectException: persistent instance references an unsaved transient instance of 'vn.com.fecredit.bpm.security.domain.AccessRole' (save the transient instance before flushing)
+	at org.hibernate.engine.spi.CascadingActions$9.cascade(CascadingActions.java:382) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.spi.CascadingActions$9.cascade(CascadingActions.java:372) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.internal.Cascade.cascadeToOne(Cascade.java:570) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.internal.Cascade.cascadeAssociation(Cascade.java:492) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.internal.Cascade.cascadeProperty(Cascade.java:253) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.internal.Cascade.cascadeCollectionElements(Cascade.java:604) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.internal.Cascade.cascadeCollection(Cascade.java:534) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.internal.Cascade.cascadeAssociation(Cascade.java:495) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.internal.Cascade.cascadeProperty(Cascade.java:253) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.engine.internal.Cascade.cascade(Cascade.java:192) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.event.internal.AbstractFlushingEventListener.prepareEntityFlushes(AbstractFlushingEventListener.java:169) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.event.internal.AbstractFlushingEventListener.preFlush(AbstractFlushingEventListener.java:107) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.event.internal.AbstractFlushingEventListener.flushEverythingToExecutions(AbstractFlushingEventListener.java:82) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.event.internal.DefaultFlushEventListener.onFlush(DefaultFlushEventListener.java:40) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:127) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	at org.hibernate.internal.SessionImpl.doFlush(SessionImpl.java:1429) ~[hibernate-core-6.6.15.Final.jar:6.6.15.Final]
+	... 44 common frames omitted
+
+2026-03-27T17:30:39.229+07:00  INFO 39712 --- [bpm-platform] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-27T17:30:39.250+07:00  INFO 39712 --- [bpm-platform] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-03-27T17:30:39.274+07:00  INFO 39712 --- [bpm-platform] [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-27T17:30:39.319+07:00  INFO 39712 --- [bpm-platform] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-27T17:30:39.321+07:00  INFO 39712 --- [bpm-platform] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+> Task :pega-app:bootRun FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':pega-app:bootRun'.
+> Process 'command 'C:\Users\ASUS\scoop\apps\corretto21-jdk\current\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+72 actionable tasks: 1 executed, 71 up-to-date
+BUILD FAILED in 32s

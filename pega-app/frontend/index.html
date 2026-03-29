@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BPM Platform</title>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "/shims/react.js",
+        "react-dom": "/shims/react-dom.js",
+        "react/jsx-runtime": "/shims/react-jsx-runtime.js",
+        "react/jsx-dev-runtime": "/shims/react-jsx-runtime.js",
+        "react-router-dom": "/shims/react-router-dom.js"
+      }
+    }
+    </script>
+    <script>
+      // Polyfill for libraries that check typeof process at runtime
+      if (typeof globalThis.process === 'undefined') {
+        globalThis.process = { env: { NODE_ENV: 'production' }, emit: function(){} };
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: Inter, system-ui, sans-serif; background: #0f172a; color: #f1f5f9; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

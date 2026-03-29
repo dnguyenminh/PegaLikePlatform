@@ -1,0 +1,14 @@
+{
+  "moduleId": "devops",
+  "displayName": "DevOps",
+  "icon": "🚀",
+  "order": 12,
+  "assetPath": "/ui/modules/devops/",
+  "entryPoint": "devops-module.js",
+  "navItems": [
+    { "label": "DevOps", "path": "/studio/devops", "icon": "🚀" }
+  ],
+  "routes": [
+    { "path": "/studio/devops/*", "component": "DevOpsApp" }
+  ]
+}

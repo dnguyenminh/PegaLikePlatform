@@ -1,0 +1,15 @@
+{
+  "moduleId": "data",
+  "displayName": "Data Model",
+  "icon": "📦",
+  "order": 4,
+  "portalType": "STUDIO",
+  "assetPath": "/ui/modules/data/",
+  "entryPoint": "data-module.js",
+  "navItems": [
+    { "label": "Data", "path": "/studio/data", "icon": "📦" }
+  ],
+  "routes": [
+    { "path": "/studio/data/*", "component": "DataApp" }
+  ]
+}

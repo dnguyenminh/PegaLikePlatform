@@ -1,0 +1,15 @@
+{
+  "moduleId": "workflow",
+  "displayName": "Workflow Designer",
+  "icon": "🔀",
+  "order": 2,
+  "portalType": "STUDIO",
+  "assetPath": "/ui/modules/workflow/",
+  "entryPoint": "workflow-module.js",
+  "navItems": [
+    { "label": "Flows", "path": "/studio/flows", "icon": "🔀" }
+  ],
+  "routes": [
+    { "path": "/studio/flows/*", "component": "WorkflowApp" }
+  ]
+}

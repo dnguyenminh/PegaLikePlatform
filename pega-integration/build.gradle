@@ -1,11 +1,13 @@
-dependencies {
-    implementation project(':pega-core')
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.springframework.kafka:spring-kafka'
-    implementation 'org.springframework.boot:spring-boot-starter-mail'
-    implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.2.0'
+// pega-integration — aggregator module
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+plugins {
+    id 'java-library'
 }
+
+dependencies {
+    api project(':pega-integration:connector')
+    api project(':pega-integration:service')
+    api project(':pega-integration:mapping')
+}
+
+apply from: rootProject.file('gradle/frontend.gradle')

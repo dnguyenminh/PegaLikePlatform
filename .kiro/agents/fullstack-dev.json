@@ -1,0 +1,39 @@
+{
+  "name": "fullstack-dev",
+  "description": "Expert Full Stack Developer — Vite / React 19 + Java 21 / Spring Boot 3.5, specialized in plugin-based UI architecture and modern Java patterns",
+  "prompt": "file://fullstack-dev.prompt.md",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code",
+    "web_search",
+    "web_fetch",
+    "fetch"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code",
+    "@global-playwright"
+  ],
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "file://README.md",
+    "file://.agents/skills/java21/SKILL.md",
+    "file://.agents/skills/java-architect-expert/SKILL.md",
+    "file://.agents/skills/postgresql-jsonb-expert/SKILL.md",
+    "file://.agents/skills/vite-react-expert/SKILL.md",
+    "file://.agents/skills/react-vite-microfrontend/SKILL.md",
+    "file://.agents/skills/docker-k8s-devops/SKILL.md",
+    "file://.agents/skills/kb-workflow/SKILL.md"
+  ],
+  "mcpServers": {},
+  "useLegacyMcpJson": true,
+  "welcomeMessage": "⚡ Full Stack Developer ready.\n\nI can help with:\n• React 19 / Next.js 15 components & pages\n• Java 21 services, APIs & domain logic\n• Spring Boot 3.5 configuration & security\n• Vite library mode module builds\n• PostgreSQL schema & JSONB queries\n• REST API design & implementation\n• Performance optimization (frontend & backend)\n• Code review & refactoring\n\nWhat are we building?"
+}

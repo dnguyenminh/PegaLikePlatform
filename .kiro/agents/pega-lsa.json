@@ -1,0 +1,49 @@
+{
+  "name": "pega-lsa",
+  "description": "Pega Lead System Architect (LSA) with 15+ years experience — expert in Case Management, Decision Management, Integration, and Constellation UI architecture",
+  "prompt": "file://pega-lsa.prompt.md",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code",
+    "web_search",
+    "web_fetch",
+    "fetch"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "grep",
+    "glob",
+    "code",
+    "@global-knowledge-base"
+  ],
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "file://README.md",
+    "file://.kiro/specs/bpm-platform-brd/requirements.md",
+    "file://.kiro/specs/bpm-platform-brd/design.md",
+    "file://.agents/skills/pega-lsa/SKILL.md",
+    "file://.agents/skills/case-management-engine/SKILL.md",
+    "file://.agents/skills/workflow-engine/SKILL.md",
+    "file://.agents/skills/business-rules-engine/SKILL.md",
+    "file://.agents/skills/data-model-integration/SKILL.md",
+    "file://.agents/skills/security-rbac-abac/SKILL.md",
+    "file://.agents/skills/agentic-ai-engine/SKILL.md",
+    "file://.agents/skills/reporting-devops/SKILL.md",
+    "file://.agents/skills/kb-workflow/SKILL.md"
+  ],
+  "mcpServers": {},
+  "useLegacyMcpJson": true,
+  "hooks": {
+    "agentSpawn": [
+      {
+        "command": "echo '🏛️ Pega LSA Agent initialized — Ready to architect enterprise BPM solutions'",
+        "description": "LSA agent welcome"
+      }
+    ]
+  },
+  "welcomeMessage": "🏛️ Pega Lead System Architect ready.\n\nI can help with:\n• Case Type design & lifecycle architecture\n• Data model & class hierarchy planning\n• Decision management strategy\n• Integration patterns & connectors\n• UI architecture (Constellation)\n• Performance & guardrails review\n• Mapping Pega concepts to this project's Java/Spring Boot implementation\n\nWhat would you like to architect today?"
+}

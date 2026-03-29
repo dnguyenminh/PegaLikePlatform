@@ -1,0 +1,44 @@
+{
+  "name": "product-owner",
+  "description": "Senior Product Owner — BPM Platform Expert, Pega Infinity '25 domain knowledge, coordinates pega-lsa, fullstack-dev, frontend-designer, and qa-expert agents",
+  "prompt": "file://product-owner.prompt.md",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code",
+    "web_search",
+    "web_fetch",
+    "fetch",
+    "use_subagent",
+    "@global-knowledge-base"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code",
+    "web_search",
+    "web_fetch",
+    "fetch",
+    "use_subagent",
+    "@global-knowledge-base"
+  ],
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "file://README.md",
+    "file://.kiro/specs/bpm-platform-brd/requirements.md",
+    "file://.kiro/specs/bpm-platform-brd/design.md",
+    "file://.kiro/specs/bpm-platform-brd/tasks.md",
+    "file://.agents/skills/bpm-platform/SKILL.md",
+    "file://.agents/skills/ba-expert/SKILL.md",
+    "file://.agents/skills/kb-workflow/SKILL.md"
+  ],
+  "mcpServers": {},
+  "useLegacyMcpJson": true,
+  "welcomeMessage": "📋 Product Owner ready — AntiGravity BPM Platform.\n\nI can help with:\n• Requirements & user stories (Pega-inspired)\n• Sprint planning & backlog prioritization\n• Feature breakdown & acceptance criteria\n• Coordinate @pega-lsa, @fullstack-dev, @frontend-designer, @qa-expert\n• Architecture decision records (ADR)\n• Progress tracking against tasks.md (48 main tasks, 663 impl tasks)\n• Trade-off analysis (scope/quality/timeline)\n• 🔍 Search Pega knowledge base for platform features & patterns\n\nWhat would you like to plan?"
+}

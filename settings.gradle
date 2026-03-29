@@ -1,15 +1,49 @@
-rootProject.name = 'antigravity-bpm-platform'
+rootProject.name = 'bpm-platform'
+
+// ─── Foundation ───
 include 'pega-core'
-include 'pega-ui'
-include 'pega-data'
+
+// ─── Case Management (no sub-modules) ───
 include 'pega-case'
+
+// ─── Workflow Engine ───
 include 'pega-workflow'
+include 'pega-workflow:flow'
+include 'pega-workflow:activity'
+
+// ─── Decision Engine ───
 include 'pega-decision'
-include 'pega-security'
-include 'pega-reporting'
-include 'pega-sla'
-include 'pega-app'
+include 'pega-decision:table'
+include 'pega-decision:tree'
+include 'pega-decision:when'
+include 'pega-decision:expression'
+
+// ─── Data Model ───
+include 'pega-data'
+include 'pega-data:model'
+include 'pega-data:transform'
+include 'pega-data:page'
+include 'pega-data:trigger'
+
+// ─── Integration Engine ───
 include 'pega-integration'
-include 'pega-devops'
+include 'pega-integration:connector'
+include 'pega-integration:service'
+include 'pega-integration:mapping'
+
+// ─── Security ───
+include 'pega-security'
+include 'pega-security:auth'
+include 'pega-security:access'
+
+// ─── Modules without sub-modules ───
+include 'pega-ui'
+include 'pega-sla'
+include 'pega-reporting'
 include 'pega-notification'
 include 'pega-agentic'
+include 'pega-devops'
+
+// ─── Application ───
+include 'pega-app'
+include 'pega-e2e'

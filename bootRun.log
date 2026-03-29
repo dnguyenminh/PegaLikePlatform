@@ -1,0 +1,141 @@
+> Task :pega-core:compileJava UP-TO-DATE
+> Task :pega-core:processResources UP-TO-DATE
+> Task :pega-core:classes UP-TO-DATE
+> Task :pega-core:jar UP-TO-DATE
+> Task :pega-agentic:compileJava UP-TO-DATE
+> Task :pega-agentic:processResources UP-TO-DATE
+> Task :pega-agentic:classes UP-TO-DATE
+> Task :pega-agentic:jar UP-TO-DATE
+> Task :pega-case:compileJava UP-TO-DATE
+> Task :pega-case:installFrontend UP-TO-DATE
+> Task :pega-case:buildFrontend UP-TO-DATE
+> Task :pega-case:copyFrontendToResources UP-TO-DATE
+> Task :pega-case:processResources UP-TO-DATE
+> Task :pega-case:classes UP-TO-DATE
+> Task :pega-case:jar UP-TO-DATE
+> Task :pega-data:compileJava UP-TO-DATE
+> Task :pega-data:installFrontend UP-TO-DATE
+> Task :pega-data:buildFrontend UP-TO-DATE
+> Task :pega-data:copyFrontendToResources UP-TO-DATE
+> Task :pega-data:processResources UP-TO-DATE
+> Task :pega-data:classes UP-TO-DATE
+> Task :pega-data:jar UP-TO-DATE
+> Task :pega-decision:compileJava UP-TO-DATE
+> Task :pega-decision:installFrontend UP-TO-DATE
+> Task :pega-decision:buildFrontend UP-TO-DATE
+> Task :pega-decision:copyFrontendToResources UP-TO-DATE
+> Task :pega-decision:processResources UP-TO-DATE
+> Task :pega-decision:classes UP-TO-DATE
+> Task :pega-decision:jar UP-TO-DATE
+> Task :pega-integration:compileJava UP-TO-DATE
+> Task :pega-integration:installFrontend UP-TO-DATE
+> Task :pega-integration:buildFrontend UP-TO-DATE
+> Task :pega-integration:copyFrontendToResources UP-TO-DATE
+> Task :pega-integration:processResources UP-TO-DATE
+> Task :pega-integration:classes UP-TO-DATE
+> Task :pega-integration:jar UP-TO-DATE
+> Task :pega-notification:compileJava UP-TO-DATE
+> Task :pega-notification:processResources UP-TO-DATE
+> Task :pega-notification:classes UP-TO-DATE
+> Task :pega-notification:jar UP-TO-DATE
+> Task :pega-sla:compileJava UP-TO-DATE
+> Task :pega-sla:installFrontend UP-TO-DATE
+> Task :pega-sla:buildFrontend UP-TO-DATE
+> Task :pega-sla:copyFrontendToResources UP-TO-DATE
+> Task :pega-sla:processResources UP-TO-DATE
+> Task :pega-sla:classes UP-TO-DATE
+> Task :pega-sla:jar UP-TO-DATE
+> Task :pega-reporting:compileJava UP-TO-DATE
+> Task :pega-reporting:installFrontend UP-TO-DATE
+> Task :pega-reporting:buildFrontend UP-TO-DATE
+> Task :pega-reporting:copyFrontendToResources UP-TO-DATE
+> Task :pega-reporting:processResources UP-TO-DATE
+> Task :pega-reporting:classes UP-TO-DATE
+> Task :pega-reporting:jar UP-TO-DATE
+> Task :pega-security:compileJava UP-TO-DATE
+> Task :pega-security:installFrontend UP-TO-DATE
+> Task :pega-security:buildFrontend UP-TO-DATE
+> Task :pega-security:copyFrontendToResources UP-TO-DATE
+> Task :pega-security:processResources UP-TO-DATE
+> Task :pega-security:classes UP-TO-DATE
+> Task :pega-security:jar UP-TO-DATE
+> Task :pega-ui:compileJava UP-TO-DATE
+> Task :pega-ui:installFrontend UP-TO-DATE
+> Task :pega-ui:buildFrontend UP-TO-DATE
+> Task :pega-ui:copyFrontendToResources UP-TO-DATE
+> Task :pega-ui:processResources UP-TO-DATE
+> Task :pega-ui:classes UP-TO-DATE
+> Task :pega-ui:jar UP-TO-DATE
+> Task :pega-workflow:compileJava UP-TO-DATE
+> Task :pega-workflow:installFrontend UP-TO-DATE
+> Task :pega-workflow:buildFrontend UP-TO-DATE
+> Task :pega-workflow:copyFrontendToResources UP-TO-DATE
+> Task :pega-workflow:processResources UP-TO-DATE
+> Task :pega-workflow:classes UP-TO-DATE
+> Task :pega-workflow:jar UP-TO-DATE
+> Task :pega-app:compileJava UP-TO-DATE
+> Task :pega-app:installShellFrontend UP-TO-DATE
+> Task :pega-app:buildShellFrontend UP-TO-DATE
+> Task :pega-app:processResources UP-TO-DATE
+> Task :pega-app:classes UP-TO-DATE
+> Task :pega-app:resolveMainClassName UP-TO-DATE
+
+> Task :pega-app:bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-03-22T17:01:11.060+07:00  INFO 47948 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : Starting PegaBpmBackendApplication using Java 21.0.9 with PID 47948 (C:\projects\kotlin\PegaLikePlatform\pega-app\build\classes\java\main started by ASUS in C:\projects\kotlin\PegaLikePlatform\pega-app)
+2026-03-22T17:01:11.063+07:00 DEBUG 47948 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : Running with Spring Boot v3.5.0, Spring v6.2.7
+2026-03-22T17:01:11.064+07:00  INFO 47948 --- [bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : The following 1 profile is active: "dev"
+2026-03-22T17:01:11.473+07:00  WARN 47948 --- [bpm-platform] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanDefinitionStoreException: Failed to parse configuration class [vn.com.fecredit.bpm.app.PegaBpmBackendApplication]
+2026-03-22T17:01:11.672+07:00 ERROR 47948 --- [bpm-platform] [           main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanDefinitionStoreException: Failed to parse configuration class [vn.com.fecredit.bpm.app.PegaBpmBackendApplication]
+	at org.springframework.context.annotation.ConfigurationClassParser.parse(ConfigurationClassParser.java:194) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:418) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:791) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:609) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:753) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar:3.5.0]
+	at vn.com.fecredit.bpm.app.PegaBpmBackendApplication.main(PegaBpmBackendApplication.java:18) ~[main/:na]
+Caused by: org.springframework.context.annotation.ConflictingBeanDefinitionException: Annotation-specified bean name 'ruleController' for bean class [vn.com.fecredit.bpm.core.controller.RuleController] conflicts with existing, non-compatible bean definition of same name and class [vn.com.fecredit.bpm.decision.controller.RuleController]
+	at org.springframework.context.annotation.ClassPathBeanDefinitionScanner.checkCandidate(ClassPathBeanDefinitionScanner.java:361) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.annotation.ClassPathBeanDefinitionScanner.doScan(ClassPathBeanDefinitionScanner.java:288) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.annotation.ComponentScanAnnotationParser.parse(ComponentScanAnnotationParser.java:128) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.annotation.ConfigurationClassParser.doProcessConfigurationClass(ConfigurationClassParser.java:346) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.annotation.ConfigurationClassParser.processConfigurationClass(ConfigurationClassParser.java:281) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.annotation.ConfigurationClassParser.parse(ConfigurationClassParser.java:204) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.annotation.ConfigurationClassParser.parse(ConfigurationClassParser.java:172) ~[spring-context-6.2.7.jar:6.2.7]
+	... 13 common frames omitted
+
+
+> Task :pega-app:bootRun FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':pega-app:bootRun'.
+> Process 'command 'C:\Users\ASUS\scoop\apps\corretto21-jdk\current\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 9s
+69 actionable tasks: 1 executed, 68 up-to-date

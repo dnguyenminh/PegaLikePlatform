@@ -1,8 +1,10 @@
 spring:
   application:
-    name: antigravity-bpm-platform
+    name: bpm-platform
+  profiles:
+    active: dev
   datasource:
-    url: jdbc:postgresql://localhost:5432/antigravity_bpm
+    url: jdbc:postgresql://localhost:5432/pega_db
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:postgres}
     hikari:
@@ -32,7 +34,7 @@ spring:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:antigravity-bpm-platform-secret-key-must-be-at-least-256-bits-long}
+    secret: ${JWT_SECRET:bpm-platform-fecredit-secret-key-must-be-at-least-256-bits-long-for-security}
 
 server:
   port: 8080
@@ -48,6 +50,6 @@ management:
 
 logging:
   level:
-    com.antigravity.pega: DEBUG
+    vn.com.fecredit.bpm: DEBUG
     org.springframework.security: INFO
     org.springframework.web: WARN

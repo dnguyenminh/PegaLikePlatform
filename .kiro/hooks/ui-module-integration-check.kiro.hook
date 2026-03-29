@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "UI Module Integration Check",
+  "description": "After any frontend file is edited, verify that all module chunks export default component correctly and can be loaded by the Shell SPA. Checks: 1) Module JS file exists in dist/, 2) Exports 'default' component, 3) Exports 'routes' and 'navItems'.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/frontend/src/**/*.jsx",
+      "**/frontend/src/**/*.js",
+      "**/frontend/vite.config.js"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A frontend file was edited. Verify UI module integration:\n\n1. Check that the edited module's `frontend/src/index.js` exports: `export { default } from './XxxApp.jsx'` and `export { routes, navItems } from './routes.jsx'`\n2. Check that `vite.config.js` uses `inlineDynamicImports: true` (NOT library mode with externals)\n3. If the module was rebuilt, verify the output JS file size is > 10KB (meaning React is bundled, not external)\n4. Check that the module's root component (XxxApp.jsx) uses `Routes` from react-router-dom correctly\n\nIf any issue is found, fix it immediately and rebuild with `./gradlew :pega-{module}:buildFrontend`."
+  }
+}

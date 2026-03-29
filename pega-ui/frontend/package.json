@@ -1,0 +1,24 @@
+{
+  "name": "@bpm/ui-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5175",
+    "build": "vite build",
+    "preview": "vite preview --port 5175"
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.6.2",
+    "zustand": "^5.0.5",
+    "axios": "^1.9.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@xyflow/react": "^12.6.4",
+    "lucide-react": "^0.511.0",
+    "vite": "^6.2.2"
+  }
+}

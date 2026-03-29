@@ -18,7 +18,7 @@ spring:
 
 logging:
   level:
-    com.antigravity.pega: DEBUG
+    vn.com.fecredit.bpm: DEBUG
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql: TRACE
 

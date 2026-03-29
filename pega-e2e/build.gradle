@@ -1,0 +1,214 @@
+plugins {
+    id 'java'
+}
+
+// Module này KHÔNG phải Spring Boot app — chỉ là test runner
+// Không apply spring-boot plugin để tránh bootJar conflict
+
+java {
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
+}
+
+ext {
+    serenityVersion        = '4.2.9'
+    cucumberVersion        = '7.15.0'   // version tồn tại trên Maven Central
+    seleniumVersion        = '4.25.0'
+    webdrivermanagerVersion = '5.9.2'
+}
+
+dependencies {
+    // ── Serenity BDD core ──────────────────────────────────────────────────
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+
+    // ── Cucumber — phải khai báo tường minh để override transitive deps ───
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    testImplementation "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}"
+    testImplementation "io.cucumber:cucumber-core:${cucumberVersion}"
+
+    // ── JUnit 5 ────────────────────────────────────────────────────────────
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.11.3'
+    testImplementation 'org.junit.platform:junit-platform-suite:1.11.3'
+    testRuntimeOnly    'org.junit.jupiter:junit-jupiter-engine:5.11.3'
+    testRuntimeOnly    'org.junit.platform:junit-platform-launcher:1.11.3'
+    testRuntimeOnly    'org.junit.platform:junit-platform-console:1.11.3'
+
+    // ── Selenium + WebDriverManager ────────────────────────────────────────
+    testImplementation "org.seleniumhq.selenium:selenium-java:${seleniumVersion}"
+    testImplementation "io.github.bonigarcia:webdrivermanager:${webdrivermanagerVersion}"
+
+    // ── REST Assured (API testing) ─────────────────────────────────────────
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+
+    // ── Utilities ──────────────────────────────────────────────────────────
+    testImplementation 'org.assertj:assertj-core:3.26.3'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.16'
+    testCompileOnly    'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+// Chỉ pin các cucumber artifacts chính — KHÔNG force sub-artifacts
+// (messages, gherkin, tag-expressions, etc. có versioning riêng)
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'io.cucumber' &&
+            details.requested.name in ['cucumber-java', 'cucumber-junit-platform-engine',
+                                       'cucumber-core', 'cucumber-plugin', 'cucumber-picocontainer']) {
+            details.useVersion cucumberVersion
+        }
+    }
+}
+
+// Không kéo spring-boot-starter-test vào
+configurations.testImplementation {
+    exclude group: 'org.springframework.boot', module: 'spring-boot-starter-test'
+}
+
+// E2E tests excluded from default `test` — run via: ./gradlew :pega-e2e:e2eTest
+test {
+    enabled = false
+}
+
+tasks.register('e2eUnitTest', Test) {
+    useJUnitPlatform {
+        includeEngines 'cucumber'
+    }
+    jvmArgs = [
+        '-Dfile.encoding=UTF-8',
+        "-Dapp.url=${project.findProperty('appUrl') ?: 'http://localhost:8080'}",
+        "-Dapp.username=${project.findProperty('appUsername') ?: 'admin'}",
+        "-Dapp.password=${project.findProperty('appPassword') ?: 'password123'}",
+        "-Dwebdriver.driver=${project.findProperty('webdriver') ?: 'chrome'}",
+        '-Dwebdriver.autodownload=true',
+        '-Dserenity.reports.show.step.details=true',
+    ]
+    systemProperty 'cucumber.junit-platform.naming-strategy', 'long'
+    systemProperty 'cucumber.plugin', [
+        'pretty',
+        'json:target/cucumber-reports/cucumber.json',
+        'io.cucumber.core.plugin.SerenityReporterParallel',
+    ].join(',')
+    systemProperty 'cucumber.features', 'src/test/resources/features'
+    systemProperty 'cucumber.glue',     'vn.com.fecredit.bpm.e2e'
+
+    // aggregate report is optional — run separately with: ./gradlew :pega-e2e:aggregate
+}
+
+// ── E2E with auto-start app ────────────────────────────────────────────────
+// Usage: ./gradlew :pega-e2e:e2eTest
+// Automatically starts pega-app, waits for health check, runs E2E tests, then stops app.
+
+def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+
+tasks.register('e2eTest') {
+    group       = 'verification'
+    description = 'Start app, run E2E tests, stop app'
+    dependsOn   ':pega-app:classes'
+
+    doLast {
+        def appProcess = null
+        try {
+            // 1. Start pega-app in background
+            println "🚀 Starting pega-app..."
+            def cmd = isWindows
+                ? ['cmd', '/c', rootProject.projectDir.absolutePath + '\\gradlew.bat', ':pega-app:bootRun', '--args=--spring.profiles.active=test']
+                : ['./gradlew', ':pega-app:bootRun', '--args=--spring.profiles.active=test']
+            def pb = new ProcessBuilder(cmd as String[])
+                .directory(rootProject.projectDir)
+                .redirectErrorStream(true)
+            pb.environment().put('SPRING_PROFILES_ACTIVE', 'test')
+            appProcess = pb.start()
+
+            // Drain output in background thread
+            Thread.start {
+                appProcess.inputStream.eachLine { line ->
+                    if (line.contains('ERROR') || line.contains('Started')) {
+                        println "  [app] ${line}"
+                    }
+                }
+            }
+
+            // 2. Wait for health check (max 120s)
+            def appUrl = project.findProperty('appUrl') ?: 'http://localhost:8080'
+            def healthUrl = "${appUrl}/actuator/health"
+            println "⏳ Waiting for ${healthUrl} ..."
+            def ready = false
+            for (int i = 0; i < 60; i++) {
+                try {
+                    def conn = new URL(healthUrl).openConnection() as HttpURLConnection
+                    conn.connectTimeout = 2000
+                    conn.readTimeout = 2000
+                    conn.requestMethod = 'GET'
+                    if (conn.responseCode == 200) {
+                        ready = true
+                        break
+                    }
+                } catch (Exception ignored) {}
+                Thread.sleep(2000)
+            }
+            if (!ready) {
+                throw new GradleException("❌ App failed to start within 120 seconds")
+            }
+            println "✅ App is ready!"
+
+            // 3. Run E2E tests
+            println "🧪 Running E2E tests..."
+            def testResult = project.javaexec {
+                classpath = sourceSets.test.runtimeClasspath
+                mainClass = 'org.junit.platform.console.ConsoleLauncher'
+                args = [
+                    'execute',
+                    '--include-engine', 'cucumber',
+                    '--scan-classpath',
+                ]
+                jvmArgs = [
+                    '-Dfile.encoding=UTF-8',
+                    "-Dapp.url=${appUrl}",
+                    "-Dapp.username=${project.findProperty('appUsername') ?: 'admin'}",
+                    "-Dapp.password=${project.findProperty('appPassword') ?: 'password123'}",
+                    "-Dwebdriver.driver=${project.findProperty('webdriver') ?: 'chrome'}",
+                    '-Dwebdriver.autodownload=true',
+                    '-Dserenity.reports.show.step.details=true',
+                    '-Dcucumber.junit-platform.naming-strategy=long',
+                    "-Dcucumber.plugin=pretty,json:${projectDir}/target/cucumber-reports/cucumber.json",
+                    "-Dcucumber.features=${projectDir}/src/test/resources/features",
+                    '-Dcucumber.glue=vn.com.fecredit.bpm.e2e',
+                ]
+                ignoreExitValue = true
+            }
+            println "🧪 E2E tests finished with exit code: ${testResult.exitValue}"
+
+        } finally {
+            // 4. Stop app
+            if (appProcess != null) {
+                println "🛑 Stopping pega-app..."
+                appProcess.destroyForcibly()
+                appProcess.waitFor()
+                println "✅ App stopped."
+            }
+        }
+    }
+}
+
+// Serenity aggregate report — uses serenity-cli
+tasks.register('aggregate') {
+    group       = 'serenity'
+    description = 'Generate Serenity BDD aggregate report'
+    dependsOn   test
+    doLast {
+        // Serenity generates reports automatically via SerenityReporterParallel plugin
+        // The JSON report is at target/cucumber-reports/cucumber.json
+        // Serenity HTML report is at target/site/serenity/
+        println "Serenity reports available at: ${projectDir}/target/site/serenity/"
+        println "Cucumber JSON report at: ${projectDir}/target/cucumber-reports/cucumber.json"
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}

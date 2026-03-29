@@ -1,10 +1,14 @@
-dependencies {
-    implementation project(':pega-core')
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'com.github.ben-manes.caffeine:caffeine:3.2.0'
+// pega-data — aggregator module
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'com.h2database:h2'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+plugins {
+    id 'java-library'
 }
+
+dependencies {
+    api project(':pega-data:model')
+    api project(':pega-data:transform')
+    api project(':pega-data:page')
+    api project(':pega-data:trigger')
+}
+
+apply from: rootProject.file('gradle/frontend.gradle')

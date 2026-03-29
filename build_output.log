@@ -1,0 +1,191 @@
+> Task :pega-core:compileJava UP-TO-DATE
+> Task :pega-core:processResources UP-TO-DATE
+> Task :pega-core:classes UP-TO-DATE
+> Task :pega-core:jar UP-TO-DATE
+> Task :pega-agentic:compileJava UP-TO-DATE
+> Task :pega-agentic:processResources UP-TO-DATE
+> Task :pega-agentic:classes UP-TO-DATE
+> Task :pega-agentic:jar UP-TO-DATE
+> Task :pega-case:compileJava UP-TO-DATE
+> Task :pega-case:nodeSetup SKIPPED
+> Task :pega-case:npmSetup SKIPPED
+> Task :pega-case:installFrontend UP-TO-DATE
+> Task :pega-case:buildFrontend UP-TO-DATE
+> Task :pega-case:processResources UP-TO-DATE
+> Task :pega-case:classes UP-TO-DATE
+> Task :pega-case:jar UP-TO-DATE
+> Task :pega-data:compileJava UP-TO-DATE
+> Task :pega-data:nodeSetup SKIPPED
+> Task :pega-data:npmSetup SKIPPED
+> Task :pega-data:installFrontend UP-TO-DATE
+> Task :pega-data:buildFrontend UP-TO-DATE
+> Task :pega-data:processResources UP-TO-DATE
+> Task :pega-data:classes UP-TO-DATE
+> Task :pega-data:jar UP-TO-DATE
+> Task :pega-decision:compileJava UP-TO-DATE
+> Task :pega-decision:nodeSetup SKIPPED
+> Task :pega-decision:npmSetup SKIPPED
+> Task :pega-decision:installFrontend UP-TO-DATE
+> Task :pega-decision:buildFrontend UP-TO-DATE
+> Task :pega-decision:processResources UP-TO-DATE
+> Task :pega-decision:classes UP-TO-DATE
+> Task :pega-decision:jar UP-TO-DATE
+> Task :pega-integration:compileJava UP-TO-DATE
+> Task :pega-integration:nodeSetup SKIPPED
+> Task :pega-integration:npmSetup SKIPPED
+> Task :pega-integration:installFrontend UP-TO-DATE
+> Task :pega-integration:buildFrontend UP-TO-DATE
+> Task :pega-integration:processResources UP-TO-DATE
+> Task :pega-integration:classes UP-TO-DATE
+> Task :pega-integration:jar UP-TO-DATE
+> Task :pega-notification:compileJava UP-TO-DATE
+> Task :pega-notification:processResources UP-TO-DATE
+> Task :pega-notification:classes UP-TO-DATE
+> Task :pega-notification:jar UP-TO-DATE
+> Task :pega-sla:compileJava UP-TO-DATE
+> Task :pega-sla:nodeSetup SKIPPED
+> Task :pega-sla:npmSetup SKIPPED
+> Task :pega-sla:installFrontend UP-TO-DATE
+> Task :pega-sla:buildFrontend UP-TO-DATE
+> Task :pega-sla:processResources UP-TO-DATE
+> Task :pega-sla:classes UP-TO-DATE
+> Task :pega-sla:jar UP-TO-DATE
+> Task :pega-reporting:compileJava UP-TO-DATE
+> Task :pega-reporting:nodeSetup SKIPPED
+> Task :pega-reporting:npmSetup SKIPPED
+> Task :pega-reporting:installFrontend UP-TO-DATE
+> Task :pega-reporting:buildFrontend UP-TO-DATE
+> Task :pega-reporting:processResources UP-TO-DATE
+> Task :pega-reporting:classes UP-TO-DATE
+> Task :pega-reporting:jar UP-TO-DATE
+> Task :pega-security:compileJava UP-TO-DATE
+> Task :pega-security:nodeSetup SKIPPED
+> Task :pega-security:npmSetup SKIPPED
+> Task :pega-security:installFrontend UP-TO-DATE
+> Task :pega-security:buildFrontend UP-TO-DATE
+> Task :pega-security:processResources UP-TO-DATE
+> Task :pega-security:classes UP-TO-DATE
+> Task :pega-security:jar UP-TO-DATE
+> Task :pega-ui:compileJava UP-TO-DATE
+> Task :pega-ui:processResources NO-SOURCE
+> Task :pega-ui:classes UP-TO-DATE
+> Task :pega-ui:jar UP-TO-DATE
+> Task :pega-workflow:compileJava UP-TO-DATE
+> Task :pega-workflow:nodeSetup SKIPPED
+> Task :pega-workflow:npmSetup SKIPPED
+> Task :pega-workflow:installFrontend UP-TO-DATE
+> Task :pega-workflow:buildFrontend UP-TO-DATE
+> Task :pega-workflow:processResources UP-TO-DATE
+> Task :pega-workflow:classes UP-TO-DATE
+> Task :pega-workflow:jar UP-TO-DATE
+> Task :pega-app:compileJava UP-TO-DATE
+> Task :pega-app:processResources UP-TO-DATE
+> Task :pega-app:classes UP-TO-DATE
+> Task :pega-app:resolveMainClassName UP-TO-DATE
+
+> Task :pega-app:bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-03-21T00:05:52.369+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : Starting PegaBpmBackendApplication using Java 21.0.9 with PID 62704 (C:\projects\kotlin\PegaLikePlatform\pega-app\build\classes\java\main started by ASUS in C:\projects\kotlin\PegaLikePlatform\pega-app)
+2026-03-21T00:05:52.377+07:00 DEBUG 62704 --- [antigravity-bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : Running with Spring Boot v3.5.0, Spring v6.2.7
+2026-03-21T00:05:52.377+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] v.c.f.bpm.app.PegaBpmBackendApplication  : The following 1 profile is active: "dev"
+2026-03-21T00:05:54.123+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-21T00:05:54.413+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 270 ms. Found 41 JPA repository interfaces.
+2026-03-21T00:05:57.707+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-21T00:05:57.739+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-21T00:05:57.740+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-03-21T00:05:57.930+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-21T00:05:57.932+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5445 ms
+2026-03-21T00:05:58.494+07:00 DEBUG 62704 --- [antigravity-bpm-platform] [           main] v.c.f.b.a.c.TestFriendlyResponseFilter   : Filter 'testFriendlyResponseFilter' configured for use
+2026-03-21T00:05:58.496+07:00 DEBUG 62704 --- [antigravity-bpm-platform] [           main] v.c.f.b.a.s.TenantResolutionFilter       : Filter 'tenantResolutionFilter' configured for use
+2026-03-21T00:05:58.551+07:00  WARN 62704 --- [antigravity-bpm-platform] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/autoconfigure/sql/init/DataSourceInitializationConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Cannot load driver class: org.h2.Driver
+2026-03-21T00:05:58.559+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-03-21T00:05:58.598+07:00  INFO 62704 --- [antigravity-bpm-platform] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-03-21T00:05:58.627+07:00 ERROR 62704 --- [antigravity-bpm-platform] [           main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/autoconfigure/sql/init/DataSourceInitializationConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Cannot load driver class: org.h2.Driver
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:328) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.7.jar:6.2.7]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:753) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar:3.5.0]
+	at vn.com.fecredit.bpm.app.PegaBpmBackendApplication.main(PegaBpmBackendApplication.java:18) ~[main/:na]
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/autoconfigure/sql/init/DataSourceInitializationConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Cannot load driver class: org.h2.Driver
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:315) ~[spring-beans-6.2.7.jar:6.2.7]
+	... 10 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Cannot load driver class: org.h2.Driver
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1682) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1628) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.2.7.jar:6.2.7]
+	... 20 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Cannot load driver class: org.h2.Driver
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:199) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:88) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:168) ~[spring-beans-6.2.7.jar:6.2.7]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-6.2.7.jar:6.2.7]
+	... 33 common frames omitted
+Caused by: java.lang.IllegalStateException: Cannot load driver class: org.h2.Driver
+	at org.springframework.util.Assert.state(Assert.java:101) ~[spring-core-6.2.7.jar:6.2.7]
+	at org.springframework.boot.autoconfigure.jdbc.DataSourceProperties.findDriverClassName(DataSourceProperties.java:184) ~[spring-boot-autoconfigure-3.5.0.jar:3.5.0]
+	at org.springframework.boot.autoconfigure.jdbc.DataSourceProperties.determineDriverClassName(DataSourceProperties.java:174) ~[spring-boot-autoconfigure-3.5.0.jar:3.5.0]
+	at org.springframework.boot.autoconfigure.jdbc.PropertiesJdbcConnectionDetails.getDriverClassName(PropertiesJdbcConnectionDetails.java:49) ~[spring-boot-autoconfigure-3.5.0.jar:3.5.0]
+	at org.springframework.boot.autoconfigure.jdbc.DataSourceConfiguration.createDataSource(DataSourceConfiguration.java:62) ~[spring-boot-autoconfigure-3.5.0.jar:3.5.0]
+	at org.springframework.boot.autoconfigure.jdbc.DataSourceConfiguration$Hikari.dataSource(DataSourceConfiguration.java:127) ~[spring-boot-autoconfigure-3.5.0.jar:3.5.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:171) ~[spring-beans-6.2.7.jar:6.2.7]
+	... 36 common frames omitted
+
+
+> Task :pega-app:bootRun FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':pega-app:bootRun'.
+> Process 'command 'C:\Users\ASUS\scoop\apps\corretto21-jdk\current\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 19s
+55 actionable tasks: 1 executed, 54 up-to-date

@@ -1,6 +1,14 @@
-dependencies {
-    implementation project(':pega-core')
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'com.github.ben-manes.caffeine:caffeine:3.2.0'
+// pega-decision — aggregator module
+
+plugins {
+    id 'java-library'
 }
+
+dependencies {
+    api project(':pega-decision:table')
+    api project(':pega-decision:tree')
+    api project(':pega-decision:when')
+    api project(':pega-decision:expression')
+}
+
+apply from: rootProject.file('gradle/frontend.gradle')

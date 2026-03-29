@@ -5,12 +5,17 @@ plugins {
 }
 
 allprojects {
-    group = 'com.antigravity.pega'
+    group = 'vn.com.fecredit.bpm'
     version = '0.0.1-SNAPSHOT'
 
     repositories {
         mavenCentral()
     }
+}
+
+// ─── Centralized version catalog ─────────────────────────────────────────────
+ext {
+    jqwikVersion = '1.9.1'
 }
 
 subprojects {
@@ -32,21 +37,102 @@ subprojects {
         compileOnly 'org.projectlombok:lombok'
         annotationProcessor 'org.projectlombok:lombok'
         testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testImplementation "net.jqwik:jqwik:${jqwikVersion}"
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
 
     test {
         useJUnitPlatform()
         jvmArgs += '--enable-preview'
+
+        // Parallel test execution — use half of available cores for forked JVMs
+        maxParallelForks = Runtime.runtime.availableProcessors().intdiv(2) ?: 1
+
+        // JUnit 5: run test CLASSES in parallel, methods within a class sequentially
+        systemProperty 'junit.jupiter.execution.parallel.enabled', 'true'
+        systemProperty 'junit.jupiter.execution.parallel.mode.default', 'same_thread'
+        systemProperty 'junit.jupiter.execution.parallel.mode.classes.default', 'concurrent'
+        systemProperty 'junit.jupiter.execution.parallel.config.strategy', 'dynamic'
+        systemProperty 'junit.jupiter.execution.parallel.config.dynamic.factor', '2'
+
+        // Fork a new JVM every 100 tests to prevent memory leaks
+        forkEvery = 100
     }
 
     tasks.withType(JavaCompile) {
         options.encoding = 'UTF-8'
-        options.compilerArgs << '-parameters'
-        options.compilerArgs << '--enable-preview'
+        options.compilerArgs += ['-parameters', '--enable-preview']
+        options.fork = true
+        options.forkOptions.memoryMaximumSize = '1g'
     }
 
     tasks.withType(JavaExec) {
         jvmArgs += '--enable-preview'
     }
+}
+
+// ─── Plugin-based UI: Frontend Build Tasks ───────────────────────────────────
+// Kiến trúc: 1 server duy nhất (pega-app).
+// - Mỗi module build Vite library mode → JAR resources tại static/modules/<id>/
+// - pega-app/frontend là Shell SPA, build vào pega-app JAR tại static/ui/
+// - Không có multi-server, không có Module Federation.
+
+def frontendModules = [
+    'pega-case', 'pega-workflow', 'pega-decision', 'pega-data',
+    'pega-integration', 'pega-sla', 'pega-security', 'pega-reporting',
+    'pega-ui'
+]
+
+// Install tất cả module frontends
+tasks.register('installAllFrontends') {
+    group = 'frontend'
+    description = 'npm install cho tất cả module frontends'
+    dependsOn frontendModules.collect { ":${it}:installFrontend" }
+}
+
+// Build tất cả module frontends (library mode → copy vào JAR resources)
+tasks.register('buildAllFrontends') {
+    group = 'frontend'
+    description = 'Build tất cả module frontends (library mode) và copy vào JAR resources'
+    dependsOn frontendModules.collect { ":${it}:copyFrontendToResources" }
+}
+
+def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+def npmCmd = isWindows ? ['cmd', '/c', 'npm'] : ['npm']
+
+// Install shell frontend (pega-app/frontend)
+tasks.register('installShellFrontend') {
+    group = 'frontend'
+    description = 'npm install cho shell frontend (pega-app/frontend)'
+    doNotTrackState('node_modules contains symlinks that cannot be snapshotted')
+    outputs.upToDateWhen { file('pega-app/frontend/node_modules').exists() }
+    doLast {
+        exec {
+            workingDir file('pega-app/frontend')
+            commandLine npmCmd + ['install']
+        }
+    }
+}
+
+// Build shell frontend → pega-app/src/main/resources/static/ui/
+tasks.register('buildShellFrontend') {
+    group = 'frontend'
+    description = 'Build shell SPA (pega-app/frontend) vào pega-app JAR resources'
+    dependsOn 'installShellFrontend'
+    inputs.dir('pega-app/frontend/src')
+    inputs.file('pega-app/frontend/vite.config.js')
+    outputs.dir('pega-app/src/main/resources/static/ui')
+    doLast {
+        exec {
+            workingDir file('pega-app/frontend')
+            commandLine npmCmd + ['run', 'build']
+        }
+    }
+}
+
+// Build toàn bộ: tất cả modules + shell
+tasks.register('buildFullFrontend') {
+    group = 'frontend'
+    description = 'Build toàn bộ Plugin-based UI: tất cả modules + shell'
+    dependsOn 'buildAllFrontends', 'buildShellFrontend'
 }

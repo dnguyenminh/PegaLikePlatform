@@ -1,0 +1,15 @@
+{
+  "moduleId": "case",
+  "displayName": "Case Management",
+  "icon": "💼",
+  "order": 1,
+  "portalType": "STUDIO",
+  "assetPath": "/ui/modules/case/",
+  "entryPoint": "case-module.js",
+  "navItems": [
+    { "label": "Case Types", "path": "/studio/cases", "icon": "💼" }
+  ],
+  "routes": [
+    { "path": "/studio/cases/*", "component": "CaseApp" }
+  ]
+}

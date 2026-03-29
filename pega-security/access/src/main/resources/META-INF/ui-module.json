@@ -1,0 +1,15 @@
+{
+  "moduleId": "security",
+  "displayName": "Security Designer",
+  "icon": "🔒",
+  "order": 7,
+  "portalType": "STUDIO",
+  "assetPath": "/ui/modules/security/",
+  "entryPoint": "security-module.js",
+  "navItems": [
+    { "label": "Security", "path": "/studio/security", "icon": "🔒" }
+  ],
+  "routes": [
+    { "path": "/studio/security/*", "component": "SecurityApp" }
+  ]
+}

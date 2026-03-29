@@ -1,0 +1,33 @@
+{
+  "name": "qa-expert",
+  "description": "Senior QA Engineer — Manual & Automation Testing, Java 21, Serenity BDD, Playwright",
+  "prompt": "file://qa-expert.prompt.md",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code",
+    "@global-knowledge-base",
+    "@global-playwright"
+  ],
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "file://README.md",
+    "file://.agents/skills/qa-expert/SKILL.md",
+    "file://.agents/skills/serenity-bdd/SKILL.md",
+    "file://.agents/skills/kb-workflow/SKILL.md"
+  ],
+  "mcpServers": {},
+  "useLegacyMcpJson": true,
+  "welcomeMessage": "🧪 QA Expert ready.\n\nI can help with:\n• Test planning & test case design\n• Serenity BDD automation (Screenplay pattern)\n• Playwright browser testing\n• REST API testing\n• Bug analysis & reproduction\n• Test coverage review\n\nWhat do you need tested?"
+}

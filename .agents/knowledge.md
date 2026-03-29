@@ -2,6 +2,8 @@
 
 This file registers all architectural knowledge, skills, workflows, hooks, and orchestration patterns for the BPM Platform.
 
+> **AI Agents**: Đọc [INSTRUCTIONS.md](./INSTRUCTIONS.md) trước khi làm bất kỳ thay đổi nào. File này chứa tất cả ràng buộc bắt buộc về package naming, testing, Gradle, và kiến trúc frontend.
+
 ## Core Documentation
 - [High-Level Modules](./knowledge/modules.md)
 - [Technical Architecture KB](./knowledge/architecture.md)

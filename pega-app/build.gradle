@@ -17,6 +17,7 @@ dependencies {
     implementation project(':pega-ui')
     implementation project(':pega-notification')
     implementation project(':pega-agentic')
+    implementation project(':pega-devops')
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -36,7 +37,7 @@ dependencies {
     runtimeOnly 'org.postgresql:postgresql'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'com.h2database:h2'
+    runtimeOnly 'com.h2database:h2'
     testImplementation "net.serenity-bdd:serenity-core:4.2.16"
     testImplementation "net.serenity-bdd:serenity-junit5:4.2.16"
     testImplementation "net.serenity-bdd:serenity-screenplay:4.2.16"
@@ -60,4 +61,46 @@ tasks.named('test') {
     dependsOn cleanLockedTestOutput
     useJUnitPlatform()
     systemProperty "cucumber.object-factory", "io.cucumber.spring.SpringFactory"
+    // Exclude E2E tests from default test task — run separately with integration profile
+    if (!System.getProperty('spring.profiles.active', '').contains('integration')) {
+        exclude '**/e2e/**'
+    }
 }
+
+// ─── Shell Frontend Build ─────────────────────────────────────────────────────
+// Shell SPA (pega-app/frontend) build vào src/main/resources/static/ui/
+// Được tích hợp vào processResources để tự động build khi build JAR.
+
+def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+def npmCmd = isWindows ? ['cmd', '/c', 'npm'] : ['npm']
+def shellFrontendDir = file('frontend')
+
+tasks.register('installShellFrontend') {
+    group = 'frontend'
+    description = 'npm install cho shell frontend'
+    doNotTrackState('node_modules contains symlinks that cannot be snapshotted')
+    outputs.upToDateWhen { file('frontend/node_modules').exists() }
+    doLast {
+        exec {
+            workingDir shellFrontendDir
+            commandLine npmCmd + ['install']
+        }
+    }
+}
+
+tasks.register('buildShellFrontend') {
+    group = 'frontend'
+    description = 'Build shell SPA vào src/main/resources/static/ui/'
+    dependsOn 'installShellFrontend'
+    inputs.dir('frontend/src')
+    inputs.file('frontend/vite.config.js')
+    outputs.dir('src/main/resources/static/ui')
+    doLast {
+        exec {
+            workingDir shellFrontendDir
+            commandLine npmCmd + ['run', 'build']
+        }
+    }
+}
+
+processResources.dependsOn 'buildShellFrontend'

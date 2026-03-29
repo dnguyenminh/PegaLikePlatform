@@ -1,0 +1,541 @@
+Initialized native services in: C:\Users\ASUS\.gradle\native
+Initialized jansi services in: C:\Users\ASUS\.gradle\native
+Found daemon DaemonInfo{pid=50572, address=[6f1aeeaa-df96-4812-a3cc-9927366804e1 port:49232, addresses:[/127.0.0.1]], state=Idle, lastBusy=1773989639863, context=DefaultDaemonContext[uid=470fb2f0-161d-4ed9-9d61-6b8a1b4d9f4a,javaHome=C:\Users\ASUS\scoop\apps\vscode\1.112.0\data\extensions\redhat.java-1.53.0-win32-x64\jre\21.0.10-win32-x86_64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\ASUS\.gradle\daemon,pid=50572,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Users\ASUS\scoop\apps\corretto21-jdk\current (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=470fb2f0-161d-4ed9-9d61-6b8a1b4d9f4a,javaHome=C:\Users\ASUS\scoop\apps\vscode\1.112.0\data\extensions\redhat.java-1.53.0-win32-x64\jre\21.0.10-win32-x86_64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\ASUS\.gradle\daemon,pid=50572,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+
+  Looking for a different daemon...
+The client will now receive all logging from the daemon (pid: 36876). The daemon log file: C:\Users\ASUS\.gradle\daemon\8.14\daemon-36876.out.log
+Starting 7th build in daemon [uptime: 24 mins 54.207 secs, performance: 100%, GC rate: 0.00/s, heap usage: 0% of 512 MiB, non-heap usage: 18% of 384 MiB]
+Using 24 worker leases.
+Now considering [C:\projects\kotlin\PegaLikePlatform] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Settings evaluated using settings file 'C:\projects\kotlin\PegaLikePlatform\settings.gradle'.
+Projects loaded. Root project using build file 'C:\projects\kotlin\PegaLikePlatform\build.gradle'.
+Included projects: [root project 'antigravity-bpm-platform', project ':pega-agentic', project ':pega-app', project ':pega-case', project ':pega-core', project ':pega-data', project ':pega-decision', project ':pega-devops', project ':pega-integration', project ':pega-notification', project ':pega-reporting', project ':pega-security', project ':pega-sla', project ':pega-ui', project ':pega-workflow']
+
+> Configure project :
+Evaluating root project 'antigravity-bpm-platform' using build file 'C:\projects\kotlin\PegaLikePlatform\build.gradle'.
+Resolved plugin [id: 'java']
+Resolved plugin [id: 'org.springframework.boot', version: '3.5.0', apply: false]
+Resolved plugin [id: 'io.spring.dependency-management', version: '1.1.7', apply: false]
+Resolved plugin [id: 'com.github.node-gradle.node', version: '7.1.0', apply: false]
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-agentic'
+Applying dependency management to configuration 'apiElements' in project 'pega-agentic'
+Applying dependency management to configuration 'archives' in project 'pega-agentic'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-agentic'
+Applying dependency management to configuration 'compileOnly' in project 'pega-agentic'
+Applying dependency management to configuration 'default' in project 'pega-agentic'
+Applying dependency management to configuration 'implementation' in project 'pega-agentic'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-agentic'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-agentic'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-agentic'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-agentic'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-agentic'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-agentic'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-agentic'
+Applying dependency management to configuration 'testImplementation' in project 'pega-agentic'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-agentic'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-agentic'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-agentic'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-app'
+Applying dependency management to configuration 'apiElements' in project 'pega-app'
+Applying dependency management to configuration 'archives' in project 'pega-app'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-app'
+Applying dependency management to configuration 'compileOnly' in project 'pega-app'
+Applying dependency management to configuration 'default' in project 'pega-app'
+Applying dependency management to configuration 'implementation' in project 'pega-app'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-app'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-app'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-app'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-app'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-app'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-app'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-app'
+Applying dependency management to configuration 'testImplementation' in project 'pega-app'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-app'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-app'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-app'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-case'
+Applying dependency management to configuration 'apiElements' in project 'pega-case'
+Applying dependency management to configuration 'archives' in project 'pega-case'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-case'
+Applying dependency management to configuration 'compileOnly' in project 'pega-case'
+Applying dependency management to configuration 'default' in project 'pega-case'
+Applying dependency management to configuration 'implementation' in project 'pega-case'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-case'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-case'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-case'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-case'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-case'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-case'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-case'
+Applying dependency management to configuration 'testImplementation' in project 'pega-case'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-case'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-case'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-case'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-core'
+Applying dependency management to configuration 'apiElements' in project 'pega-core'
+Applying dependency management to configuration 'archives' in project 'pega-core'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-core'
+Applying dependency management to configuration 'compileOnly' in project 'pega-core'
+Applying dependency management to configuration 'default' in project 'pega-core'
+Applying dependency management to configuration 'implementation' in project 'pega-core'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-core'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-core'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-core'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-core'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-core'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-core'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-core'
+Applying dependency management to configuration 'testImplementation' in project 'pega-core'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-core'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-core'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-core'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-data'
+Applying dependency management to configuration 'apiElements' in project 'pega-data'
+Applying dependency management to configuration 'archives' in project 'pega-data'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-data'
+Applying dependency management to configuration 'compileOnly' in project 'pega-data'
+Applying dependency management to configuration 'default' in project 'pega-data'
+Applying dependency management to configuration 'implementation' in project 'pega-data'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-data'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-data'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-data'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-data'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-data'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-data'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-data'
+Applying dependency management to configuration 'testImplementation' in project 'pega-data'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-data'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-data'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-data'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-decision'
+Applying dependency management to configuration 'apiElements' in project 'pega-decision'
+Applying dependency management to configuration 'archives' in project 'pega-decision'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-decision'
+Applying dependency management to configuration 'compileOnly' in project 'pega-decision'
+Applying dependency management to configuration 'default' in project 'pega-decision'
+Applying dependency management to configuration 'implementation' in project 'pega-decision'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-decision'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-decision'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-decision'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-decision'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-decision'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-decision'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-decision'
+Applying dependency management to configuration 'testImplementation' in project 'pega-decision'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-decision'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-decision'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-decision'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-devops'
+Applying dependency management to configuration 'apiElements' in project 'pega-devops'
+Applying dependency management to configuration 'archives' in project 'pega-devops'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-devops'
+Applying dependency management to configuration 'compileOnly' in project 'pega-devops'
+Applying dependency management to configuration 'default' in project 'pega-devops'
+Applying dependency management to configuration 'implementation' in project 'pega-devops'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-devops'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-devops'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-devops'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-devops'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-devops'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-devops'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-devops'
+Applying dependency management to configuration 'testImplementation' in project 'pega-devops'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-devops'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-devops'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-devops'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-integration'
+Applying dependency management to configuration 'apiElements' in project 'pega-integration'
+Applying dependency management to configuration 'archives' in project 'pega-integration'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-integration'
+Applying dependency management to configuration 'compileOnly' in project 'pega-integration'
+Applying dependency management to configuration 'default' in project 'pega-integration'
+Applying dependency management to configuration 'implementation' in project 'pega-integration'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-integration'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-integration'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-integration'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-integration'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-integration'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-integration'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-integration'
+Applying dependency management to configuration 'testImplementation' in project 'pega-integration'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-integration'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-integration'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-integration'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-notification'
+Applying dependency management to configuration 'apiElements' in project 'pega-notification'
+Applying dependency management to configuration 'archives' in project 'pega-notification'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-notification'
+Applying dependency management to configuration 'compileOnly' in project 'pega-notification'
+Applying dependency management to configuration 'default' in project 'pega-notification'
+Applying dependency management to configuration 'implementation' in project 'pega-notification'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-notification'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-notification'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-notification'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-notification'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-notification'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-notification'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-notification'
+Applying dependency management to configuration 'testImplementation' in project 'pega-notification'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-notification'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-notification'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-notification'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-reporting'
+Applying dependency management to configuration 'apiElements' in project 'pega-reporting'
+Applying dependency management to configuration 'archives' in project 'pega-reporting'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-reporting'
+Applying dependency management to configuration 'compileOnly' in project 'pega-reporting'
+Applying dependency management to configuration 'default' in project 'pega-reporting'
+Applying dependency management to configuration 'implementation' in project 'pega-reporting'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-reporting'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-reporting'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-reporting'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-reporting'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-reporting'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-reporting'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-reporting'
+Applying dependency management to configuration 'testImplementation' in project 'pega-reporting'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-reporting'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-reporting'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-reporting'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-security'
+Applying dependency management to configuration 'apiElements' in project 'pega-security'
+Applying dependency management to configuration 'archives' in project 'pega-security'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-security'
+Applying dependency management to configuration 'compileOnly' in project 'pega-security'
+Applying dependency management to configuration 'default' in project 'pega-security'
+Applying dependency management to configuration 'implementation' in project 'pega-security'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-security'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-security'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-security'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-security'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-security'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-security'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-security'
+Applying dependency management to configuration 'testImplementation' in project 'pega-security'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-security'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-security'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-security'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-sla'
+Applying dependency management to configuration 'apiElements' in project 'pega-sla'
+Applying dependency management to configuration 'archives' in project 'pega-sla'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-sla'
+Applying dependency management to configuration 'compileOnly' in project 'pega-sla'
+Applying dependency management to configuration 'default' in project 'pega-sla'
+Applying dependency management to configuration 'implementation' in project 'pega-sla'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-sla'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-sla'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-sla'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-sla'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-sla'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-sla'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-sla'
+Applying dependency management to configuration 'testImplementation' in project 'pega-sla'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-sla'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-sla'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-sla'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-ui'
+Applying dependency management to configuration 'apiElements' in project 'pega-ui'
+Applying dependency management to configuration 'archives' in project 'pega-ui'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-ui'
+Applying dependency management to configuration 'compileOnly' in project 'pega-ui'
+Applying dependency management to configuration 'default' in project 'pega-ui'
+Applying dependency management to configuration 'implementation' in project 'pega-ui'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-ui'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-ui'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-ui'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-ui'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-ui'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-ui'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-ui'
+Applying dependency management to configuration 'testImplementation' in project 'pega-ui'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-ui'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-ui'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-ui'
+Applying dependency management to configuration 'annotationProcessor' in project 'pega-workflow'
+Applying dependency management to configuration 'apiElements' in project 'pega-workflow'
+Applying dependency management to configuration 'archives' in project 'pega-workflow'
+Applying dependency management to configuration 'compileClasspath' in project 'pega-workflow'
+Applying dependency management to configuration 'compileOnly' in project 'pega-workflow'
+Applying dependency management to configuration 'default' in project 'pega-workflow'
+Applying dependency management to configuration 'implementation' in project 'pega-workflow'
+Applying dependency management to configuration 'mainSourceElements' in project 'pega-workflow'
+Applying dependency management to configuration 'runtimeClasspath' in project 'pega-workflow'
+Applying dependency management to configuration 'runtimeElements' in project 'pega-workflow'
+Applying dependency management to configuration 'runtimeOnly' in project 'pega-workflow'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'pega-workflow'
+Applying dependency management to configuration 'testCompileClasspath' in project 'pega-workflow'
+Applying dependency management to configuration 'testCompileOnly' in project 'pega-workflow'
+Applying dependency management to configuration 'testImplementation' in project 'pega-workflow'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'pega-workflow'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'pega-workflow'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'pega-workflow'
+
+> Configure project :pega-agentic
+Evaluating project ':pega-agentic' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-agentic\build.gradle'.
+
+> Configure project :pega-app
+Evaluating project ':pega-app' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-app\build.gradle'.
+Resolved plugin [id: 'org.springframework.boot']
+Resolved plugin [id: 'io.spring.dependency-management']
+Resolved plugin [id: 'net.serenity-bdd.serenity-gradle-plugin', version: '4.2.16']
+Applying dependency management to configuration 'bootArchives' in project 'pega-app'
+Applying dependency management to configuration 'productionRuntimeClasspath' in project 'pega-app'
+Applying dependency management to configuration 'developmentOnly' in project 'pega-app'
+Applying dependency management to configuration 'testAndDevelopmentOnly' in project 'pega-app'
+
+> Configure project :pega-case
+Evaluating project ':pega-case' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-case\build.gradle'.
+
+> Configure project :pega-core
+Evaluating project ':pega-core' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-core\build.gradle'.
+
+> Configure project :pega-data
+Evaluating project ':pega-data' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-data\build.gradle'.
+
+> Configure project :pega-decision
+Evaluating project ':pega-decision' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-decision\build.gradle'.
+
+> Configure project :pega-devops
+Evaluating project ':pega-devops' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-devops\build.gradle'.
+
+> Configure project :pega-integration
+Evaluating project ':pega-integration' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-integration\build.gradle'.
+
+> Configure project :pega-notification
+Evaluating project ':pega-notification' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-notification\build.gradle'.
+
+> Configure project :pega-reporting
+Evaluating project ':pega-reporting' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-reporting\build.gradle'.
+
+> Configure project :pega-security
+Evaluating project ':pega-security' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-security\build.gradle'.
+
+> Configure project :pega-sla
+Evaluating project ':pega-sla' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-sla\build.gradle'.
+
+> Configure project :pega-ui
+Evaluating project ':pega-ui' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-ui\build.gradle'.
+
+> Configure project :pega-workflow
+Evaluating project ':pega-workflow' using build file 'C:\projects\kotlin\PegaLikePlatform\pega-workflow\build.gradle'.
+All projects evaluated.
+Task path ':pega-reporting:classes' matched project ':pega-reporting'
+Task name matched 'classes'
+Selected primary task 'classes' from project :pega-reporting
+Resolving global dependency management for project 'pega-reporting'
+Excluding []
+Excluding []
+Resolving global dependency management for project 'pega-case'
+Excluding []
+Excluding []
+Resolving global dependency management for project 'pega-core'
+Excluding []
+Excluding []
+Resolving global dependency management for project 'pega-decision'
+Excluding []
+Excluding []
+Resolving global dependency management for project 'pega-notification'
+Excluding []
+Excluding []
+Resolving global dependency management for project 'pega-sla'
+Excluding []
+Excluding []
+Tasks to be executed: [task ':pega-core:compileJava', task ':pega-core:processResources', task ':pega-core:classes', task ':pega-core:jar', task ':pega-case:compileJava', task ':pega-case:processResources', task ':pega-case:classes', task ':pega-case:jar', task ':pega-decision:compileJava', task ':pega-decision:processResources', task ':pega-decision:classes', task ':pega-decision:jar', task ':pega-notification:compileJava', task ':pega-notification:processResources', task ':pega-notification:classes', task ':pega-notification:jar', task ':pega-sla:compileJava', task ':pega-sla:processResources', task ':pega-sla:classes', task ':pega-sla:jar', task ':pega-reporting:compileJava', task ':pega-reporting:processResources', task ':pega-reporting:classes']
+Tasks that were excluded: [task ':pega-reporting:buildFrontend', task ':pega-case:buildFrontend', task ':pega-sla:buildFrontend', task ':pega-decision:buildFrontend']
+Resolve mutations for :pega-core:compileJava (Thread[#1755,Execution worker,5,main]) started.
+:pega-core:compileJava (Thread[#1768,Execution worker Thread 14,5,main]) started.
+
+> Task :pega-core:compileJava UP-TO-DATE
+Caching disabled for task ':pega-core:compileJava' because:
+  Build cache is disabled
+Skipping task ':pega-core:compileJava' as it is up-to-date.
+Resolve mutations for :pega-core:processResources (Thread[#1768,Execution worker Thread 14,5,main]) started.
+:pega-core:processResources (Thread[#1768,Execution worker Thread 14,5,main]) started.
+
+> Task :pega-core:processResources UP-TO-DATE
+Caching disabled for task ':pega-core:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-core:processResources' as it is up-to-date.
+Resolve mutations for :pega-core:classes (Thread[#1768,Execution worker Thread 14,5,main]) started.
+:pega-core:classes (Thread[#1768,Execution worker Thread 14,5,main]) started.
+
+> Task :pega-core:classes UP-TO-DATE
+Skipping task ':pega-core:classes' as it has no actions.
+Resolve mutations for :pega-core:jar (Thread[#1768,Execution worker Thread 14,5,main]) started.
+:pega-core:jar (Thread[#1776,Execution worker Thread 22,5,main]) started.
+
+> Task :pega-core:jar UP-TO-DATE
+Caching disabled for task ':pega-core:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-core:jar' as it is up-to-date.
+work action resolve pega-core-0.0.1-SNAPSHOT.jar (project :pega-core) (Thread[#1776,Execution worker Thread 22,5,main]) started.
+Resolve mutations for :pega-case:compileJava (Thread[#1776,Execution worker Thread 22,5,main]) started.
+:pega-case:compileJava (Thread[#1776,Execution worker Thread 22,5,main]) started.
+
+> Task :pega-case:compileJava
+Caching disabled for task ':pega-case:compileJava' because:
+  Build cache is disabled
+Task ':pega-case:compileJava' is not up-to-date because:
+  Input property 'stableSources' file C:\projects\kotlin\PegaLikePlatform\pega-case\src\main\java\vn\com\fecredit\bpm\cases\engine\CaseManagementEngine.java has changed.
+  Input property 'stableSources' file C:\projects\kotlin\PegaLikePlatform\pega-case\src\main\java\vn\com\fecredit\bpm\cases\service\CaseAssignmentService.java has been added.
+  Input property 'stableSources' file C:\projects\kotlin\PegaLikePlatform\pega-case\src\main\java\vn\com\fecredit\bpm\cases\service\CaseDefinitionService.java has been added.
+  and more...
+Compilation mode: in-process compilation
+Created classpath snapshot for incremental compilation in 0.278 secs.
+Compiling with toolchain 'C:\Users\ASUS\scoop\apps\corretto21-jdk\current'.
+Compiling with JDK Java compiler API.
+Incremental compilation of 10 classes completed in 4.304 secs.
+Class dependency analysis for incremental compilation took 0.269 secs.
+Resolve mutations for :pega-case:processResources (Thread[#1776,Execution worker Thread 22,5,main]) started.
+:pega-case:processResources (Thread[#1776,Execution worker Thread 22,5,main]) started.
+
+> Task :pega-case:processResources UP-TO-DATE
+Caching disabled for task ':pega-case:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-case:processResources' as it is up-to-date.
+Resolve mutations for :pega-case:classes (Thread[#1776,Execution worker Thread 22,5,main]) started.
+:pega-case:classes (Thread[#1776,Execution worker Thread 22,5,main]) started.
+
+> Task :pega-case:classes
+Skipping task ':pega-case:classes' as it has no actions.
+Resolve mutations for :pega-case:jar (Thread[#1771,Execution worker Thread 17,5,main]) started.
+:pega-case:jar (Thread[#1771,Execution worker Thread 17,5,main]) started.
+
+> Task :pega-case:jar
+Caching disabled for task ':pega-case:jar' because:
+  Build cache is disabled
+  Not worth caching
+Task ':pega-case:jar' is not up-to-date because:
+  Input property 'rootSpec$1' file C:\projects\kotlin\PegaLikePlatform\pega-case\build\classes\java\main\vn\com\fecredit\bpm\cases\engine\CaseManagementEngine.class has changed.
+  Input property 'rootSpec$1' file C:\projects\kotlin\PegaLikePlatform\pega-case\build\classes\java\main\vn\com\fecredit\bpm\cases\service\CaseAssignmentService.class has been added.
+  Input property 'rootSpec$1' file C:\projects\kotlin\PegaLikePlatform\pega-case\build\classes\java\main\vn\com\fecredit\bpm\cases\service\CaseDefinitionService.class has been added.
+  and more...
+work action resolve pega-case-0.0.1-SNAPSHOT.jar (project :pega-case) (Thread[#1771,Execution worker Thread 17,5,main]) started.
+Resolve mutations for :pega-decision:compileJava (Thread[#1771,Execution worker Thread 17,5,main]) started.
+:pega-decision:compileJava (Thread[#1771,Execution worker Thread 17,5,main]) started.
+
+> Task :pega-decision:compileJava UP-TO-DATE
+Caching disabled for task ':pega-decision:compileJava' because:
+  Build cache is disabled
+Skipping task ':pega-decision:compileJava' as it is up-to-date.
+Resolve mutations for :pega-decision:processResources (Thread[#1771,Execution worker Thread 17,5,main]) started.
+:pega-decision:processResources (Thread[#1771,Execution worker Thread 17,5,main]) started.
+
+> Task :pega-decision:processResources UP-TO-DATE
+Caching disabled for task ':pega-decision:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-decision:processResources' as it is up-to-date.
+Resolve mutations for :pega-decision:classes (Thread[#1771,Execution worker Thread 17,5,main]) started.
+:pega-decision:classes (Thread[#1759,Execution worker Thread 5,5,main]) started.
+
+> Task :pega-decision:classes UP-TO-DATE
+Skipping task ':pega-decision:classes' as it has no actions.
+Resolve mutations for :pega-decision:jar (Thread[#1759,Execution worker Thread 5,5,main]) started.
+:pega-decision:jar (Thread[#1759,Execution worker Thread 5,5,main]) started.
+
+> Task :pega-decision:jar UP-TO-DATE
+Caching disabled for task ':pega-decision:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-decision:jar' as it is up-to-date.
+work action resolve pega-decision-0.0.1-SNAPSHOT.jar (project :pega-decision) (Thread[#1759,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :pega-notification:compileJava (Thread[#1755,Execution worker,5,main]) started.
+:pega-notification:compileJava (Thread[#1755,Execution worker,5,main]) started.
+
+> Task :pega-notification:compileJava UP-TO-DATE
+Caching disabled for task ':pega-notification:compileJava' because:
+  Build cache is disabled
+Skipping task ':pega-notification:compileJava' as it is up-to-date.
+Resolve mutations for :pega-notification:processResources (Thread[#1755,Execution worker,5,main]) started.
+:pega-notification:processResources (Thread[#1763,Execution worker Thread 9,5,main]) started.
+
+> Task :pega-notification:processResources UP-TO-DATE
+Caching disabled for task ':pega-notification:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-notification:processResources' as it is up-to-date.
+Resolve mutations for :pega-notification:classes (Thread[#1763,Execution worker Thread 9,5,main]) started.
+:pega-notification:classes (Thread[#1764,Execution worker Thread 10,5,main]) started.
+
+> Task :pega-notification:classes UP-TO-DATE
+Skipping task ':pega-notification:classes' as it has no actions.
+Resolve mutations for :pega-notification:jar (Thread[#1764,Execution worker Thread 10,5,main]) started.
+:pega-notification:jar (Thread[#1764,Execution worker Thread 10,5,main]) started.
+
+> Task :pega-notification:jar UP-TO-DATE
+Caching disabled for task ':pega-notification:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-notification:jar' as it is up-to-date.
+work action resolve pega-notification-0.0.1-SNAPSHOT.jar (project :pega-notification) (Thread[#1764,Execution worker Thread 10,5,main]) started.
+Resolve mutations for :pega-sla:compileJava (Thread[#1762,Execution worker Thread 8,5,main]) started.
+:pega-sla:compileJava (Thread[#1762,Execution worker Thread 8,5,main]) started.
+
+> Task :pega-sla:compileJava UP-TO-DATE
+Caching disabled for task ':pega-sla:compileJava' because:
+  Build cache is disabled
+Task ':pega-sla:compileJava' is not up-to-date because:
+  Input property 'classpath' file C:\projects\kotlin\PegaLikePlatform\pega-case\build\libs\pega-case-0.0.1-SNAPSHOT.jar has changed.
+Compilation mode: in-process compilation
+Created classpath snapshot for incremental compilation in 0.124 secs.
+None of the classes needs to be compiled! Analysis took 0.166 secs. 
+Resolve mutations for :pega-sla:processResources (Thread[#1762,Execution worker Thread 8,5,main]) started.
+:pega-sla:processResources (Thread[#1762,Execution worker Thread 8,5,main]) started.
+
+> Task :pega-sla:processResources UP-TO-DATE
+Caching disabled for task ':pega-sla:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-sla:processResources' as it is up-to-date.
+Resolve mutations for :pega-sla:classes (Thread[#1762,Execution worker Thread 8,5,main]) started.
+:pega-sla:classes (Thread[#1762,Execution worker Thread 8,5,main]) started.
+
+> Task :pega-sla:classes UP-TO-DATE
+Skipping task ':pega-sla:classes' as it has no actions.
+Resolve mutations for :pega-sla:jar (Thread[#1766,Execution worker Thread 12,5,main]) started.
+:pega-sla:jar (Thread[#1766,Execution worker Thread 12,5,main]) started.
+
+> Task :pega-sla:jar UP-TO-DATE
+Caching disabled for task ':pega-sla:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-sla:jar' as it is up-to-date.
+work action resolve pega-sla-0.0.1-SNAPSHOT.jar (project :pega-sla) (Thread[#1766,Execution worker Thread 12,5,main]) started.
+Resolve mutations for :pega-reporting:compileJava (Thread[#1756,Execution worker Thread 2,5,main]) started.
+:pega-reporting:compileJava (Thread[#1756,Execution worker Thread 2,5,main]) started.
+
+> Task :pega-reporting:compileJava UP-TO-DATE
+Caching disabled for task ':pega-reporting:compileJava' because:
+  Build cache is disabled
+Task ':pega-reporting:compileJava' is not up-to-date because:
+  Input property 'classpath' file C:\projects\kotlin\PegaLikePlatform\pega-case\build\libs\pega-case-0.0.1-SNAPSHOT.jar has changed.
+Compilation mode: in-process compilation
+Created classpath snapshot for incremental compilation in 0.04 secs.
+None of the classes needs to be compiled! Analysis took 0.09 secs. 
+Resolve mutations for :pega-reporting:processResources (Thread[#1756,Execution worker Thread 2,5,main]) started.
+:pega-reporting:processResources (Thread[#1756,Execution worker Thread 2,5,main]) started.
+
+> Task :pega-reporting:processResources UP-TO-DATE
+Caching disabled for task ':pega-reporting:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':pega-reporting:processResources' as it is up-to-date.
+Resolve mutations for :pega-reporting:classes (Thread[#1756,Execution worker Thread 2,5,main]) started.
+:pega-reporting:classes (Thread[#1759,Execution worker Thread 5,5,main]) started.
+
+> Task :pega-reporting:classes UP-TO-DATE
+Skipping task ':pega-reporting:classes' as it has no actions.
+
+BUILD SUCCESSFUL in 10s
+17 actionable tasks: 2 executed, 15 up-to-date
+Watched directory hierarchies: [C:\projects\kotlin\PegaLikePlatform]

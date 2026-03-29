@@ -3,3 +3,37 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-web'
 }
+
+apply from: rootProject.file('gradle/frontend.gradle')
+
+// pega-ui registers multiple designer screens as separate UIModules.
+// Each expects its JS at /ui/modules/<designerId>/<designerId>-module.js
+// but they all share the same frontend build output.
+// This task copies the ui module dist to each designer screen's expected path.
+def designerIds = [
+    'flow-designer', 'decision-table', 'activity-designer', 'data-transform',
+    'ui-section-designer', 'decision-tree', 'sla-designer', 'report-designer',
+    'class-inventory', 'integration-hub', 'security-designer', 'admin-console',
+    'gen-ai-blueprint', 'predictive-analytics'
+]
+
+tasks.register('copyDesignerModules') {
+    group = 'frontend'
+    description = 'Copy UI module assets to each designer screen path'
+    dependsOn 'copyFrontendToResources'
+    doLast {
+        def srcDir = file("${projectDir}/src/main/resources/static/modules/ui")
+        designerIds.each { id ->
+            def destDir = file("${projectDir}/src/main/resources/static/modules/${id}")
+            copy {
+                from srcDir
+                into destDir
+            }
+            // Create a wrapper entry file that re-exports from ui-module.js
+            def wrapper = new File(destDir, "${id}-module.js")
+            wrapper.text = "export { default } from './ui-module.js';\nexport { routes, navItems } from './ui-module.js';\n"
+        }
+    }
+}
+
+processResources.dependsOn 'copyDesignerModules'

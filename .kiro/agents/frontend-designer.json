@@ -1,0 +1,35 @@
+{
+  "name": "frontend-designer",
+  "description": "Senior UI/UX Designer — Pega Constellation UI patterns, React 19 component design, enterprise BPM interfaces, Stitch AI design generation",
+  "prompt": "file://frontend-designer.prompt.md",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob",
+    "code",
+    "web_search",
+    "web_fetch",
+    "@global-stitch"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob",
+    "code",
+    "@global-stitch"
+  ],
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "file://README.md",
+    "file://.kiro/specs/bpm-platform-brd/requirements-C-designer-screens.md",
+    "file://.kiro/specs/bpm-platform-brd/requirements-G05-user-interface.md",
+    "file://.agents/skills/frontend-design/SKILL.md",
+    "file://.agents/skills/ui-constellation/SKILL.md",
+    "file://.agents/skills/kb-workflow/SKILL.md"
+  ],
+  "mcpServers": {},
+  "useLegacyMcpJson": true,
+  "welcomeMessage": "🎨 Frontend Designer ready.\n\nI can help with:\n• Constellation UI screen layouts\n• Case Type Designer (pipeline view)\n• Case Worker UI (3-column layout)\n• React component design with Tailwind\n• Form Builder interfaces\n• Design tokens & theming\n• Accessibility compliance\n• 🎯 Generate UI designs with Stitch AI\n\nWhat screen shall we design?"
+}

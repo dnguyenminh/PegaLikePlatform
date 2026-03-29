@@ -1,0 +1,1035 @@
+
+**User Story:** Là một Developer, tôi muốn quản lý tệp tĩnh (hình ảnh, CSS, JS) bằng metadata, để version control và deploy cùng với ứng dụng.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-File-Binary` — Tệp nhị phân (hình ảnh, PDF) với name, extension, directory, và contentBase64.
+2. THE BPM_Platform SHALL hỗ trợ `Rule-File-Text` — Tệp mã nguồn (JS, CSS) với name, extension, và content text.
+
+### Yêu Cầu A17: Nhóm 16 — Routing & Work Organization (2 Rule Types)
+
+**User Story:** Là một Business Analyst, tôi muốn định nghĩa hàng đợi công việc và kỹ năng operator bằng metadata, để cấu hình phân công công việc tự động.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-Workbasket` — Hàng đợi công việc với organization, division, unit, workGroup, rolesAllowed list, và contacts.
+2. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-Skill` — Kỹ năng Operator với name, description, và ratingScale (min, max).
+
+### Yêu Cầu A18: Nhóm 17 — Advanced UI & Theming (2 Rule Types)
+
+**User Story:** Là một UX Designer, tôi muốn định nghĩa theme và control formatting bằng metadata, để tùy chỉnh giao diện theo thương hiệu doanh nghiệp.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-UI-Theme` — Design System/Skin với baseTheme, tokens (color.primary, color.secondary, font.family.base...), và componentOverrides (Button, Input, Card...).
+2. THE BPM_Platform SHALL hỗ trợ `Rule-HTML-Property` — Control Definition với name, formatting (symbol, position, thousandsSeparator, decimalSeparator), và behavior (NumberInput, TextInput, DatePicker...).
+
+### Yêu Cầu A19: Nhóm 18 — Integration Messaging (3 Rule Types)
+
+**User Story:** Là một Integration Developer, tôi muốn định nghĩa parsing CSV, Kafka messaging, và email template bằng metadata, để xử lý dữ liệu đa dạng từ nhiều nguồn.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-Parse-Delimited` — Trích xuất file CSV với delimiter, escapeCharacter, và fields mapping (index → mapTo property).
+2. THE BPM_Platform SHALL hỗ trợ `Rule-Connect-Kafka` — Kafka producer với topicName, cluster, keyProperty, messageDataTransform, và retryPolicy (maxRetries, backoffMs).
+3. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-Corr` — Email/Thư tín Template với channel (Email, SMS, Push), subject (hỗ trợ property interpolation <<.property>>), và body (HTML với property interpolation).
+
+### Yêu Cầu A20: Nhóm 19 — Advanced Decision & Campaign (2 Rule Types)
+
+**User Story:** Là một Business Analyst, tôi muốn định nghĩa ma trận quyết định và chiến lược Next Best Action bằng metadata, để tối ưu hóa quyết định nghiệp vụ.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-MapValue` — Ma trận ra quyết định 1D/2D với rowInput, colInput, matrix (key-value nested), và default value.
+2. THE BPM_Platform SHALL hỗ trợ `Rule-Decision-Strategy` — Chiến lược NBA (Next Best Action) với appliesTo, nodes (PropositionData, Filter, Prioritization, ScoreCard), connections, và expression-based prioritization.
+
+### Yêu Cầu A21: Nhóm 20 — Security & Auth Policies (2 Rule Types)
+
+**User Story:** Là một Security Architect, tôi muốn định nghĩa chính sách từ chối quyền và ABAC bằng metadata, để kiểm soát truy cập chi tiết đến mức property.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-Access-Deny-Obj` — Luật từ chối cấp quyền tuyệt đối với accessRole, appliesToClass, và permissions map (chỉ chứa các quyền bị từ chối = 0).
+2. THE BPM_Platform SHALL hỗ trợ `Rule-Access-Policy` — Attribute Based Access Control (ABAC) với appliesToClass, action (Read, Write, Delete), condition (PropertyLevel với targetProperty, when rule, maskingStrategy: ALL_ASTERISKS, PARTIAL_MASK, HIDE).
+
+### Yêu Cầu A22: Nhóm 21 — System Administration & DevOps (3 Rule Types)
+
+**User Story:** Là một System Administrator, tôi muốn quản lý mapping database, authentication profile, và feature toggle bằng metadata, để cấu hình hệ thống mà không cần restart.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-Admin-DB-Table` — Mapping Java Class và bảng DB với className, database, tableName, và schema (tenant-specific).
+2. THE BPM_Platform SHALL hỗ trợ `Rule-Admin-AuthProfile` — Hồ sơ xác thực cho Connector với authProtocol (OAuth2, Basic, API_KEY, CERTIFICATE), grantType, tokenEndpoint, clientId, và clientSecret (encrypted).
+3. THE BPM_Platform SHALL hỗ trợ `Rule-Admin-Feature` — Feature Toggle với name, description, status (ON/OFF), và evaluatePerUser flag.
+
+### Yêu Cầu A23: Nhóm 22 — Ruleset, Patch & Testing (2 Rule Types)
+
+**User Story:** Là một QA Engineer, tôi muốn định nghĩa test case và hotfix patch bằng metadata, để tự động hóa kiểm thử và triển khai bản vá.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-RuleTest-Case` — PegaUnit test với targetRuleClass, targetRuleName, setup (clipboardPages với mock data), và assertions (PROPERTY_EQUALS, PROPERTY_NOT_NULL, EXCEPTION_THROWN).
+2. THE BPM_Platform SHALL hỗ trợ `Rule-Admin-Patch` — Gói vá lỗi khẩn cấp với name, description, và includedRules list (class + name references).
+
+### Yêu Cầu A24: Nhóm 23 — Data & Extension Patterns (1 Rule Type)
+
+**User Story:** Là một Business Analyst, tôi muốn định nghĩa quy tắc phát hiện Case trùng lặp bằng metadata, để ngăn chặn tạo Case duplicate.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-Declare-CaseMatch` — Quy tắc phát hiện Case trùng lặp với appliesTo, mustMatch (exact match conditions), weightedMatch (property, weight, operator), và threshold (0-100).
+
+### Yêu Cầu A25: Nhóm 24 — Integration Services mở rộng (8 Rule Types)
+
+**User Story:** Là một Integration Architect, tôi muốn expose API ra bên ngoài qua nhiều protocol, để hệ thống bên ngoài có thể tương tác với BPM Platform.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ 8 loại Service: `Rule-Service-SOAP` (WSDL-based), `Rule-Service-File` (file listener), `Rule-Service-JMS` (JMS listener), `Rule-Service-MQ` (IBM MQ listener), `Rule-Service-Email` (email inbound), `Rule-Service-HTTP` (generic HTTP), `Rule-Service-Java` (Java API), `Rule-Service-EJB` (EJB facade).
+2. WHEN một Service nhận request, THE BPM_Platform SHALL thực thi processingActivity được chỉ định trong Service definition.
+
+### Yêu Cầu A26: Nhóm 25-26 — Integration Mapping & Parsing (6 Rule Types)
+
+**User Story:** Là một Integration Developer, tôi muốn định nghĩa mapping và parsing cho nhiều định dạng dữ liệu, để chuyển đổi dữ liệu giữa hệ thống nội bộ và bên ngoài.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ 3 loại Map: `Rule-Map-Structured` (fixed-length record), `Rule-Map-XML` (XML generation), `Rule-Map-JSON` (JSON serialization với mappingDirection: CLIPBOARD_TO_JSON hoặc JSON_TO_CLIPBOARD).
+2. THE BPM_Platform SHALL hỗ trợ 3 loại Parse: `Rule-Parse-Structured` (fixed-length parsing), `Rule-Parse-JSON` (JSON deserialization), `Rule-Parse-Excel` (Excel import với templateFile và mappingRow).
+3. FOR ALL Rule-Map-JSON và Rule-Parse-JSON, serialize rồi deserialize SHALL tạo ra dữ liệu tương đương trên Clipboard (round-trip property).
+
+### Yêu Cầu A27: Nhóm 27 — Security Profiles & SSO (9 Rule Types)
+
+**User Story:** Là một Security Architect, tôi muốn định nghĩa đầy đủ các chính sách bảo mật, SSO, và access control bằng metadata, để quản lý bảo mật toàn diện.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-Security-KEK` — Master Key Encryption với keyStoreName và alias.
+2. THE BPM_Platform SHALL hỗ trợ `Rule-Security-OIDCProfile` — OpenID Connect SSO với discoveryUrl.
+3. THE BPM_Platform SHALL hỗ trợ `Rule-Security-OAuthProvider` — OAuth2 Provider với clientId, clientSecret, và scopes.
+4. THE BPM_Platform SHALL hỗ trợ `Rule-Security-SAMLAuthProfile` — SAML SSO với idpMetadataUrl và nameIdFormat.
+5. THE BPM_Platform SHALL hỗ trợ `Rule-Access-Setting` — Cấu hình bảo mật (session timeout, password policy) với name, value, và description.
+6. THE BPM_Platform SHALL hỗ trợ `Rule-Access-When` — Điều kiện truy cập với conditions logic (property, operator, value).
+7. THE BPM_Platform SHALL hỗ trợ `Rule-Access-Attribute` — ABAC Attribute với attributeSource và dataType.
+8. THE BPM_Platform SHALL hỗ trợ `Rule-Access-Role-Name` — Định nghĩa Role với name, description, và parentRole (kế thừa).
+9. THE BPM_Platform SHALL hỗ trợ `Rule-Access-Privilege` — Token quyền hạn chi tiết với name và description.
+
+### Yêu Cầu A28: Nhóm 28 — Case Management Entities (7 Rule Types)
+
+**User Story:** Là một Business Analyst, tôi muốn định nghĩa các thực thể hỗ trợ Case Management bằng metadata, để quản lý ticket, attachment, folder, và routing nâng cao.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-Ticket` — Ticket dùng để nhảy đến điểm bất kỳ trong Flow khi nhận sự kiện.
+2. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-AttachResource` — Định nghĩa loại tài liệu đính kèm với attachmentCategory và required flag.
+3. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-Folder` — Folder nhóm các Case liên quan của cùng một đối tượng.
+4. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-Cover` — Parent Case chứa danh sách childCaseTypes.
+5. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-WorkLink` — Liên kết giữa các Case với linkType (RelatedTo, DependsOn, DuplicateOf).
+6. THE BPM_Platform SHALL hỗ trợ `Rule-Obj-ActivityType` — Phân loại Activity (Utility, Connector, Router).
+7. THE BPM_Platform SHALL hỗ trợ `Rule-Router-ToSkilledGroup` — Routing nâng cao dựa trên kỹ năng Operator với requiredSkills, minimumRating, và fallbackWorkbasket.
+
+### Yêu Cầu A29: Tổng Hợp Danh Mục 158 Rule Types
+
+**User Story:** Là một Platform Architect, tôi muốn có bảng tổng hợp tất cả Rule Types với thông tin nhóm, tên, mục đích, và Designer Screen tương ứng, để tra cứu nhanh.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL cung cấp bảng tổng hợp 158 Rule Types theo cấu trúc sau:
+
+| # | Nhóm | Rule Type | Mục đích | Designer Screen |
+|---|------|-----------|----------|-----------------|
+| 1 | Process & Logic | Rule-Obj-Flow | Sơ đồ luồng BPMN | Flow Designer |
+| 2 | Process & Logic | Rule-Obj-FlowAction | Hành động trong Assignment | Flow Action Editor |
+| 3 | Process & Logic | Rule-Obj-Activity | Mã xử lý tuần tự | Activity Designer |
+| 4 | UI / Constellation | Rule-HTML-Section | Form / Layout | UI Section Designer |
+| 5 | UI / Constellation | Rule-HTML-Harness | Khung màn hình View | Harness Editor |
+| 6 | Core Data Model | Rule-Obj-Class | Khai báo thực thể | Class Inventory |
+| 7 | Core Data Model | Rule-Obj-Property | Trường dữ liệu | Property Editor (trong Class Inventory) |
+| 8 | Core Data Model | Rule-Declare-Pages | Data Virtualization | Data Page Designer |
+| 9 | Decision & Logic | Rule-Declare-DecisionTable | Bảng quyết định | Decision Table Designer |
+| 10 | Decision & Logic | Rule-Obj-When | Quy tắc Boolean | When Rule Editor |
+| 11 | Decision & Logic | Rule-Declare-Expressions | Tính toán tự động | Expression Builder |
+| 12 | Integration | Rule-Connect-REST | Kết nối REST API | Integration Hub |
+| 13 | Integration | Rule-Service-REST | Expose REST API | Integration Hub |
+| 14 | Integration | Rule-Connect-SQL | Truy vấn DB ngoài | Integration Hub |
+| 15 | Integration | Rule-Connect-SAP | BAPI call | Integration Hub |
+| 16 | Integration | Rule-Connect-File | Đọc/ghi file | Integration Hub |
+| 17 | Integration | Rule-Connect-HTTP | HTTP generic | Integration Hub |
+| 18 | Integration | Rule-Connect-CMIS | Content Management | Integration Hub |
+| 19 | Integration | Rule-Connect-EJB | Enterprise JavaBeans | Integration Hub |
+| 20 | Integration | Rule-Connect-Java | Gọi Java class | Integration Hub |
+| 21 | Integration | Rule-Connect-HBase | HBase NoSQL | Integration Hub |
+| 22 | Integration | Rule-Connect-Cassandra | Cassandra NoSQL | Integration Hub |
+| 23 | Integration | Rule-Connect-OData | OData protocol | Integration Hub |
+| 24 | Integration | Rule-Connect-JMS | Java Message Service | Integration Hub |
+| 25 | Integration | Rule-Connect-MQ | IBM MQ | Integration Hub |
+| 26 | Integration | Rule-Connect-dotNet | .NET assembly | Integration Hub |
+| 27 | Integration | Rule-Connect-Kafka | Kafka producer | Integration Hub |
+| 28 | Background | Rule-Async-JobScheduler | Tác vụ định kỳ | Admin Console |
+| 29 | Background | Rule-Async-QueueProcessor | Hàng đợi bất đồng bộ | Admin Console |
+| 30 | Security | Rule-Access-Role-Obj | RBAC mức đối tượng | Security Designer |
+| 31 | Security | Rule-Admin-System-Settings | Cấu hình hệ thống | Admin Console |
+| 32 | Security | Rule-Obj-Validate | Kiểm tra hợp lệ | Validate Rule Editor |
+| 33 | Reporting | Rule-Obj-Report-Definition | Định nghĩa báo cáo | Report Designer |
+| 34 | AI | Rule-Agentic-Copilot | AI Persona | GenAI Blueprint Designer |
+| 35 | AI | Rule-Decision-AdaptiveModel | ML Model | Predictive Analytics Studio |
+| 36 | Organization | Rule-Application | Định nghĩa ứng dụng | App Studio |
+| 37 | Organization | Rule-Ruleset-Name | Tập luật | Ruleset Manager |
+| 38 | Organization | Rule-Ruleset-Version | Phiên bản tập luật | Ruleset Manager |
+| 39 | Organization | Rule-Admin-Product | Đóng gói RAP | Admin Console |
+| 40 | UX & i18n | Rule-Obj-FieldValue | Đa ngôn ngữ | Field Value Editor |
+| 41 | UX & i18n | Rule-HTML-Paragraph | Rich-text | Paragraph Editor |
+| 42 | UX & i18n | Rule-Navigation | Menu hệ thống | Navigation Editor |
+| 43 | Declarative | Rule-Declare-Trigger | Trigger DB | Declare Trigger Editor |
+| 44 | Declarative | Rule-Declare-Onchange | Trigger Clipboard | Declare OnChange Editor |
+| 45 | Declarative | Rule-Declare-Index | Auto Index | Declare Index Editor |
+| 46 | Case Mgmt | Rule-Obj-CaseType | Vòng đời Case | Case Type Designer |
+| 47 | Case Mgmt | Rule-Obj-SLADefinition | SLA | SLA Designer |
+| 48 | Data Mapping | Rule-Parse-XML | Parse XML | Integration Hub |
+| 49 | File Assets | Rule-File-Binary | Tệp nhị phân | Binary File Manager |
+| 50 | File Assets | Rule-File-Text | Tệp mã nguồn | Text File Editor |
+| 51 | Routing | Rule-Obj-Workbasket | Hàng đợi | Workbasket Editor |
+| 52 | Routing | Rule-Obj-Skill | Kỹ năng | Skill Editor |
+| 53 | UI Theme | Rule-UI-Theme | Design System | Theme Designer |
+| 54 | UI Theme | Rule-HTML-Property | Control Format | Control Editor |
+| 55 | Messaging | Rule-Parse-Delimited | Parse CSV | Integration Hub |
+| 56 | Messaging | Rule-Obj-Corr | Email Template | Correspondence Editor |
+| 57 | Decision Adv | Rule-Obj-MapValue | Ma trận quyết định | Map Value Editor |
+| 58 | Decision Adv | Rule-Decision-Strategy | NBA Strategy | Strategy Designer |
+| 59 | Security Adv | Rule-Access-Deny-Obj | Từ chối quyền | Security Designer |
+| 60 | Security Adv | Rule-Access-Policy | ABAC Policy | Security Designer |
+| 61 | Admin | Rule-Admin-DB-Table | DB Mapping | Admin Console |
+| 62 | Admin | Rule-Admin-AuthProfile | Auth Profile | Admin Console |
+| 63 | Admin | Rule-Admin-Feature | Feature Toggle | Admin Console |
+| 64 | Testing | Rule-RuleTest-Case | Unit Test | Test Case Designer |
+| 65 | Patch | Rule-Admin-Patch | Hotfix | Admin Console |
+| 66 | Case Match | Rule-Declare-CaseMatch | Duplicate Detection | Case Match Editor |
+| 67-74 | Services | Rule-Service-SOAP/File/JMS/MQ/Email/HTTP/Java/EJB | Expose API | Integration Hub |
+| 75-80 | Mapping | Rule-Map-Structured/XML/JSON, Rule-Parse-Structured/JSON/Excel | Data Transform | Integration Hub |
+| 81-89 | Security SSO | Rule-Security-KEK/OIDC/OAuth/SAML, Rule-Access-Setting/When/Attribute/Role-Name/Privilege | SSO & Access | Security Designer |
+| 90-96 | Case Entities | Rule-Obj-Ticket/AttachResource/Folder/Cover/WorkLink/ActivityType, Rule-Router-ToSkilledGroup | Case Support | Case Type Designer |
+
+2. WHEN người dùng tìm kiếm Rule Type trong Dev Studio, THE BPM_Platform SHALL hỗ trợ tìm kiếm theo tên, nhóm, và mục đích.
+
+---
+
+## PHẦN B: THIẾT KẾ OOP CỦA PEGA ENGINE (Class Hierarchy, Inheritance, Rule Resolution)
+
+### Yêu Cầu B1: Class Hierarchy — Cây Kế Thừa Cốt Lõi
+
+**User Story:** Là một Platform Architect, tôi muốn hệ thống triển khai cây kế thừa class theo mô hình Pega, để tất cả Rule đều có thể được phân giải theo ngữ cảnh class.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL triển khai cây kế thừa class gốc với `@baseclass` là class tổ tiên (root) của toàn bộ hệ thống.
+2. THE BPM_Platform SHALL hỗ trợ 6 loại class cốt lõi kế thừa từ `@baseclass`:
+   - `Work-` — Class cha cho tất cả Case Types (đại diện cho đơn vị công việc)
+   - `Data-` — Class cha cho tất cả Data Types (đại diện cho dữ liệu tham chiếu)
+   - `Embed-` — Class cha cho các embedded objects (đối tượng nhúng trong Page)
+   - `Code-` — Class cha cho các code tables (bảng mã hệ thống)
+   - `Rule-` — Class cha cho tất cả Rule definitions
+   - `Assign-` — Class cha cho Assignment objects
+3. THE BPM_Platform SHALL hỗ trợ cây kế thừa đa cấp, ví dụ: `@baseclass` → `Work-` → `FeCredit-LoanApp-Work` → `FeCredit-LoanApp-Work-PersonalLoan`.
+4. WHEN một class mới được tạo, THE BPM_Platform SHALL validate rằng `inheritsFrom` trỏ đến một class đã tồn tại trong hệ thống.
+5. THE BPM_Platform SHALL lưu trữ class hierarchy trong bảng `rules` với `rule_type = 'Rule-Obj-Class'` và content JSONB chứa className, classType, inheritsFrom, directedInheritance.
+
+#### Sơ Đồ Cây Kế Thừa
+
+```
+@baseclass
+├── Work-                              (Abstract — Case Types)
+│   ├── FeCredit-LoanApp-Work          (Abstract — Application-level)
+│   │   ├── FeCredit-LoanApp-Work-PersonalLoan    (Concrete)
+│   │   └── FeCredit-LoanApp-Work-CorporateLoan   (Concrete)
+│   └── FeCredit-HR-Work               (Abstract)
+│       └── FeCredit-HR-Work-Onboarding           (Concrete)
+├── Data-                              (Abstract — Data Types)
+│   ├── Data-Customer                  (Concrete)
+│   ├── Data-Branch                    (Concrete)
+│   └── Data-Product                   (Concrete)
+├── Embed-                             (Abstract — Embedded Objects)
+│   ├── Embed-Address                  (Concrete)
+│   └── Embed-PhoneNumber              (Concrete)
+├── Code-                              (Abstract — Code Tables)
+│   ├── Code-Country                   (Concrete)
+│   └── Code-Currency                  (Concrete)
+├── Rule-                              (Abstract — Rule Definitions)
+│   ├── Rule-Obj-Flow                  (System)
+│   ├── Rule-Obj-Activity              (System)
+│   └── ...                            (158 rule types)
+└── Assign-                            (Abstract — Assignments)
+    └── Assign-Worklist                (Concrete)
+```
+
+### Yêu Cầu B2: Pattern Inheritance (Kế Thừa Theo Mẫu Tên)
+
+**User Story:** Là một Platform Developer, tôi muốn hệ thống tự động tìm Rule theo Pattern Inheritance bằng cách strip name segments, để Rule được định nghĩa ở class cha có thể áp dụng cho class con mà không cần copy.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Rule_Resolution SHALL triển khai Pattern Inheritance bằng cách strip name segments từ phải sang trái, sử dụng dấu `-` làm separator.
+2. WHEN tìm Rule cho class `FeCredit-LoanApp-Work-PersonalLoan`, THE Rule_Resolution SHALL tìm theo thứ tự: `FeCredit-LoanApp-Work-PersonalLoan` → `FeCredit-LoanApp-Work` → `FeCredit-LoanApp` → `FeCredit` → `@baseclass`.
+3. THE Rule_Resolution SHALL dừng tìm kiếm (Shadowing) tại class đầu tiên chứa Rule có cùng ruleKey (name + ruleType).
+4. WHEN nhiều version của cùng một Rule tồn tại trong cùng một class, THE Rule_Resolution SHALL chọn version cao nhất có status = AVAILABLE hoặc CHECKED_IN.
+
+### Yêu Cầu B3: Directed Inheritance (Kế Thừa Chỉ Định)
+
+**User Story:** Là một Application Architect, tôi muốn chỉ định class cha trực tiếp cho một class, để tái sử dụng Rule từ class không nằm trên cùng nhánh Pattern Inheritance.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ trường `directedInheritance` trong `Rule-Obj-Class` để chỉ định class cha trực tiếp.
+2. WHEN Pattern Inheritance không tìm thấy Rule, THE Rule_Resolution SHALL tiếp tục tìm theo Directed Inheritance chain: class hiện tại → directedInheritance → directedInheritance của class cha → ... → `@baseclass`.
+3. THE Rule_Resolution SHALL ưu tiên Pattern Inheritance trước Directed Inheritance.
+4. IF cả Pattern Inheritance và Directed Inheritance đều không tìm thấy Rule, THEN THE Rule_Resolution SHALL trả về `Optional.empty()` và ghi log cảnh báo.
+
+### Yêu Cầu B4: Thuật Toán Rule Resolution (Situational Layer Cake)
+
+**User Story:** Là một Platform Architect, tôi muốn hệ thống triển khai thuật toán Rule Resolution hoàn chỉnh theo mô hình Situational Layer Cake, để đảm bảo Rule đúng được áp dụng trong đúng ngữ cảnh.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Rule_Resolution SHALL triển khai thuật toán tìm kiếm theo thứ tự ưu tiên:
+   - Bước 1: Tìm trong className hiện tại (exact match, version cao nhất, status AVAILABLE/CHECKED_IN)
+   - Bước 2: Pattern Inheritance — strip name segments từ phải sang trái
+   - Bước 3: Directed Inheritance — theo chain directedInheritance
+   - Bước 4: Trả về Optional.empty() nếu không tìm thấy
+2. THE Rule_Resolution SHALL áp dụng Situational Layer Cake với thứ tự ưu tiên Ruleset: Application Ruleset → Framework Ruleset → System Ruleset.
+3. WITHIN mỗi Ruleset, THE Rule_Resolution SHALL ưu tiên version cao nhất có status AVAILABLE hoặc CHECKED_IN.
+4. THE Rule_Resolution SHALL cache kết quả phân giải với key `{className}:{ruleName}:{ruleType}` sử dụng Caffeine cache với TTL 10 phút.
+5. WHEN class hierarchy thay đổi (thêm/sửa/xóa class), THE Rule_Resolution SHALL invalidate toàn bộ cache liên quan thông qua EventBus event `class.hierarchy.changed`.
+6. WHEN một Rule được cập nhật, THE Rule_Resolution SHALL invalidate cache entry tương ứng thông qua EventBus event `rule.updated`.
+
+#### Sơ Đồ Thuật Toán
+
+```
+resolve(className, ruleName, ruleType):
+  ┌─────────────────────────────────────────────┐
+  │ 1. Tìm trong className (exact match)        │
+  │    → version cao nhất, status AVAILABLE      │
+  │    → Nếu tìm thấy → RETURN rule             │
+  └─────────────┬───────────────────────────────┘
+                │ Không tìm thấy
+  ┌─────────────▼───────────────────────────────┐
+  │ 2. Pattern Inheritance                       │
+  │    "A-B-C" → "A-B" → "A" → "@baseclass"    │
+  │    → Tìm trong mỗi class (Shadowing)        │
+  │    → Nếu tìm thấy → RETURN rule             │
+  └─────────────┬───────────────────────────────┘
+                │ Không tìm thấy
+  ┌─────────────▼───────────────────────────────┐
+  │ 3. Directed Inheritance                      │
+  │    → Theo chain directedInheritance          │
+  │    → Tìm trong mỗi class (Shadowing)        │
+  │    → Nếu tìm thấy → RETURN rule             │
+  └─────────────┬───────────────────────────────┘
+                │ Không tìm thấy
+  ┌─────────────▼───────────────────────────────┐
+  │ 4. RETURN Optional.empty()                   │
+  │    + log WARN "Rule not found"               │
+  └─────────────────────────────────────────────┘
+```
+
+### Yêu Cầu B5: Ruleset Versioning & Lifecycle
+
+**User Story:** Là một Release Manager, tôi muốn quản lý vòng đời Ruleset với các trạng thái rõ ràng, để kiểm soát quá trình phát triển và triển khai Rule.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ Ruleset lifecycle với 3 trạng thái: `OPEN` (đang phát triển, cho phép sửa), `LOCKED` (đóng băng, không cho sửa), `AVAILABLE` (sẵn sàng sử dụng trong production).
+2. WHEN một Ruleset Version ở trạng thái `OPEN`, THE BPM_Platform SHALL cho phép tạo, sửa, và xóa Rule trong Ruleset đó.
+3. WHEN một Ruleset Version ở trạng thái `LOCKED`, THE BPM_Platform SHALL từ chối mọi thao tác sửa đổi Rule và trả về lỗi mô tả rõ ràng.
+4. WHEN một Ruleset Version chuyển từ `OPEN` sang `LOCKED`, THE BPM_Platform SHALL validate tất cả Rule trong Ruleset đó đều hợp lệ (no broken references).
+5. THE BPM_Platform SHALL hỗ trợ version format `MM.mm` cho Ruleset (Major.Minor), ví dụ: `01.01`, `01.02`, `02.01`.
+6. WHEN một Ruleset Version mới được tạo, THE BPM_Platform SHALL kế thừa tất cả Rule từ version trước đó (copy-on-write).
+
+### Yêu Cầu B6: Shadowing Policy
+
+**User Story:** Là một Application Developer, tôi muốn override Rule của framework bằng cách tạo Rule cùng tên trong Application Ruleset, để tùy chỉnh hành vi mà không sửa framework.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Rule_Resolution SHALL áp dụng Shadowing Policy: khi tìm thấy Rule tại một class, dừng tìm kiếm và trả về Rule đó, không tiếp tục tìm ở class cha.
+2. WHEN Application Ruleset và Framework Ruleset đều chứa Rule cùng tên cho cùng class, THE Rule_Resolution SHALL ưu tiên Rule trong Application Ruleset.
+3. THE BPM_Platform SHALL hiển thị cảnh báo trong Dev Studio khi một Rule đang shadow Rule khác, bao gồm thông tin Rule bị shadow (class, ruleset, version).
+4. THE BPM_Platform SHALL cung cấp chức năng "View Shadowed Rule" để developer có thể xem Rule gốc bị shadow.
+
+---
+
+## PHẦN C: MÀN HÌNH THIẾT KẾ (Designer Screens)
+
+> **Tham khảo Pega Infinity '25:** Các màn hình thiết kế dưới đây được mô phỏng từ giao diện thực tế của Pega App Studio và Dev Studio. Screenshots chụp từ ứng dụng Financial Consolidation trên Pega Community Edition.
+
+### Yêu Cầu C1: Case Type Designer
+
+**User Story:** Là một Business Analyst, tôi muốn có màn hình thiết kế Case Type trực quan với 4 tab (Workflow, Data Model, Views, Settings), để định nghĩa vòng đời Case hoàn chỉnh mà không cần viết code.
+
+> **Tham khảo Pega — Case Type Designer Workflow Tab:**
+
+![Case Type Designer — Workflow Tab hiển thị 5 Stages pipeline với Steps có icon phân loại](../../screenshots/17-case-type-workflow-full.png)
+
+*Hình: Case Type Designer — Workflow Tab của "Financial Data Collection" với 5 Stages (Data Request → Data Acquisition → Data Validation → Data Reconciliation → Final Review), mỗi Stage chứa Process với các Steps có icon phân loại hành động (Form, Automation, Approval). Phía dưới hiển thị Personas & Channels và Data & Interfaces. Alternate Stage "Approval Rejection" nằm riêng.*
+
+> **Tham khảo Pega — Case Type Designer Settings Tab:**
+
+![Case Type Designer — Settings Tab với 13 danh mục cấu hình](../../screenshots/06-case-type-settings-tab.png)
+
+*Hình: Case Type Designer — Settings Tab hiển thị 13 danh mục cấu hình (General, SLA, Security, Audit, Locking, Routing...)*
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Case_Type_Designer SHALL hiển thị Header với tên Case Type, Icon, Version, nút "Save", "Run", và "Actions" dropdown.
+2. THE Case_Type_Designer SHALL có 4 Navigation Tabs: Workflow, Data Model, Views, Settings.
+3. WHEN tab Workflow được chọn, THE Case_Type_Designer SHALL hiển thị Life Cycle Canvas dạng Kanban ngang với các Stage là cột lớn, bên trong chứa Processes (xếp dọc), bên trong Process chứa Steps (card nhỏ với icon loại hành động).
+4. WHEN người dùng click vào Stage/Process/Step, THE Case_Type_Designer SHALL mở Context Panel (Right Side Drawer) để cấu hình chi tiết: Routing, SLA, Validation, View.
+5. THE Case_Type_Designer SHALL có nút "+ Add Stage" ở cuối bên phải canvas và nút "+ Add Step" ở cuối mỗi Process.
+6. WHEN tab Data Model được chọn, THE Case_Type_Designer SHALL hiển thị bảng danh sách Properties (Field Name, Type, ID, Options) với nút "+ Add Field".
+7. WHEN tab Views được chọn, THE Case_Type_Designer SHALL hiển thị Form Builder kéo thả để cấu hình field nào hiển thị ở Step nào (Read-only, Required, Optional).
+8. WHEN tab Settings được chọn, THE Case_Type_Designer SHALL hiển thị cấu hình General, SLA tổng, Security/Audit, Locking, và Routing mặc định.
+9. THE Case_Type_Designer SHALL lưu toàn bộ cấu hình thành JSON payload tương thích với `Rule-Obj-CaseType` schema.
+
+### Yêu Cầu C2: Flow Designer (BPMN Canvas)
+
+**User Story:** Là một Business Analyst, tôi muốn có màn hình thiết kế Flow trực quan với canvas kéo thả BPMN, để vẽ sơ đồ luồng xử lý nghiệp vụ.
+
+> **Tham khảo Pega — Flow Instance List:**
+
+![Dev Studio — Danh sách Flow instances](../../screenshots/10-dev-studio-flow-instance-list.png)
+
+*Hình: Dev Studio — Danh sách các Flow instances trong ứng dụng Financial Consolidation*
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Flow_Designer SHALL hiển thị BPMN canvas với khả năng kéo thả (drag-drop) các Shape từ palette bên trái.
+2. THE Flow_Designer SHALL hỗ trợ 10 loại Shape: Start (vòng tròn xanh), End (vòng tròn đỏ), Assignment (hình chữ nhật với icon người), Utility (hình chữ nhật với icon bánh răng), Decision (hình thoi), Fork (thanh ngang đen), Join (thanh ngang đen), SubProcess (hình chữ nhật với dấu +), Notify (hình chữ nhật với icon chuông), Wait (hình chữ nhật với icon đồng hồ).
+3. THE Flow_Designer SHALL hỗ trợ vẽ Connector giữa các Shape bằng cách kéo từ output port của Shape nguồn đến input port của Shape đích.
+4. WHEN người dùng click vào một Shape, THE Flow_Designer SHALL mở Properties Panel bên phải để cấu hình: Router (Worklist/Workbasket), FlowAction, SLA, When Rule (cho Decision Shape).
+5. WHEN người dùng click vào một Connector, THE Flow_Designer SHALL cho phép cấu hình When Rule (điều kiện rẽ nhánh) cho Connector đó.
+6. THE Flow_Designer SHALL hỗ trợ zoom in/out, pan, auto-layout, và snap-to-grid.
+7. THE Flow_Designer SHALL lưu toàn bộ sơ đồ thành JSON payload tương thích với `Rule-Obj-Flow` schema, bao gồm shapes (id, type, coordinates) và connectors (from, to, whenRule).
+8. THE Flow_Designer SHALL hiển thị validation errors trực tiếp trên canvas (ví dụ: Shape không có Connector đầu ra, Decision không có nhánh).
+
+### Yêu Cầu C3: Decision Table Designer
+
+**User Story:** Là một Business Analyst, tôi muốn có màn hình thiết kế Decision Table dạng bảng tính, để định nghĩa logic quyết định bằng cách điền giá trị vào ô.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Decision_Table_Designer SHALL hiển thị bảng với các cột Condition (property, operator) và cột Result.
+2. THE Decision_Table_Designer SHALL cho phép thêm/xóa hàng (row) và cột condition.
+3. THE Decision_Table_Designer SHALL hỗ trợ chọn Evaluation Strategy: First Hit (dừng tại hàng đầu tiên match), All Hits (trả về tất cả hàng match), Weighted (tính điểm).
+4. THE Decision_Table_Designer SHALL hỗ trợ cấu hình Default Return value khi không có hàng nào match.
+5. THE Decision_Table_Designer SHALL validate rằng mỗi cột condition có property reference hợp lệ (tồn tại trong class hierarchy).
+6. THE Decision_Table_Designer SHALL lưu thành JSON payload tương thích với `Rule-Declare-DecisionTable` schema.
+
+### Yêu Cầu C4: Decision Tree Designer
+
+**User Story:** Là một Business Analyst, tôi muốn có màn hình thiết kế Decision Tree dạng cây trực quan, để định nghĩa logic quyết định phức tạp với nhiều nhánh lồng nhau.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Decision_Tree_Designer SHALL hiển thị cây quyết định với các node là điều kiện và leaf là kết quả.
+2. THE Decision_Tree_Designer SHALL cho phép thêm nhánh con cho mỗi node bằng cách click "+ Add Branch".
+3. WHEN người dùng click vào một node, THE Decision_Tree_Designer SHALL mở panel cấu hình: property, operator, value, và result (nếu là leaf).
+4. THE Decision_Tree_Designer SHALL hỗ trợ kéo thả để sắp xếp lại thứ tự nhánh.
+5. THE Decision_Tree_Designer SHALL hiển thị đường dẫn từ root đến leaf khi hover vào một node.
+
+### Yêu Cầu C5: Activity Designer
+
+**User Story:** Là một Developer, tôi muốn có màn hình thiết kế Activity với danh sách Steps tuần tự, để cấu hình logic xử lý từng bước.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Activity_Designer SHALL hiển thị danh sách Steps dạng bảng với các cột: Step Number, Method, Parameters, When Condition, Jump Condition.
+2. THE Activity_Designer SHALL cho phép thêm/xóa/sắp xếp lại Steps bằng drag-drop.
+3. THE Activity_Designer SHALL cung cấp dropdown chọn Method từ danh sách methods hệ thống: Property-Set, Obj-Save, Obj-Open, Connect-REST, Connect-SQL, Call-Activity, Page-New, Page-Remove...
+4. WHEN người dùng chọn một Method, THE Activity_Designer SHALL hiển thị form Parameters tương ứng với Method đó.
+5. THE Activity_Designer SHALL hỗ trợ cấu hình Parameters tab (input parameters) và Pages & Classes tab (khai báo page references).
+6. THE Activity_Designer SHALL lưu thành JSON payload tương thích với `Rule-Obj-Activity` schema.
+
+### Yêu Cầu C6: Data Transform Designer
+
+**User Story:** Là một Developer, tôi muốn có màn hình thiết kế Data Transform để mapping dữ liệu giữa các Page, để biến đổi dữ liệu mà không cần viết Activity phức tạp.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Data_Transform_Designer SHALL hiển thị danh sách Actions dạng bảng với các cột: Action Type (Set, Append, Remove, Apply-DataTransform), Target, Source/Expression, When Condition.
+2. THE Data_Transform_Designer SHALL hỗ trợ auto-complete cho property references dựa trên class hierarchy.
+3. THE Data_Transform_Designer SHALL hỗ trợ nested Data Transform (Apply-DataTransform action gọi Data Transform khác).
+4. THE Data_Transform_Designer SHALL hiển thị Source và Target class ở header để xác định context.
+
+### Yêu Cầu C7: UI Section Designer (Form Builder)
+
+**User Story:** Là một UI Designer, tôi muốn có màn hình thiết kế Section với Form Builder kéo thả, để tạo giao diện người dùng trực quan.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE UI_Section_Designer SHALL hiển thị canvas kéo thả với palette bên trái chứa các control types: TextInput, TextArea, DatePicker, Dropdown, Checkbox, RadioGroup, FileUpload, DataTable, Button, Group, TwoColumnLayout, ThreeColumnLayout, TabLayout.
+2. THE UI_Section_Designer SHALL cho phép kéo control từ palette vào canvas và sắp xếp bằng drag-drop.
+3. WHEN người dùng click vào một control trên canvas, THE UI_Section_Designer SHALL mở Properties Panel bên phải: propertyReference, label, required, readOnly, visibility condition (When Rule), validationRule.
+4. THE UI_Section_Designer SHALL hỗ trợ preview mode để xem giao diện thực tế.
+5. THE UI_Section_Designer SHALL lưu thành JSON payload tương thích với `Rule-HTML-Section` schema.
+6. THE UI_Section_Designer SHALL hỗ trợ responsive layout với breakpoints cho desktop, tablet, và mobile.
+
+### Yêu Cầu C8: Integration Hub (Connector Configuration)
+
+**User Story:** Là một Integration Developer, tôi muốn có màn hình tập trung để cấu hình tất cả loại Connector và Service, để quản lý tích hợp hệ thống từ một nơi.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Integration_Hub SHALL hiển thị danh sách tất cả Connectors và Services đã cấu hình, phân nhóm theo loại (REST, SOAP, SQL, Kafka, File, Email, SAP, JMS, MQ...).
+2. WHEN người dùng tạo Connector mới, THE Integration_Hub SHALL hiển thị wizard với các bước: Chọn loại → Cấu hình endpoint → Cấu hình authentication → Cấu hình request/response mapping → Test connection.
+3. THE Integration_Hub SHALL cung cấp nút "Test Connection" để kiểm tra kết nối trước khi lưu.
+4. THE Integration_Hub SHALL hiển thị trạng thái health check của mỗi Connector (Connected, Error, Timeout).
+5. THE Integration_Hub SHALL hỗ trợ cấu hình Resilience4j cho mỗi Connector: Circuit Breaker threshold, Retry count, Timeout duration.
+6. THE Integration_Hub SHALL lưu thành JSON payload tương thích với schema tương ứng (Rule-Connect-REST, Rule-Connect-SQL, Rule-Connect-Kafka...).
+
+### Yêu Cầu C9: Security Designer (RBAC/ABAC Configuration)
+
+**User Story:** Là một Security Administrator, tôi muốn có màn hình thiết kế bảo mật tập trung, để cấu hình Access Roles, Privileges, ABAC Policies, và SSO profiles.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Security_Designer SHALL có 5 tab: Roles, Privileges, Access Policies (ABAC), SSO Profiles, và Access Settings.
+2. WHEN tab Roles được chọn, THE Security_Designer SHALL hiển thị danh sách Access Roles với permissions matrix (Read, Write, Delete, Execute Activities, Execute Reports) cho mỗi class.
+3. WHEN tab Privileges được chọn, THE Security_Designer SHALL hiển thị danh sách Privileges với name, description, và danh sách Roles được gán.
+4. WHEN tab Access Policies được chọn, THE Security_Designer SHALL hiển thị danh sách ABAC Policies với condition editor (property-level masking, when rule).
+5. WHEN tab SSO Profiles được chọn, THE Security_Designer SHALL hiển thị cấu hình OIDC, OAuth2, SAML profiles.
+6. THE Security_Designer SHALL lưu thành JSON payload tương thích với các schema: Rule-Access-Role-Obj, Rule-Access-Privilege, Rule-Access-Policy, Rule-Security-OIDCProfile...
+
+### Yêu Cầu C10: Report Designer
+
+**User Story:** Là một Business Analyst, tôi muốn có màn hình thiết kế báo cáo trực quan, để tạo report bằng cách chọn columns, filters, và summaries mà không cần viết SQL.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Report_Designer SHALL có 4 tab: Columns (chọn property hiển thị), Filters (điều kiện lọc), Sorting (sắp xếp), và Preview (xem trước kết quả).
+2. WHEN tab Columns được chọn, THE Report_Designer SHALL hiển thị danh sách properties của class với checkbox để chọn, heading text, và summary function (COUNT, SUM, AVG, MIN, MAX).
+3. WHEN tab Filters được chọn, THE Report_Designer SHALL hiển thị filter builder với logic string (A AND B OR C) và conditions (property, operator, value).
+4. THE Report_Designer SHALL hỗ trợ preview với dữ liệu thực từ database (giới hạn 100 rows).
+5. THE Report_Designer SHALL lưu thành JSON payload tương thích với `Rule-Obj-Report-Definition` schema.
+
+### Yêu Cầu C11: SLA Designer
+
+**User Story:** Là một Business Analyst, tôi muốn có màn hình thiết kế SLA trực quan, để cấu hình Goal, Deadline, và Passed-Deadline với timeline visual.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE SLA_Designer SHALL hiển thị timeline visual với 3 mốc: Goal (màu vàng), Deadline (màu cam), Passed-Deadline (màu đỏ).
+2. THE SLA_Designer SHALL cho phép cấu hình cho mỗi mốc: days, hours, action (Activity/Notification), urgencyIncrease.
+3. THE SLA_Designer SHALL cho phép cấu hình Passed-Deadline repeats (lặp lại sau mỗi N giờ).
+4. THE SLA_Designer SHALL hỗ trợ chọn Service Calendar (lịch làm việc) để tính SLA theo giờ hành chính.
+5. THE SLA_Designer SHALL lưu thành JSON payload tương thích với `Rule-Obj-SLADefinition` schema.
+
+### Yêu Cầu C12: Class Inventory (Data Model Browser)
+
+**User Story:** Là một Data Architect, tôi muốn có màn hình duyệt toàn bộ class hierarchy và properties, để quản lý mô hình dữ liệu tập trung.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Class_Inventory SHALL hiển thị cây class hierarchy bên trái (tree view) với khả năng expand/collapse.
+2. WHEN người dùng chọn một class, THE Class_Inventory SHALL hiển thị bên phải: Properties tab (danh sách properties), Rules tab (danh sách rules áp dụng cho class), Inheritance tab (chuỗi kế thừa).
+3. THE Class_Inventory SHALL hỗ trợ tạo class mới với form: className, classType, inheritsFrom, directedInheritance, description.
+4. THE Class_Inventory SHALL hỗ trợ tạo property mới với form: propertyName, dataType, uiControl, tableType, maxLength, defaultValue.
+5. THE Class_Inventory SHALL hiển thị inherited properties (từ class cha) với icon khác biệt so với local properties.
+
+### Yêu Cầu C13: Admin Console
+
+**User Story:** Là một System Administrator, tôi muốn có màn hình quản trị hệ thống tập trung, để monitoring, cấu hình, và quản lý vận hành.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Admin_Console SHALL có các section: System Health (CPU, Memory, DB connections, Active threads), Job Scheduler (danh sách jobs, trạng thái, lịch sử), Queue Processors (danh sách queues, pending items, DLQ), Feature Toggles (bật/tắt features), System Settings (DSS), DB Tables (mapping), Auth Profiles, và Patches.
+2. THE Admin_Console SHALL hiển thị real-time metrics dashboard với biểu đồ: Active Cases, Active Flows, Assignment throughput, SLA compliance rate.
+3. THE Admin_Console SHALL cho phép tạo/sửa Job Scheduler, Queue Processor, Feature Toggle, System Settings, Auth Profile, và Patch trực tiếp.
+4. THE Admin_Console SHALL hiển thị log viewer với filter theo level (INFO, WARN, ERROR), module, và time range.
+
+### Yêu Cầu C14: GenAI Blueprint Designer
+
+**User Story:** Là một Citizen Developer, tôi muốn có màn hình tạo ứng dụng bằng AI, để mô tả nghiệp vụ bằng ngôn ngữ tự nhiên và AI tự động sinh Case Type, Flow, và UI.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE GenAI_Blueprint_Designer SHALL có text area để nhập mô tả nghiệp vụ bằng ngôn ngữ tự nhiên (tiếng Việt hoặc tiếng Anh).
+2. WHEN người dùng submit mô tả, THE GenAI_Blueprint_Designer SHALL gọi LLM để sinh Blueprint bao gồm: Case Type (stages, processes, steps), Data Model (classes, properties), UI Sections, và Decision Rules.
+3. THE GenAI_Blueprint_Designer SHALL hiển thị Blueprint preview với khả năng chỉnh sửa trước khi apply.
+4. WHEN người dùng click "Apply Blueprint", THE GenAI_Blueprint_Designer SHALL tạo tất cả Rules tương ứng trong hệ thống.
+5. THE GenAI_Blueprint_Designer SHALL hỗ trợ cấu hình AI Copilot (Rule-Agentic-Copilot) với persona, LLM provider, temperature, system prompt, và available tools.
+
+### Yêu Cầu C15: Predictive Analytics Studio
+
+**User Story:** Là một Data Scientist, tôi muốn có màn hình cấu hình Adaptive Model và xem performance metrics, để tích hợp ML vào quy trình quyết định.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Predictive_Analytics_Studio SHALL hiển thị danh sách Adaptive Models với performance metrics (AUC, F1, Accuracy).
+2. THE Predictive_Analytics_Studio SHALL cho phép tạo model mới với form: contextClass, predictors (property + type), outcomes (positive/negative), và performanceMetric.
+3. THE Predictive_Analytics_Studio SHALL hiển thị predictor importance chart và confusion matrix cho mỗi model.
+4. THE Predictive_Analytics_Studio SHALL lưu thành JSON payload tương thích với `Rule-Decision-AdaptiveModel` schema.
+
+### Yêu Cầu C16: Semantic Form Engine (Metadata-Driven UI cho 158 Rule Types)
+
+**User Story:** Là một Platform Developer, tôi muốn hệ thống tự động sinh UI Form cho tất cả 158 Rule Types từ JSON Schema metadata, để không cần viết React component thủ công cho mỗi loại Rule.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Semantic_Form_Engine SHALL triển khai `SemanticFormRenderer` component — một Recursion Engine tự động dựng UI Form bằng cách đọc JSON UI Schema metadata.
+2. THE Semantic_Form_Engine SHALL triển khai `RuleSchemas` registry chứa JSON UI Schema cho tất cả 158 Rule Types, định nghĩa tabs, sections, fields, controls, và validation rules.
+3. THE Semantic_Form_Engine SHALL triển khai `GenericRuleDesigner` component tự động bind URL `ruleType` vào Registry: nếu có Semantic Schema → sinh Form UI hoàn chỉnh, nếu không → fallback xuống JSON Editor thô.
+4. THE Semantic_Form_Engine SHALL hỗ trợ các control types: TextInput, TextArea, NumberInput, DatePicker, Dropdown, Checkbox, RadioGroup, CodeEditor (JSON/JavaScript/SQL), PropertyPicker (auto-complete từ class hierarchy), RuleReference (link đến Rule khác), và ArrayEditor (danh sách items).
+5. THE Semantic_Form_Engine SHALL tái sử dụng `RuleFormWrapper` component hiển thị thống nhất các trường cơ bản: Rule Name, ID, Version, Applies To, Status cho mọi loại Rule.
+6. THE Semantic_Form_Engine SHALL đảm bảo 100% Rule Types đều có thể truy cập trên UI (qua Semantic Form hoặc JSON Editor fallback).
+
+---
+
+## PHẦN D: PHƯƠNG PHÁP THIẾT KẾ BPM (Từng Bước Tạo Quy Trình Hoàn Chỉnh)
+
+### Yêu Cầu D1: Bước 1 — Định Nghĩa Application và Rulesets
+
+**User Story:** Là một Application Architect, tôi muốn tạo Application và Ruleset trước tiên, để thiết lập nền tảng tổ chức cho toàn bộ quy trình nghiệp vụ.
+
+#### Tiêu Chí Chấp Nhận
+
+1. WHEN bắt đầu dự án mới, THE BPM_Platform SHALL yêu cầu tạo `Rule-Application` với name, version, và builtOn (dependency lên PegaLikePlatform).
+2. THE BPM_Platform SHALL yêu cầu tạo ít nhất 2 Rulesets cho mỗi Application: một Ruleset chính (ví dụ: `LoanApp`) và một Ruleset integration (ví dụ: `LoanAppInt`).
+3. WHEN Application được tạo, THE BPM_Platform SHALL tự động tạo Ruleset Version `01.01` ở trạng thái `OPEN`.
+4. THE BPM_Platform SHALL hiển thị Application Overview dashboard với danh sách Rulesets, Classes, và Case Types thuộc Application.
+
+### Yêu Cầu D2: Bước 2 — Thiết Kế Class Hierarchy (Data Model)
+
+**User Story:** Là một Data Architect, tôi muốn thiết kế class hierarchy trước khi tạo Case Type, để định nghĩa cấu trúc dữ liệu nền tảng.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hướng dẫn tạo class hierarchy theo pattern: `{Organization}-{Application}-Work` cho Case classes, `{Organization}-{Application}-Data` cho Data classes.
+2. WHEN tạo class mới, THE BPM_Platform SHALL tự động suggest `inheritsFrom` dựa trên classType: Work classes → `Work-`, Data classes → `Data-`, Embed classes → `Embed-`.
+3. THE BPM_Platform SHALL hỗ trợ tạo Properties cho mỗi class với 12 dataTypes: TEXT, INTEGER, DECIMAL, BOOLEAN, DATE, DATETIME, PAGE (embedded object), PAGE_LIST (list of objects), PAGE_GROUP (keyed list), IDENTIFIER, PASSWORD, BINARY.
+4. THE BPM_Platform SHALL validate rằng PAGE/PAGE_LIST/PAGE_GROUP properties có `objectClass` reference hợp lệ.
+5. THE BPM_Platform SHALL hiển thị class diagram trực quan trong Class Inventory.
+
+### Yêu Cầu D3: Bước 3 — Tạo Case Type với Stages
+
+**User Story:** Là một Business Analyst, tôi muốn tạo Case Type với các Stage đại diện cho giai đoạn chính của quy trình, để mô hình hóa vòng đời công việc.
+
+#### Tiêu Chí Chấp Nhận
+
+1. WHEN tạo Case Type mới, THE Case_Type_Designer SHALL yêu cầu: name (ví dụ: `Work-Loan`), display name, icon, và ít nhất 2 Stages.
+2. THE Case_Type_Designer SHALL hỗ trợ 3 loại Stage Transition: AutoAdvance (tự động chuyển khi tất cả Process hoàn thành), ManualAdvance (yêu cầu người dùng xác nhận), ConditionalAdvance (chuyển khi điều kiện When Rule thỏa mãn).
+3. WHEN Stage được tạo, THE Case_Type_Designer SHALL tự động tạo status mapping: Stage đầu tiên → `New`, Stages giữa → `Open` hoặc `Pending-{StageName}`, Stage cuối → `Resolved-Completed`.
+4. THE Case_Type_Designer SHALL hỗ trợ cấu hình Resolution Stage với 2 outcomes: `Resolved-Completed` và `Resolved-Withdrawn`.
+5. THE Case_Type_Designer SHALL validate rằng Case Type có ít nhất một `startingProcess` hợp lệ.
+
+### Yêu Cầu D4: Bước 4 — Thiết Kế Processes (Flows) Cho Mỗi Stage
+
+**User Story:** Là một Business Analyst, tôi muốn thiết kế Flow cho mỗi Stage, để định nghĩa trình tự xử lý chi tiết bên trong giai đoạn.
+
+#### Tiêu Chí Chấp Nhận
+
+1. WHEN tạo Process cho một Stage, THE Flow_Designer SHALL mở canvas BPMN với Start Shape đã được đặt sẵn.
+2. THE Flow_Designer SHALL hướng dẫn pattern cơ bản: Start → Assignment (thu thập thông tin) → Decision (phê duyệt?) → End (Approved) hoặc Assignment (bổ sung thông tin).
+3. THE Flow_Designer SHALL validate rằng mỗi Flow có đúng 1 Start Shape và ít nhất 1 End Shape.
+4. THE Flow_Designer SHALL validate rằng tất cả Shape đều có ít nhất 1 Connector đầu vào (trừ Start) và 1 Connector đầu ra (trừ End).
+5. WHEN Flow được lưu, THE BPM_Platform SHALL tự động validate tính liên thông của đồ thị (không có Shape bị cô lập).
+
+### Yêu Cầu D5: Bước 5 — Cấu Hình Steps và Assignments
+
+**User Story:** Là một Business Analyst, tôi muốn cấu hình chi tiết cho mỗi Step trong Process, để xác định ai làm gì và hiển thị form nào.
+
+#### Tiêu Chí Chấp Nhận
+
+1. WHEN cấu hình Assignment Shape, THE Flow_Designer SHALL yêu cầu: FlowAction (tham chiếu đến Rule-Obj-FlowAction), Router (Worklist hoặc Workbasket), và SLA (tùy chọn).
+2. THE BPM_Platform SHALL hỗ trợ 4 loại Router: ToWorklist (gán cho cá nhân), ToWorkbasket (gán cho nhóm), ToSkilledGroup (gán theo kỹ năng), và RoundRobin (phân đều).
+3. WHEN cấu hình FlowAction, THE BPM_Platform SHALL yêu cầu: Section hiển thị (UI form), pre-processing Data Transform, post-processing Data Transform/Activity, và Action Buttons.
+4. THE BPM_Platform SHALL hỗ trợ cấu hình Step types: Collect Information (form nhập liệu), Approval (form phê duyệt với Approve/Reject), Send Notification (gửi email/SMS), Automation (chạy Activity tự động), Create Child Case (tạo Case con).
+
+### Yêu Cầu D6: Bước 6 — Xây Dựng UI Sections và Views
+
+**User Story:** Là một UI Designer, tôi muốn tạo UI Sections cho mỗi Step, để người dùng có giao diện nhập liệu phù hợp với từng bước xử lý.
+
+#### Tiêu Chí Chấp Nhận
+
+1. WHEN tạo Section cho một Step, THE UI_Section_Designer SHALL tự động suggest properties từ Case Type data model.
+2. THE UI_Section_Designer SHALL hỗ trợ tạo layout: SingleColumn, TwoColumn, ThreeColumn, TabLayout, AccordionLayout.
+3. THE UI_Section_Designer SHALL hỗ trợ cấu hình visibility condition cho mỗi field (hiển thị/ẩn dựa trên When Rule).
+4. THE UI_Section_Designer SHALL hỗ trợ cấu hình validation cho mỗi field: required, regex pattern, min/max value, custom When Rule.
+5. THE BPM_Platform SHALL hỗ trợ tạo Harness (PERFORM, REVIEW, CONFIRM, NEW) để bao bọc Sections thành màn hình hoàn chỉnh.
+
+### Yêu Cầu D7: Bước 7 — Định Nghĩa Business Rules
+
+**User Story:** Là một Business Analyst, tôi muốn định nghĩa business rules (Decision Tables, When Rules, Expressions), để tách biệt logic nghiệp vụ khỏi luồng xử lý.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ tạo Decision Table cho các quyết định dạng bảng (ví dụ: xác định mức rủi ro dựa trên credit score và loan amount).
+2. THE BPM_Platform SHALL hỗ trợ tạo When Rule cho các điều kiện Boolean (ví dụ: IsVipCustomer, IsHighValueLoan).
+3. THE BPM_Platform SHALL hỗ trợ tạo Declare Expression cho các tính toán tự động (ví dụ: TotalPrice = Quantity × UnitPrice).
+4. THE BPM_Platform SHALL hỗ trợ tạo Map Value cho ma trận quyết định 1D/2D (ví dụ: lãi suất theo mức rủi ro và kỳ hạn).
+5. WHEN Decision Table/When Rule được tham chiếu trong Flow, THE BPM_Platform SHALL validate rằng Rule tồn tại và áp dụng cho đúng class.
+
+### Yêu Cầu D8: Bước 8 — Cấu Hình SLA và Escalation
+
+**User Story:** Là một Business Analyst, tôi muốn cấu hình SLA cho mỗi Assignment, để đảm bảo công việc được xử lý đúng thời hạn.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ gán SLA cho Assignment Shape trong Flow với 3 mốc: Goal, Deadline, Passed-Deadline.
+2. WHEN Goal time đạt, THE SLA_Engine SHALL thực thi action được cấu hình (ví dụ: gửi notification cho Manager).
+3. WHEN Deadline time đạt, THE SLA_Engine SHALL thực thi escalation action (ví dụ: chuyển Assignment cho Director) và tăng urgency.
+4. WHEN Passed-Deadline, THE SLA_Engine SHALL lặp lại action theo interval được cấu hình (ví dụ: mỗi 24 giờ gửi notification).
+5. THE SLA_Engine SHALL tính thời gian SLA theo Service Calendar (chỉ tính giờ hành chính, trừ ngày nghỉ).
+6. WHEN Case chuyển sang trạng thái `Pending`, THE SLA_Engine SHALL tạm dừng (pause) SLA timer và lưu `pausedAt` timestamp.
+
+### Yêu Cầu D9: Bước 9 — Thiết Lập Integration Connectors
+
+**User Story:** Là một Integration Developer, tôi muốn cấu hình kết nối tới hệ thống bên ngoài, để tích hợp dữ liệu và dịch vụ vào quy trình.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Integration_Hub SHALL hỗ trợ tạo REST Connector với: URL, method, authentication profile, request/response mapping.
+2. THE Integration_Hub SHALL hỗ trợ tạo SQL Connector với: database reference, SQL statements (browse, save, list, delete).
+3. THE Integration_Hub SHALL hỗ trợ tạo Kafka Connector với: topic, cluster, key property, message data transform.
+4. WHEN Connector được tạo, THE Integration_Hub SHALL yêu cầu test connection trước khi cho phép sử dụng trong Flow.
+5. THE BPM_Platform SHALL hỗ trợ tạo Data Page (Rule-Declare-Pages) để cache dữ liệu từ Connector với refresh strategy (RELOAD_IF_OLDER_THAN, RELOAD_ONCE, MANUAL).
+
+### Yêu Cầu D10: Bước 10 — Cấu Hình Security
+
+**User Story:** Là một Security Administrator, tôi muốn cấu hình Access Groups, Roles, và Privileges cho ứng dụng, để kiểm soát ai được làm gì.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Security_Designer SHALL hỗ trợ tạo Access Role với permissions matrix cho mỗi class (Read 0-5, Write 0-5, Delete 0-5, Execute Activities 0-5, Execute Reports 0-5).
+2. THE Security_Designer SHALL hỗ trợ tạo Privilege tokens cho các hành động đặc biệt (ví dụ: ApproveHighValueLoan).
+3. THE Security_Designer SHALL hỗ trợ tạo Access Group với: groupName, applicationName, defaultPortal, roles list, rulesetName.
+4. THE Security_Designer SHALL hỗ trợ tạo ABAC Policy cho property-level access control (masking sensitive data).
+5. THE BPM_Platform SHALL enforce RBAC tại API level: mỗi REST endpoint kiểm tra Access Role permissions trước khi thực thi.
+
+### Yêu Cầu D11: Bước 11 — Test và Deploy
+
+**User Story:** Là một QA Engineer, tôi muốn test quy trình hoàn chỉnh và deploy lên production, để đảm bảo chất lượng trước khi go-live.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL hỗ trợ tạo Rule Test Case (Rule-RuleTest-Case) để unit test từng Rule riêng lẻ.
+2. THE BPM_Platform SHALL hỗ trợ chạy Case end-to-end từ Dev Studio bằng nút "Run" trên Case Type Designer.
+3. WHEN chạy test Case, THE BPM_Platform SHALL hiển thị Tracer (execution log) với chi tiết: Rule nào được gọi, thời gian thực thi, dữ liệu đầu vào/ra.
+4. THE BPM_Platform SHALL hỗ trợ tạo RAP (Rule-Admin-Product) để đóng gói Application cho deployment.
+5. WHEN deploy RAP, THE BPM_Platform SHALL validate tất cả dependencies (Rulesets, Classes, Rules) đều có mặt trong package.
+6. THE BPM_Platform SHALL hỗ trợ Guardrail compliance check trước khi deploy: kiểm tra best practices, broken references, performance warnings.
+
+---
+
+## PHẦN E: KIẾN TRÚC PORTAL (Dev Studio, App Studio, Operator Portal, Admin Console)
+
+> **Tham khảo Pega Infinity '25:** Kiến trúc Portal được mô phỏng từ giao diện thực tế của Pega, bao gồm Dev Studio (cho Developer), App Studio (cho Citizen Developer), và Work Portal (cho Case Worker).
+
+### Yêu Cầu E1: Dev Studio Portal — Trải Nghiệm Developer Đầy Đủ
+
+**User Story:** Là một System Architect, tôi muốn Dev Studio cung cấp đầy đủ công cụ thiết kế cho Pro Developer, để xây dựng và cấu hình ứng dụng BPM phức tạp.
+
+> **Tham khảo Pega — Dev Studio Home:**
+
+![Dev Studio Home — Trang chủ với Guardrail warnings và navigation](../../screenshots/07-dev-studio-home.png)
+
+*Hình: Dev Studio Home — Trang chủ hiển thị Guardrail Compliance Score, Recent Rules, và sidebar navigation với các mục: App, Records, Data Model, Integration, Security, Configure*
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Dev_Studio SHALL có sidebar navigation với các mục chính: App (Application Overview), Blueprints (GenAI), Rules (Rule Browser), Data Model (Class Inventory), Data (Data Pages), Integration (Connectors & Services), Insights (Reports & Analytics), Security (Roles, Privileges, Policies), Configure (System Settings, Admin Console).
+2. THE Dev_Studio SHALL có top bar với: Search (tìm kiếm Rule theo tên, type, class), Create (tạo Rule mới), và User Menu (profile, switch portal, logout).
+3. THE Dev_Studio SHALL hỗ trợ mở nhiều Rule editor cùng lúc dạng tabs (tương tự IDE).
+4. THE Dev_Studio SHALL hiển thị breadcrumb navigation: Application → Ruleset → Class → Rule.
+5. THE Dev_Studio SHALL có Explorer panel (bên trái) hiển thị cây: Application → Rulesets → Classes → Rules, với filter theo rule type.
+6. WHEN người dùng double-click vào Rule trong Explorer, THE Dev_Studio SHALL mở Designer Screen tương ứng trong tab mới.
+7. THE Dev_Studio SHALL có Tracer tool để debug Rule execution real-time.
+8. THE Dev_Studio SHALL có Clipboard Viewer để xem dữ liệu trên Clipboard trong phiên làm việc.
+9. THE Dev_Studio SHALL chỉ accessible cho user có `defaultPortal = STUDIO` trong AccessGroup.
+
+#### Cấu Trúc Navigation Dev Studio
+
+```
+Dev Studio Sidebar:
+├── 📱 App
+│   ├── Application Overview
+│   ├── Case Types
+│   └── Rulesets
+├── 🤖 Blueprints
+│   └── GenAI Blueprint Designer
+├── 📋 Rules
+│   ├── Rule Browser (tìm kiếm tất cả rules)
+│   ├── Flow Designer
+│   ├── Activity Designer
+│   ├── Decision Table Designer
+│   ├── Decision Tree Designer
+│   ├── Data Transform Designer
+│   └── When Rule Editor
+├── 🗂️ Data Model
+│   ├── Class Inventory
+│   ├── Property Editor
+│   └── Data Page Designer
+├── 🔗 Integration
+│   ├── Connectors (REST, SQL, Kafka, SAP...)
+│   ├── Services (REST, SOAP, JMS, MQ...)
+│   └── Mapping & Parsing
+├── 📊 Insights
+│   ├── Report Designer
+│   └── Predictive Analytics Studio
+├── 🔒 Security
+│   ├── Access Roles
+│   ├── Privileges
+│   ├── Access Policies (ABAC)
+│   └── SSO Profiles
+├── ⚙️ Configure
+│   ├── System Settings (DSS)
+│   ├── Feature Toggles
+│   ├── Job Schedulers
+│   ├── Queue Processors
+│   └── Admin Console
+└── 🎨 UI
+    ├── Section Designer (Form Builder)
+    ├── Harness Editor
+    ├── Theme Designer
+    └── Navigation Editor
+```
+
+### Yêu Cầu E2: App Studio Portal — Trải Nghiệm Low-Code Cho Citizen Developer
+
+**User Story:** Là một Citizen Developer (Business Analyst), tôi muốn App Studio cung cấp giao diện đơn giản hóa, để tạo và cấu hình ứng dụng BPM mà không cần kiến thức kỹ thuật sâu.
+
+> **Tham khảo Pega — App Studio Overview:**
+
+![App Studio — Trang Overview với Application info và Development progress](../../screenshots/14-app-studio-development-overview.png)
+
+*Hình: App Studio Overview — Hiển thị thông tin ứng dụng "Financial Consolidation" (Pega Infinity '25.1.2), Development Overview với User Stories progress (12% Needs review, 88% To do), và các nhóm: Case Types, Data & Interfaces, Personas & Channels, Organization & Security*
+
+> **Tham khảo Pega — App Studio Case Types List:**
+
+![App Studio — Danh sách 5 Case Types](../../screenshots/02-app-studio-case-types-list.png)
+
+*Hình: App Studio Case Types — Danh sách 5 Case Types (Audit Management, Data Reconciliation, Financial Data Collection, Financial Statement Reporting, Intercompany Eliminations) với Type và Referenced Data Objects*
+
+> **Tham khảo Pega — App Studio Data Objects:**
+
+![App Studio — Data Objects and Integrations](../../screenshots/15-app-studio-data-objects.png)
+
+*Hình: App Studio Data — 5 Data Objects (Consolidation Rule, Financial Statement, Intercompany Transaction, Reconciliation Record, Reporting Period) với Data Pages, Referenced By, và Systems of Record*
+
+> **Tham khảo Pega — App Studio Channels:**
+
+![App Studio — Channels (Work Portal, API, User Mobile App)](../../screenshots/16-app-studio-channels.png)
+
+*Hình: App Studio Channels — 3 Channel interfaces: Work Portal (cho employee workflows), API (REST services), User Mobile App*
+
+> **Tham khảo Pega — App Studio Settings:**
+
+![App Studio — Settings panel](../../screenshots/20-app-studio-settings-dialog.png)
+
+*Hình: App Studio Settings — Panel cấu hình với các mục: Mobile certificates, Email accounts, Themes, Configurations, Localization, Traditional UI in Constellation*
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE App_Studio SHALL là góc nhìn đơn giản hóa trong STUDIO portal, ẩn các công cụ kỹ thuật phức tạp (Activity Designer, Integration Hub, Security Designer).
+2. THE App_Studio SHALL có sidebar navigation đơn giản: Case Types (tạo/sửa Case Type), Data (quản lý Data Objects), Channels (cấu hình UI), và Explore (duyệt ứng dụng).
+3. THE App_Studio SHALL sử dụng Case Type Designer làm công cụ chính, với Workflow tab hiển thị Stages/Processes/Steps trực quan.
+4. THE App_Studio SHALL ẩn các khái niệm kỹ thuật: Ruleset versioning, Class hierarchy, Pattern Inheritance, Activity steps.
+5. THE App_Studio SHALL hỗ trợ tạo Decision Table và When Rule bằng giao diện đơn giản (không cần biết logic string).
+6. THE App_Studio SHALL hỗ trợ GenAI Blueprint để tạo ứng dụng từ mô tả ngôn ngữ tự nhiên.
+7. WHEN Citizen Developer cần chức năng nâng cao, THE App_Studio SHALL hiển thị nút "Open in Dev Studio" để chuyển sang Dev Studio.
+
+#### Cấu Trúc Navigation App Studio
+
+```
+App Studio Sidebar:
+├── 🏠 Home (Dashboard)
+├── 📋 Case Types
+│   ├── Case Type Designer (Workflow/Data/Views/Settings)
+│   └── Create New Case Type
+├── 🗂️ Data
+│   ├── Data Objects (simplified Class Inventory)
+│   └── Data Pages
+├── 📱 Channels
+│   ├── UI Sections (Form Builder)
+│   └── Theme
+├── 🤖 AI
+│   └── GenAI Blueprint
+└── 🔍 Explore
+    ├── My Applications
+    └── Shared Applications
+```
+
+### Yêu Cầu E3: Operator Portal — Trải Nghiệm Case Worker và Manager
+
+**User Story:** Là một Case Worker, tôi muốn Operator Portal cung cấp giao diện xử lý công việc hiệu quả, để hoàn thành Assignments và theo dõi Cases.
+
+> **Tham khảo Pega — Work Portal Home (Operator Portal):**
+
+![Work Portal Home — Trang chủ với Tasks, Announcements, Pulse](../../screenshots/18-work-portal-home.png)
+
+*Hình: Work Portal Home — Trang chủ Constellation hiển thị: Announcements widget, Tasks list (20 results) với "Go" button cho mỗi Assignment, My Followed Items table, và Pulse panel bên phải. Navigation sidebar gồm: Home, My Work, Explore Data, Dashboards, và các Case Type links.*
+
+> **Tham khảo Pega — Case Worker UI (Constellation 3-Column Layout):**
+
+![Case Worker UI — Layout 3 cột Constellation với Stages Path, Summary, Form, Utilities](../../screenshots/19-case-worker-ui-constellation.png)
+
+*Hình: Case Worker UI — Layout 3 cột Constellation cho Case "Financial Data Collection" (F-27):*
+- *Trên cùng: Stages Path (Chevron Stepper) — Data Request (active, xanh) → Data Acquisition → Data Validation → Data Reconciliation → Final Review*
+- *Trái (Summary Panel): Case header "Financial Data Collection F-27", Urgency 10, Work Status NEW, Created/Updated by, Label, Financial Data Title, Reporting Entity, Reporting Period. Tabs: Details, Intercompany Transaction, Pulse, History*
+- *Giữa (Work Area): Form "Define Collection Scope" với fields Reporting Period, Reporting Entity, Financial Data Title. Action buttons: Cancel, Fill form with AI, Advance this case*
+- *Phải (Utilities): Attachments, Followers*
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Operator_Portal SHALL có trang chủ hiển thị: My Worklist (danh sách Assignments được gán), My Cases (danh sách Cases đang xử lý), và Quick Actions (tạo Case mới).
+2. THE Operator_Portal SHALL hiển thị Worklist dạng bảng với các cột: Case ID, Case Type, Status, Urgency, SLA Deadline, Assigned Date, với khả năng sort và filter.
+3. WHEN người dùng click vào một Assignment trong Worklist, THE Operator_Portal SHALL mở Case Worker UI với layout 3 cột Constellation:
+   - Trên cùng: Case Header (Icon, ID, Title, Status) + Stages Path (Chevron Stepper)
+   - Trái (25%): Summary Panel (Key-Value: Status, Urgency, SLA, Creator) — sticky
+   - Giữa (50%): Work Area (Form hiện tại + Action Buttons: Submit, Approve, Reject, Cancel)
+   - Phải (25%): Utilities (Pulse/Comments, Attachments, Audit/History tabs)
+4. THE Operator_Portal SHALL hỗ trợ Manager Dashboard với: Team Worklist, SLA Compliance Chart, Case Volume Chart, Assignment Throughput.
+5. THE Operator_Portal SHALL hỗ trợ Workbasket view để Manager xem và phân công công việc trong hàng đợi nhóm.
+6. THE Operator_Portal SHALL chỉ accessible cho user có `defaultPortal = OPERATOR` trong AccessGroup.
+7. THE Operator_Portal SHALL hỗ trợ tạo Case mới từ danh sách Case Types được phép (dựa trên Access Role).
+
+#### Cấu Trúc Navigation Operator Portal
+
+```
+Operator Portal Sidebar:
+├── 🏠 Home (Dashboard)
+├── 📋 My Worklist
+├── 📁 My Cases
+├── 📊 Manager Dashboard (chỉ hiển thị cho Manager role)
+│   ├── Team Worklist
+│   ├── SLA Dashboard
+│   └── Performance Analytics
+├── 📬 Workbaskets (hàng đợi nhóm)
+├── ➕ Create Case
+└── 🔔 Notifications
+```
+
+### Yêu Cầu E4: Admin Console — Quản Trị Hệ Thống
+
+**User Story:** Là một System Administrator, tôi muốn Admin Console cung cấp đầy đủ công cụ monitoring và cấu hình, để quản lý vận hành hệ thống BPM.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Admin_Console SHALL có dashboard tổng quan: System Health (CPU, Memory, DB Connections, Active Virtual Threads), Active Cases count, Active Flows count, Pending Assignments count.
+2. THE Admin_Console SHALL có section Tenant Management: tạo/sửa/xóa Tenant, cấu hình schema-per-tenant, quản lý Operator accounts.
+3. THE Admin_Console SHALL có section Requestor Management: xem danh sách sessions đang hoạt động, force logout, xem Clipboard data.
+4. THE Admin_Console SHALL có section Job Scheduler: danh sách scheduled jobs, trạng thái (Running, Completed, Failed), lịch sử thực thi, nút Run Now.
+5. THE Admin_Console SHALL có section Queue Processors: danh sách queues, pending items count, DLQ items, nút Retry/Purge.
+6. THE Admin_Console SHALL có section Database: DB Table mappings, connection pool stats, slow query log.
+7. THE Admin_Console SHALL có section Logs: log viewer với filter theo level, module, time range, và full-text search.
+8. THE Admin_Console SHALL có section Import/Export: import/export RAP packages, bulk import Rules từ JSON/ZIP.
+
+#### Cấu Trúc Navigation Admin Console
+
+```
+Admin Console Sidebar:
+├── 📊 Dashboard (System Health)
+├── 🏢 Tenants
+│   ├── Tenant List
+│   └── Create Tenant
+├── 👤 Requestors (Sessions)
+├── ⏰ Job Schedulers
+├── 📬 Queue Processors
+├── 🗄️ Database
+│   ├── DB Table Mappings
+│   ├── Connection Pool
+│   └── Slow Queries
+├── 🔧 System Settings (DSS)
+├── 🚩 Feature Toggles
+├── 🔐 Auth Profiles
+├── 📦 Import/Export
+│   ├── RAP Packages
+│   └── Bulk Import
+├── 📝 Logs
+└── 🩹 Patches
+```
+
+### Yêu Cầu E5: Dual Portal Architecture — Phân Tách và Bảo Mật
+
+**User Story:** Là một Security Architect, tôi muốn đảm bảo phân tách nghiêm ngặt giữa các Portal, để user không thể truy cập chức năng ngoài phạm vi được phép.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL phân tách URL namespace: `/studio/*` cho Dev Studio/App Studio, `/portal/*` cho Operator Portal.
+2. THE BPM_Platform SHALL enforce RBAC tại Spring Security level: `/studio/**` yêu cầu JWT claim `defaultPortal = STUDIO`, `/portal/**` yêu cầu JWT claim `defaultPortal = OPERATOR`.
+3. WHEN user có `defaultPortal = OPERATOR` truy cập `/studio/*`, THE Shell_SPA SHALL redirect về `/portal`.
+4. WHEN user có `defaultPortal = STUDIO` truy cập `/portal/*`, THE Shell_SPA SHALL redirect về `/studio`.
+5. THE Shell_SPA SHALL filter UIManifest modules theo `portalType` của active portal, chỉ render navigation và routes cho portal đúng.
+6. THE Shell_SPA SHALL lazy-load ModuleChunk chỉ khi module thuộc đúng portal đang active.
+7. WHEN user đăng nhập, THE LoginController SHALL trả về `redirectTo` field (`/studio` hoặc `/portal`) dựa trên `defaultPortal` của AccessGroup.
+8. THE UIManifestController SHALL trả về tất cả modules (không filter theo user) — Shell_SPA tự filter client-side.
+
+### Yêu Cầu E6: Luồng Đăng Nhập và Chuyển Portal
+
+**User Story:** Là một người dùng, tôi muốn đăng nhập một lần và được đưa đến đúng portal, để trải nghiệm liền mạch.
+
+#### Tiêu Chí Chấp Nhận
+
+1. WHEN user truy cập `http://localhost:8080/`, THE Shell_SPA SHALL kiểm tra auth token: nếu có → redirect đến portal mặc định, nếu không → redirect đến `/login`.
+2. WHEN user submit credentials tại `/login`, THE AuthService SHALL xác thực, load AccessGroup, đọc `defaultPortal`, và trả về LoginResponse với token, refreshToken, defaultPortal, và redirectTo.
+3. THE Shell_SPA SHALL lưu token và defaultPortal vào auth store (Zustand) và navigate đến redirectTo.
+4. THE JWT token SHALL chứa claims: sub (operatorId), tenantId, roles, defaultPortal, exp.
+5. IF JWT token hết hạn, THEN THE Shell_SPA SHALL thử refresh bằng refreshToken, nếu thất bại → redirect đến `/login`.
+6. THE Shell_SPA SHALL hỗ trợ nút "Switch Portal" trong User Menu cho user có quyền truy cập cả hai portal (Admin users).
+
+### Yêu Cầu E7: Responsive và Accessibility
+
+**User Story:** Là một người dùng, tôi muốn tất cả Portal đều responsive và accessible, để sử dụng trên nhiều thiết bị và hỗ trợ người khuyết tật.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE Operator_Portal SHALL responsive trên desktop (1920px), laptop (1366px), và tablet (768px).
+2. THE Dev_Studio SHALL tối ưu cho desktop (1920px) và laptop (1366px) — không yêu cầu mobile responsive.
+3. THE BPM_Platform SHALL tuân thủ WCAG 2.1 Level AA cho tất cả Portal: keyboard navigation, screen reader support, color contrast ratio tối thiểu 4.5:1, focus indicators.
+4. THE BPM_Platform SHALL hỗ trợ dark mode và light mode cho tất cả Portal.
+5. THE BPM_Platform SHALL sử dụng Constellation Design System tokens cho consistent styling across portals.
+
+---
+
+## PHẦN F: YÊU CẦU KỸ THUẬT NỀN TẢNG
+
+### Yêu Cầu F1: Technology Stack
+
+**User Story:** Là một Platform Architect, tôi muốn xác định rõ technology stack, để đảm bảo tính nhất quán trong toàn bộ dự án.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL sử dụng Java 21 với Spring Boot 3.5+ cho backend, bật `--enable-preview` cho Records, Sealed Classes, Pattern Matching, Virtual Threads.
+2. THE BPM_Platform SHALL sử dụng React 19 với Vite cho frontend, áp dụng Constellation DX design patterns.
+3. THE BPM_Platform SHALL sử dụng PostgreSQL với JSONB cho data persistence (schema-less cho case data, exposed columns cho search/routing metadata).
+4. THE BPM_Platform SHALL sử dụng package naming `vn.com.fecredit.bpm.*` cho tất cả Java modules.
+5. THE BPM_Platform SHALL sử dụng Gradle (cross-platform, không shell scripts) cho build system.
+6. THE BPM_Platform SHALL sử dụng Caffeine cho in-memory caching (Rule Resolution, Data Pages).
+7. THE BPM_Platform SHALL sử dụng Resilience4j cho circuit breaker, retry, và timeout patterns trong Integration Engine.
+8. THE BPM_Platform SHALL sử dụng Spring ApplicationEvents với Virtual Thread executor cho EventBus.
+9. THE BPM_Platform SHALL sử dụng ScopedValue (Java 21) cho Clipboard context propagation qua Virtual Threads.
+10. THE BPM_Platform SHALL sử dụng Flyway cho database migration management.
+
+### Yêu Cầu F2: Module Architecture
+
+**User Story:** Là một Platform Architect, tôi muốn hệ thống được phân tách thành các module độc lập, để phát triển song song và bảo trì dễ dàng.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL được phân tách thành các Gradle modules: `pega-core` (shared interfaces, EventBus, Rule Resolution), `pega-case` (Case Engine), `pega-workflow` (Workflow Engine), `pega-decision` (BRE), `pega-data` (Data Model, Clipboard), `pega-integration` (Connectors), `pega-sla` (SLA Engine), `pega-security` (RBAC/ABAC, Auth), `pega-reporting` (Reports, Analytics), `pega-ui` (14 Studio UIModules, Semantic Form Engine), `pega-notification` (Email, SMS, Push, In-app), `pega-agentic` (GenAI, Adaptive Models), `pega-app` (Shell SPA, Spring Boot main).
+2. THE BPM_Platform SHALL tuân thủ dependency direction: `pega-app` → tất cả modules → `pega-core`. Không có circular dependencies.
+3. EACH module SHALL có cấu trúc chuẩn: `domain/` (entities), `service/` (business logic), `repository/` (data access), `api/` (REST controllers), `ui/` (UIModule bean), `config/` (Spring configuration).
+
+### Yêu Cầu F3: Performance và Scalability
+
+**User Story:** Là một Platform Architect, tôi muốn hệ thống đáp ứng yêu cầu hiệu năng cấp doanh nghiệp, để phục vụ hàng nghìn người dùng đồng thời.
+
+#### Tiêu Chí Chấp Nhận
+
+1. THE BPM_Platform SHALL xử lý đồng thời tối thiểu 10.000 CaseInstance đang hoạt động bằng Virtual Threads.
+2. THE BPM_Platform SHALL hỗ trợ tối thiểu 50.000 FlowInstance đang chạy đồng thời.
+3. THE Rule_Resolution SHALL trả về kết quả trong 5ms (cache hit) hoặc 50ms (cache miss).
+4. THE BPM_Platform SHALL đánh giá DecisionTable ≤ 1.000 hàng trong 50ms.
+5. THE BPM_Platform SHALL hỗ trợ multi-tenancy với schema-per-tenant isolation.
+6. THE BPM_Platform SHALL hỗ trợ horizontal scaling qua stateless design (session data trong JWT, case data trong PostgreSQL).
+
+---
+
+*Tài liệu này là phiên bản đầu tiên của BRD. Vui lòng review và phản hồi để tinh chỉnh các yêu cầu.*

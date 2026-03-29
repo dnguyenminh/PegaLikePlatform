@@ -5,6 +5,9 @@ dependencies {
     implementation 'org.flywaydb:flyway-core'
     runtimeOnly 'org.postgresql:postgresql'
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.mockito:mockito-core'
+    testImplementation 'com.h2database:h2'
 }
+
+// Micro-Frontend integration
+apply from: rootProject.file('gradle/frontend.gradle')

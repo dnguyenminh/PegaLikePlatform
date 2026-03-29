@@ -1,0 +1,15 @@
+{
+  "moduleId": "sla",
+  "displayName": "SLA Designer",
+  "icon": "⏱",
+  "order": 6,
+  "portalType": "STUDIO",
+  "assetPath": "/ui/modules/sla/",
+  "entryPoint": "sla-module.js",
+  "navItems": [
+    { "label": "SLA", "path": "/studio/sla", "icon": "⏱" }
+  ],
+  "routes": [
+    { "path": "/studio/sla/*", "component": "SlaApp" }
+  ]
+}

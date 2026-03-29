@@ -1,0 +1,4 @@
+dependencies {
+    implementation project(':pega-core')
+    implementation project(':pega-decision:when')
+}

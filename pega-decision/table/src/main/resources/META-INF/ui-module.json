@@ -1,0 +1,17 @@
+{
+  "moduleId": "decision",
+  "displayName": "Rules Studio",
+  "icon": "⚖️",
+  "order": 3,
+  "portalType": "STUDIO",
+  "assetPath": "/ui/modules/decision/",
+  "entryPoint": "decision-module.js",
+  "navItems": [
+    { "label": "Decision Tables", "path": "/studio/decisions/tables", "icon": "📊" },
+    { "label": "Decision Trees",  "path": "/studio/decisions/trees",  "icon": "🌳" },
+    { "label": "When Rules",      "path": "/studio/decisions/when",   "icon": "❓" }
+  ],
+  "routes": [
+    { "path": "/studio/decisions/*", "component": "DecisionApp" }
+  ]
+}

@@ -1,0 +1,9 @@
+dependencies {
+    implementation project(':pega-core')
+    implementation project(':pega-decision:tree')
+    implementation project(':pega-decision:when')
+    implementation project(':pega-decision:expression')
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'com.github.ben-manes.caffeine:caffeine:3.2.0'
+}
