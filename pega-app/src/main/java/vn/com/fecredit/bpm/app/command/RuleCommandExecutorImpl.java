@@ -71,11 +71,24 @@ public class RuleCommandExecutorImpl implements RuleCommandExecutor {
                 command.appliesTo(), command.targetRuleName());
 
         try {
+            // Auto-trace if tracer session active
+            if (vn.com.fecredit.bpm.core.tracer.RuleTracer.isTracing()) {
+                vn.com.fecredit.bpm.core.tracer.RuleTracer.traceRuleStart(
+                        command.targetRuleType(), command.targetRuleName(), command.appliesTo(),
+                        null, context.params());
+            }
+
             Object result = dispatch(command, context);
             var duration = Duration.between(start, Instant.now());
 
             context.trace().add(command.getClass().getSimpleName(),
                     command.targetRuleName(), null, start, duration, "SUCCESS");
+
+            if (vn.com.fecredit.bpm.core.tracer.RuleTracer.isTracing()) {
+                vn.com.fecredit.bpm.core.tracer.RuleTracer.traceRuleEnd(
+                        command.targetRuleName(), result,
+                        vn.com.fecredit.bpm.core.tracer.RuleTracer.TraceStatus.SUCCESS, null);
+            }
 
             traceController.recordTrace(context.caseId(), context.trace());
             return new CommandResult.Success(result, duration);
