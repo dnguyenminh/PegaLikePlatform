@@ -46,8 +46,13 @@ function validateFlow(shapes, connectors) {
 }
 
 /** Convert to Rule-Obj-Flow JSON payload */
-function toFlowPayload(flowName, shapes, connectors) {
+function toFlowPayload(flowName, shapes, connectors, flowActions) {
   const SYSTEM_KEYS = new Set(['id', 'type', 'name', 'x', 'y', 'icon', 'color', 'label'])
+  const clean = (obj) => {
+    const out = {}
+    Object.entries(obj).forEach(([k, v]) => { if (v !== undefined && v !== '' && v !== null) out[k] = v })
+    return out
+  }
   return {
     ruleType: 'Rule-Obj-Flow',
     name: flowName,
@@ -56,12 +61,13 @@ function toFlowPayload(flowName, shapes, connectors) {
       Object.keys(s).forEach((k) => { if (!SYSTEM_KEYS.has(k) && s[k] !== undefined && s[k] !== '') base[k] = s[k] })
       return base
     }),
-    connectors: connectors.map((c) => ({
+    connectors: connectors.map((c) => clean({
       id: c.id, fromShapeId: c.fromShapeId, toShapeId: c.toShapeId,
-      ...(c.label ? { label: c.label } : {}),
-      ...(c.condition ? { condition: c.condition } : {}),
-      ...(c.isDefault ? { isDefault: true } : {}),
+      label: c.label, whenRule: c.whenRule, condition: c.condition,
+      flowActionName: c.flowActionName, likelihood: c.likelihood,
+      conditionType: c.conditionType, isDefault: c.isDefault || undefined,
     })),
+    ...(flowActions?.length ? { flowActions } : {}),
   }
 }
 
@@ -76,6 +82,7 @@ export default function FlowDesignerPage() {
   const [flowName, setFlowName] = useState(isNew ? (processNameFromCase || 'New Flow') : '')
   const [shapes, setShapes] = useState([])
   const [connectors, setConnectors] = useState([])
+  const [flowActions, setFlowActions] = useState([])
   const [selectedId, setSelectedId] = useState(null)
   const [zoom, setZoom] = useState(1)
   const [loading, setLoading] = useState(!isNew)
@@ -102,6 +109,7 @@ export default function FlowDesignerPage() {
         setFlowName(data?.name || id)
         setShapes(data?.shapes || [])
         setConnectors(data?.connectors || [])
+        setFlowActions(data?.flowActions || [])
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
@@ -135,7 +143,7 @@ export default function FlowDesignerPage() {
   const handleAddConnector = useCallback((conn) => setConnectors((prev) => [...prev, conn]), [])
 
   const handleSave = async () => {
-    const payload = toFlowPayload(flowName, shapes, connectors)
+    const payload = toFlowPayload(flowName, shapes, connectors, flowActions)
     try {
       if (isNew) {
         const r = await workflowApi.create(payload)
@@ -203,10 +211,13 @@ export default function FlowDesignerPage() {
         <PropertiesPanel
           shape={selectedShape}
           connector={selectedConnector}
+          shapes={shapes}
           validationErrors={validationErrors}
+          flowActions={flowActions}
           onUpdateShape={handleUpdateShape}
           onUpdateConnector={handleUpdateConnector}
           onDeleteShape={handleDeleteShape}
+          onUpdateFlowActions={setFlowActions}
         />
       </div>
     </div>

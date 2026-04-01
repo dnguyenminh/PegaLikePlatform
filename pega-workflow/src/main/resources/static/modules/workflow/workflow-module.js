@@ -1,69 +1,69 @@
-import { jsx as h, jsxs as w, Fragment as ue } from "react/jsx-runtime";
-import { lazy as ze, Suspense as Gt, useState as _, useEffect as ye, useRef as Qe, useCallback as ne } from "react";
-import { Routes as Xt, Route as Yt, useNavigate as wt, useParams as Qt } from "react-router-dom";
-const Zt = ze(() => Promise.resolve().then(() => Ir)), en = ze(() => Promise.resolve().then(() => Xr)), tn = ze(() => Promise.resolve().then(() => Qr)), nn = [
-  { path: "/studio/flows", element: /* @__PURE__ */ h(Zt, {}) },
-  { path: "/studio/flows/instances", element: /* @__PURE__ */ h(tn, {}) },
-  { path: "/studio/flows/:id", element: /* @__PURE__ */ h(en, {}) }
-], no = [
+import { jsx as d, jsxs as y, Fragment as G } from "react/jsx-runtime";
+import { lazy as Ve, Suspense as Zt, useState as _, useEffect as we, useRef as nt, useCallback as se } from "react";
+import { Routes as en, Route as tn, useNavigate as vt, useParams as nn } from "react-router-dom";
+const rn = Ve(() => Promise.resolve().then(() => $r)), on = Ve(() => Promise.resolve().then(() => no)), sn = Ve(() => Promise.resolve().then(() => oo)), an = [
+  { path: "/studio/flows", element: /* @__PURE__ */ d(rn, {}) },
+  { path: "/studio/flows/instances", element: /* @__PURE__ */ d(sn, {}) },
+  { path: "/studio/flows/:id", element: /* @__PURE__ */ d(on, {}) }
+], lo = [
   { label: "Flows", path: "/studio/flows", icon: "🔀" }
 ];
-function ro() {
-  return /* @__PURE__ */ h(Gt, { fallback: /* @__PURE__ */ h("div", { style: { padding: "2rem", color: "#94a3b8" }, children: "Đang tải Workflow..." }), children: /* @__PURE__ */ h(Xt, { children: nn.map((e) => /* @__PURE__ */ h(Yt, { path: e.path.replace("/studio/flows", ""), element: e.element }, e.path)) }) });
+function co() {
+  return /* @__PURE__ */ d(Zt, { fallback: /* @__PURE__ */ d("div", { style: { padding: "2rem", color: "#94a3b8" }, children: "Đang tải Workflow..." }), children: /* @__PURE__ */ d(en, { children: an.map((e) => /* @__PURE__ */ d(tn, { path: e.path.replace("/studio/flows", ""), element: e.element }, e.path)) }) });
 }
-function St(e, t) {
+function Tt(e, t) {
   return function() {
     return e.apply(t, arguments);
   };
 }
-const { toString: rn } = Object.prototype, { getPrototypeOf: He } = Object, { iterator: Pe, toStringTag: Rt } = Symbol, Ne = /* @__PURE__ */ ((e) => (t) => {
-  const n = rn.call(t);
+const { toString: ln } = Object.prototype, { getPrototypeOf: Ke } = Object, { iterator: Ie, toStringTag: Ct } = Symbol, Le = /* @__PURE__ */ ((e) => (t) => {
+  const n = ln.call(t);
   return e[n] || (e[n] = n.slice(8, -1).toLowerCase());
-})(/* @__PURE__ */ Object.create(null)), J = (e) => (e = e.toLowerCase(), (t) => Ne(t) === e), _e = (e) => (t) => typeof t === e, { isArray: pe } = Array, fe = _e("undefined");
-function ge(e) {
-  return e !== null && !fe(e) && e.constructor !== null && !fe(e.constructor) && $(e.constructor.isBuffer) && e.constructor.isBuffer(e);
+})(/* @__PURE__ */ Object.create(null)), X = (e) => (e = e.toLowerCase(), (t) => Le(t) === e), ke = (e) => (t) => typeof t === e, { isArray: be } = Array, me = ke("undefined");
+function Re(e) {
+  return e !== null && !me(e) && e.constructor !== null && !me(e.constructor) && H(e.constructor.isBuffer) && e.constructor.isBuffer(e);
 }
-const Et = J("ArrayBuffer");
-function on(e) {
+const At = X("ArrayBuffer");
+function cn(e) {
   let t;
-  return typeof ArrayBuffer < "u" && ArrayBuffer.isView ? t = ArrayBuffer.isView(e) : t = e && e.buffer && Et(e.buffer), t;
+  return typeof ArrayBuffer < "u" && ArrayBuffer.isView ? t = ArrayBuffer.isView(e) : t = e && e.buffer && At(e.buffer), t;
 }
-const sn = _e("string"), $ = _e("function"), xt = _e("number"), we = (e) => e !== null && typeof e == "object", an = (e) => e === !0 || e === !1, Te = (e) => {
-  if (Ne(e) !== "object")
+const un = ke("string"), H = ke("function"), xt = ke("number"), Ee = (e) => e !== null && typeof e == "object", dn = (e) => e === !0 || e === !1, Pe = (e) => {
+  if (Le(e) !== "object")
     return !1;
-  const t = He(e);
-  return (t === null || t === Object.prototype || Object.getPrototypeOf(t) === null) && !(Rt in e) && !(Pe in e);
-}, ln = (e) => {
-  if (!we(e) || ge(e))
+  const t = Ke(e);
+  return (t === null || t === Object.prototype || Object.getPrototypeOf(t) === null) && !(Ct in e) && !(Ie in e);
+}, fn = (e) => {
+  if (!Ee(e) || Re(e))
     return !1;
   try {
     return Object.keys(e).length === 0 && Object.getPrototypeOf(e) === Object.prototype;
   } catch {
     return !1;
   }
-}, cn = J("Date"), un = J("File"), dn = (e) => !!(e && typeof e.uri < "u"), fn = (e) => e && typeof e.getParts < "u", pn = J("Blob"), hn = J("FileList"), mn = (e) => we(e) && $(e.pipe);
-function yn() {
+}, pn = X("Date"), hn = X("File"), mn = (e) => !!(e && typeof e.uri < "u"), bn = (e) => e && typeof e.getParts < "u", gn = X("Blob"), yn = X("FileList"), wn = (e) => Ee(e) && H(e.pipe);
+function Sn() {
   return typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : typeof window < "u" ? window : typeof global < "u" ? global : {};
 }
-const Ze = yn(), et = typeof Ze.FormData < "u" ? Ze.FormData : void 0, bn = (e) => {
+const rt = Sn(), ot = typeof rt.FormData < "u" ? rt.FormData : void 0, Rn = (e) => {
   let t;
-  return e && (et && e instanceof et || $(e.append) && ((t = Ne(e)) === "formdata" || // detect form-data instance
-  t === "object" && $(e.toString) && e.toString() === "[object FormData]"));
-}, gn = J("URLSearchParams"), [wn, Sn, Rn, En] = [
+  return e && (ot && e instanceof ot || H(e.append) && ((t = Le(e)) === "formdata" || // detect form-data instance
+  t === "object" && H(e.toString) && e.toString() === "[object FormData]"));
+}, En = X("URLSearchParams"), [vn, Tn, Cn, An] = [
   "ReadableStream",
   "Request",
   "Response",
   "Headers"
-].map(J), xn = (e) => e.trim ? e.trim() : e.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
-function Se(e, t, { allOwnKeys: n = !1 } = {}) {
+].map(X), xn = (e) => e.trim ? e.trim() : e.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
+function ve(e, t, { allOwnKeys: n = !1 } = {}) {
   if (e === null || typeof e > "u")
     return;
   let r, o;
-  if (typeof e != "object" && (e = [e]), pe(e))
+  if (typeof e != "object" && (e = [e]), be(e))
     for (r = 0, o = e.length; r < o; r++)
       t.call(null, e[r], r, e);
   else {
-    if (ge(e))
+    if (Re(e))
       return;
     const s = n ? Object.getOwnPropertyNames(e) : Object.keys(e), i = s.length;
     let a;
@@ -71,8 +71,8 @@ function Se(e, t, { allOwnKeys: n = !1 } = {}) {
       a = s[r], t.call(null, e[a], a, e);
   }
 }
-function vt(e, t) {
-  if (ge(e))
+function Ot(e, t) {
+  if (Re(e))
     return null;
   t = t.toLowerCase();
   const n = Object.keys(e);
@@ -82,23 +82,23 @@ function vt(e, t) {
       return o;
   return null;
 }
-const oe = typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : typeof window < "u" ? window : global, Tt = (e) => !fe(e) && e !== oe;
-function Ue() {
-  const { caseless: e, skipUndefined: t } = Tt(this) && this || {}, n = {}, r = (o, s) => {
+const le = typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : typeof window < "u" ? window : global, Pt = (e) => !me(e) && e !== le;
+function He() {
+  const { caseless: e, skipUndefined: t } = Pt(this) && this || {}, n = {}, r = (o, s) => {
     if (s === "__proto__" || s === "constructor" || s === "prototype")
       return;
-    const i = e && vt(n, s) || s;
-    Te(n[i]) && Te(o) ? n[i] = Ue(n[i], o) : Te(o) ? n[i] = Ue({}, o) : pe(o) ? n[i] = o.slice() : (!t || !fe(o)) && (n[i] = o);
+    const i = e && Ot(n, s) || s;
+    Pe(n[i]) && Pe(o) ? n[i] = He(n[i], o) : Pe(o) ? n[i] = He({}, o) : be(o) ? n[i] = o.slice() : (!t || !me(o)) && (n[i] = o);
   };
   for (let o = 0, s = arguments.length; o < s; o++)
-    arguments[o] && Se(arguments[o], r);
+    arguments[o] && ve(arguments[o], r);
   return n;
 }
-const vn = (e, t, n, { allOwnKeys: r } = {}) => (Se(
+const On = (e, t, n, { allOwnKeys: r } = {}) => (ve(
   t,
   (o, s) => {
-    n && $(o) ? Object.defineProperty(e, s, {
-      value: St(o, n),
+    n && H(o) ? Object.defineProperty(e, s, {
+      value: Tt(o, n),
       writable: !0,
       enumerable: !0,
       configurable: !0
@@ -110,7 +110,7 @@ const vn = (e, t, n, { allOwnKeys: r } = {}) => (Se(
     });
   },
   { allOwnKeys: r }
-), e), Tn = (e) => (e.charCodeAt(0) === 65279 && (e = e.slice(1)), e), An = (e, t, n, r) => {
+), e), Pn = (e) => (e.charCodeAt(0) === 65279 && (e = e.slice(1)), e), Nn = (e, t, n, r) => {
   e.prototype = Object.create(t.prototype, r), Object.defineProperty(e.prototype, "constructor", {
     value: e,
     writable: !0,
@@ -119,31 +119,31 @@ const vn = (e, t, n, { allOwnKeys: r } = {}) => (Se(
   }), Object.defineProperty(e, "super", {
     value: t.prototype
   }), n && Object.assign(e.prototype, n);
-}, Cn = (e, t, n, r) => {
+}, _n = (e, t, n, r) => {
   let o, s, i;
   const a = {};
   if (t = t || {}, e == null) return t;
   do {
     for (o = Object.getOwnPropertyNames(e), s = o.length; s-- > 0; )
       i = o[s], (!r || r(i, e, t)) && !a[i] && (t[i] = e[i], a[i] = !0);
-    e = n !== !1 && He(e);
+    e = n !== !1 && Ke(e);
   } while (e && (!n || n(e, t)) && e !== Object.prototype);
   return t;
-}, On = (e, t, n) => {
+}, Dn = (e, t, n) => {
   e = String(e), (n === void 0 || n > e.length) && (n = e.length), n -= t.length;
   const r = e.indexOf(t, n);
   return r !== -1 && r === n;
-}, Pn = (e) => {
+}, In = (e) => {
   if (!e) return null;
-  if (pe(e)) return e;
+  if (be(e)) return e;
   let t = e.length;
   if (!xt(t)) return null;
   const n = new Array(t);
   for (; t-- > 0; )
     n[t] = e[t];
   return n;
-}, Nn = /* @__PURE__ */ ((e) => (t) => e && t instanceof e)(typeof Uint8Array < "u" && He(Uint8Array)), _n = (e, t) => {
-  const r = (e && e[Pe]).call(e);
+}, Ln = /* @__PURE__ */ ((e) => (t) => e && t instanceof e)(typeof Uint8Array < "u" && Ke(Uint8Array)), kn = (e, t) => {
+  const r = (e && e[Ie]).call(e);
   let o;
   for (; (o = r.next()) && !o.done; ) {
     const s = o.value;
@@ -155,20 +155,20 @@ const vn = (e, t, n, { allOwnKeys: r } = {}) => (Se(
   for (; (n = e.exec(t)) !== null; )
     r.push(n);
   return r;
-}, kn = J("HTMLFormElement"), Dn = (e) => e.toLowerCase().replace(/[-_\s]([a-z\d])(\w*)/g, function(n, r, o) {
+}, Bn = X("HTMLFormElement"), Un = (e) => e.toLowerCase().replace(/[-_\s]([a-z\d])(\w*)/g, function(n, r, o) {
   return r.toUpperCase() + o;
-}), tt = (({ hasOwnProperty: e }) => (t, n) => e.call(t, n))(Object.prototype), Ln = J("RegExp"), At = (e, t) => {
+}), it = (({ hasOwnProperty: e }) => (t, n) => e.call(t, n))(Object.prototype), Mn = X("RegExp"), Nt = (e, t) => {
   const n = Object.getOwnPropertyDescriptors(e), r = {};
-  Se(n, (o, s) => {
+  ve(n, (o, s) => {
     let i;
     (i = t(o, s, e)) !== !1 && (r[s] = i || o);
   }), Object.defineProperties(e, r);
-}, Bn = (e) => {
-  At(e, (t, n) => {
-    if ($(e) && ["arguments", "caller", "callee"].indexOf(n) !== -1)
+}, jn = (e) => {
+  Nt(e, (t, n) => {
+    if (H(e) && ["arguments", "caller", "callee"].indexOf(n) !== -1)
       return !1;
     const r = e[n];
-    if ($(r)) {
+    if (H(r)) {
       if (t.enumerable = !1, "writable" in t) {
         t.writable = !1;
         return;
@@ -178,110 +178,110 @@ const vn = (e, t, n, { allOwnKeys: r } = {}) => (Se(
       });
     }
   });
-}, In = (e, t) => {
+}, $n = (e, t) => {
   const n = {}, r = (o) => {
     o.forEach((s) => {
       n[s] = !0;
     });
   };
-  return pe(e) ? r(e) : r(String(e).split(t)), n;
-}, Un = () => {
-}, Mn = (e, t) => e != null && Number.isFinite(e = +e) ? e : t;
-function $n(e) {
-  return !!(e && $(e.append) && e[Rt] === "FormData" && e[Pe]);
+  return be(e) ? r(e) : r(String(e).split(t)), n;
+}, Hn = () => {
+}, Wn = (e, t) => e != null && Number.isFinite(e = +e) ? e : t;
+function zn(e) {
+  return !!(e && H(e.append) && e[Ct] === "FormData" && e[Ie]);
 }
-const jn = (e) => {
+const qn = (e) => {
   const t = new Array(10), n = (r, o) => {
-    if (we(r)) {
+    if (Ee(r)) {
       if (t.indexOf(r) >= 0)
         return;
-      if (ge(r))
+      if (Re(r))
         return r;
       if (!("toJSON" in r)) {
         t[o] = r;
-        const s = pe(r) ? [] : {};
-        return Se(r, (i, a) => {
+        const s = be(r) ? [] : {};
+        return ve(r, (i, a) => {
           const f = n(i, o + 1);
-          !fe(f) && (s[a] = f);
+          !me(f) && (s[a] = f);
         }), t[o] = void 0, s;
       }
     }
     return r;
   };
   return n(e, 0);
-}, zn = J("AsyncFunction"), Hn = (e) => e && (we(e) || $(e)) && $(e.then) && $(e.catch), Ct = ((e, t) => e ? setImmediate : t ? ((n, r) => (oe.addEventListener(
+}, Vn = X("AsyncFunction"), Kn = (e) => e && (Ee(e) || H(e)) && H(e.then) && H(e.catch), _t = ((e, t) => e ? setImmediate : t ? ((n, r) => (le.addEventListener(
   "message",
   ({ source: o, data: s }) => {
-    o === oe && s === n && r.length && r.shift()();
+    o === le && s === n && r.length && r.shift()();
   },
   !1
 ), (o) => {
-  r.push(o), oe.postMessage(n, "*");
-}))(`axios@${Math.random()}`, []) : (n) => setTimeout(n))(typeof setImmediate == "function", $(oe.postMessage)), qn = typeof queueMicrotask < "u" ? queueMicrotask.bind(oe) : typeof process < "u" && process.nextTick || Ct, Wn = (e) => e != null && $(e[Pe]), c = {
-  isArray: pe,
-  isArrayBuffer: Et,
-  isBuffer: ge,
-  isFormData: bn,
-  isArrayBufferView: on,
-  isString: sn,
+  r.push(o), le.postMessage(n, "*");
+}))(`axios@${Math.random()}`, []) : (n) => setTimeout(n))(typeof setImmediate == "function", H(le.postMessage)), Jn = typeof queueMicrotask < "u" ? queueMicrotask.bind(le) : typeof process < "u" && process.nextTick || _t, Yn = (e) => e != null && H(e[Ie]), c = {
+  isArray: be,
+  isArrayBuffer: At,
+  isBuffer: Re,
+  isFormData: Rn,
+  isArrayBufferView: cn,
+  isString: un,
   isNumber: xt,
-  isBoolean: an,
-  isObject: we,
-  isPlainObject: Te,
-  isEmptyObject: ln,
-  isReadableStream: wn,
-  isRequest: Sn,
-  isResponse: Rn,
-  isHeaders: En,
-  isUndefined: fe,
-  isDate: cn,
-  isFile: un,
-  isReactNativeBlob: dn,
-  isReactNative: fn,
-  isBlob: pn,
-  isRegExp: Ln,
-  isFunction: $,
-  isStream: mn,
-  isURLSearchParams: gn,
-  isTypedArray: Nn,
-  isFileList: hn,
-  forEach: Se,
-  merge: Ue,
-  extend: vn,
+  isBoolean: dn,
+  isObject: Ee,
+  isPlainObject: Pe,
+  isEmptyObject: fn,
+  isReadableStream: vn,
+  isRequest: Tn,
+  isResponse: Cn,
+  isHeaders: An,
+  isUndefined: me,
+  isDate: pn,
+  isFile: hn,
+  isReactNativeBlob: mn,
+  isReactNative: bn,
+  isBlob: gn,
+  isRegExp: Mn,
+  isFunction: H,
+  isStream: wn,
+  isURLSearchParams: En,
+  isTypedArray: Ln,
+  isFileList: yn,
+  forEach: ve,
+  merge: He,
+  extend: On,
   trim: xn,
-  stripBOM: Tn,
-  inherits: An,
-  toFlatObject: Cn,
-  kindOf: Ne,
-  kindOfTest: J,
-  endsWith: On,
-  toArray: Pn,
-  forEachEntry: _n,
+  stripBOM: Pn,
+  inherits: Nn,
+  toFlatObject: _n,
+  kindOf: Le,
+  kindOfTest: X,
+  endsWith: Dn,
+  toArray: In,
+  forEachEntry: kn,
   matchAll: Fn,
-  isHTMLForm: kn,
-  hasOwnProperty: tt,
-  hasOwnProp: tt,
+  isHTMLForm: Bn,
+  hasOwnProperty: it,
+  hasOwnProp: it,
   // an alias to avoid ESLint no-prototype-builtins detection
-  reduceDescriptors: At,
-  freezeMethods: Bn,
-  toObjectSet: In,
-  toCamelCase: Dn,
-  noop: Un,
-  toFiniteNumber: Mn,
-  findKey: vt,
-  global: oe,
-  isContextDefined: Tt,
-  isSpecCompliantForm: $n,
-  toJSONObject: jn,
-  isAsyncFn: zn,
-  isThenable: Hn,
-  setImmediate: Ct,
-  asap: qn,
-  isIterable: Wn
+  reduceDescriptors: Nt,
+  freezeMethods: jn,
+  toObjectSet: $n,
+  toCamelCase: Un,
+  noop: Hn,
+  toFiniteNumber: Wn,
+  findKey: Ot,
+  global: le,
+  isContextDefined: Pt,
+  isSpecCompliantForm: zn,
+  toJSONObject: qn,
+  isAsyncFn: Vn,
+  isThenable: Kn,
+  setImmediate: _t,
+  asap: Jn,
+  isIterable: Yn
 };
-let S = class Ot extends Error {
+let S = class Dt extends Error {
   static from(t, n, r, o, s, i) {
-    const a = new Ot(t.message, n || t.code, r, o, s);
+    const a = new Dt(t.message, n || t.code, r, o, s);
     return a.cause = t, a.name = t.name, t.status != null && a.status == null && (a.status = t.status), i && Object.assign(a, i), a;
   }
   /**
@@ -335,22 +335,22 @@ S.ERR_BAD_REQUEST = "ERR_BAD_REQUEST";
 S.ERR_CANCELED = "ERR_CANCELED";
 S.ERR_NOT_SUPPORT = "ERR_NOT_SUPPORT";
 S.ERR_INVALID_URL = "ERR_INVALID_URL";
-const Jn = null;
-function Me(e) {
+const Gn = null;
+function We(e) {
   return c.isPlainObject(e) || c.isArray(e);
 }
-function Pt(e) {
+function It(e) {
   return c.endsWith(e, "[]") ? e.slice(0, -2) : e;
 }
-function De(e, t, n) {
+function Ue(e, t, n) {
   return e ? e.concat(t).map(function(o, s) {
-    return o = Pt(o), !n && s ? "[" + o + "]" : o;
+    return o = It(o), !n && s ? "[" + o + "]" : o;
   }).join(n ? "." : "") : t;
 }
-function Vn(e) {
-  return c.isArray(e) && !e.some(Me);
+function Xn(e) {
+  return c.isArray(e) && !e.some(We);
 }
-const Kn = c.toFlatObject(c, {}, null, function(t) {
+const Qn = c.toFlatObject(c, {}, null, function(t) {
   return /^is[A-Z]/.test(t);
 });
 function Fe(e, t, n) {
@@ -364,8 +364,8 @@ function Fe(e, t, n) {
       indexes: !1
     },
     !1,
-    function(b, y) {
-      return !c.isUndefined(y[b]);
+    function(g, m) {
+      return !c.isUndefined(m[g]);
     }
   );
   const r = n.metaTokens, o = n.visitor || u, s = n.dots, i = n.indexes, f = (n.Blob || typeof Blob < "u" && Blob) && c.isSpecCompliantForm(t);
@@ -381,43 +381,43 @@ function Fe(e, t, n) {
       throw new S("Blob is not supported. Use a Buffer instead.");
     return c.isArrayBuffer(p) || c.isTypedArray(p) ? f && typeof Blob == "function" ? new Blob([p]) : Buffer.from(p) : p;
   }
-  function u(p, b, y) {
-    let v = p;
+  function u(p, g, m) {
+    let A = p;
     if (c.isReactNative(t) && c.isReactNativeBlob(p))
-      return t.append(De(y, b, s), l(p)), !1;
-    if (p && !y && typeof p == "object") {
-      if (c.endsWith(b, "{}"))
-        b = r ? b : b.slice(0, -2), p = JSON.stringify(p);
-      else if (c.isArray(p) && Vn(p) || (c.isFileList(p) || c.endsWith(b, "[]")) && (v = c.toArray(p)))
-        return b = Pt(b), v.forEach(function(C, P) {
-          !(c.isUndefined(C) || C === null) && t.append(
+      return t.append(Ue(m, g, s), l(p)), !1;
+    if (p && !m && typeof p == "object") {
+      if (c.endsWith(g, "{}"))
+        g = r ? g : g.slice(0, -2), p = JSON.stringify(p);
+      else if (c.isArray(p) && Xn(p) || (c.isFileList(p) || c.endsWith(g, "[]")) && (A = c.toArray(p)))
+        return g = It(g), A.forEach(function(N, I) {
+          !(c.isUndefined(N) || N === null) && t.append(
             // eslint-disable-next-line no-nested-ternary
-            i === !0 ? De([b], P, s) : i === null ? b : b + "[]",
-            l(C)
+            i === !0 ? Ue([g], I, s) : i === null ? g : g + "[]",
+            l(N)
           );
         }), !1;
     }
-    return Me(p) ? !0 : (t.append(De(y, b, s), l(p)), !1);
+    return We(p) ? !0 : (t.append(Ue(m, g, s), l(p)), !1);
   }
-  const m = [], E = Object.assign(Kn, {
+  const h = [], E = Object.assign(Qn, {
     defaultVisitor: u,
     convertValue: l,
-    isVisitable: Me
+    isVisitable: We
   });
-  function A(p, b) {
+  function C(p, g) {
     if (!c.isUndefined(p)) {
-      if (m.indexOf(p) !== -1)
-        throw Error("Circular reference detected in " + b.join("."));
-      m.push(p), c.forEach(p, function(v, D) {
-        (!(c.isUndefined(v) || v === null) && o.call(t, v, c.isString(D) ? D.trim() : D, b, E)) === !0 && A(v, b ? b.concat(D) : [D]);
-      }), m.pop();
+      if (h.indexOf(p) !== -1)
+        throw Error("Circular reference detected in " + g.join("."));
+      h.push(p), c.forEach(p, function(A, B) {
+        (!(c.isUndefined(A) || A === null) && o.call(t, A, c.isString(B) ? B.trim() : B, g, E)) === !0 && C(A, g ? g.concat(B) : [B]);
+      }), h.pop();
     }
   }
   if (!c.isObject(e))
     throw new TypeError("data must be an object");
-  return A(e), t;
+  return C(e), t;
 }
-function nt(e) {
+function st(e) {
   const t = {
     "!": "%21",
     "'": "%27",
@@ -431,38 +431,38 @@ function nt(e) {
     return t[r];
   });
 }
-function qe(e, t) {
+function Je(e, t) {
   this._pairs = [], e && Fe(e, this, t);
 }
-const Nt = qe.prototype;
-Nt.append = function(t, n) {
+const Lt = Je.prototype;
+Lt.append = function(t, n) {
   this._pairs.push([t, n]);
 };
-Nt.toString = function(t) {
+Lt.toString = function(t) {
   const n = t ? function(r) {
-    return t.call(this, r, nt);
-  } : nt;
+    return t.call(this, r, st);
+  } : st;
   return this._pairs.map(function(o) {
     return n(o[0]) + "=" + n(o[1]);
   }, "").join("&");
 };
-function Gn(e) {
+function Zn(e) {
   return encodeURIComponent(e).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+");
 }
-function _t(e, t, n) {
+function kt(e, t, n) {
   if (!t)
     return e;
-  const r = n && n.encode || Gn, o = c.isFunction(n) ? {
+  const r = n && n.encode || Zn, o = c.isFunction(n) ? {
     serialize: n
   } : n, s = o && o.serialize;
   let i;
-  if (s ? i = s(t, o) : i = c.isURLSearchParams(t) ? t.toString() : new qe(t, o).toString(r), i) {
+  if (s ? i = s(t, o) : i = c.isURLSearchParams(t) ? t.toString() : new Je(t, o).toString(r), i) {
     const a = e.indexOf("#");
     a !== -1 && (e = e.slice(0, a)), e += (e.indexOf("?") === -1 ? "?" : "&") + i;
   }
   return e;
 }
-class rt {
+class at {
   constructor() {
     this.handlers = [];
   }
@@ -517,43 +517,43 @@ class rt {
     });
   }
 }
-const We = {
+const Ye = {
   silentJSONParsing: !0,
   forcedJSONParsing: !0,
   clarifyTimeoutError: !1,
   legacyInterceptorReqResOrdering: !0
-}, Xn = typeof URLSearchParams < "u" ? URLSearchParams : qe, Yn = typeof FormData < "u" ? FormData : null, Qn = typeof Blob < "u" ? Blob : null, Zn = {
+}, er = typeof URLSearchParams < "u" ? URLSearchParams : Je, tr = typeof FormData < "u" ? FormData : null, nr = typeof Blob < "u" ? Blob : null, rr = {
   isBrowser: !0,
   classes: {
-    URLSearchParams: Xn,
-    FormData: Yn,
-    Blob: Qn
+    URLSearchParams: er,
+    FormData: tr,
+    Blob: nr
   },
   protocols: ["http", "https", "file", "blob", "url", "data"]
-}, Je = typeof window < "u" && typeof document < "u", $e = typeof navigator == "object" && navigator || void 0, er = Je && (!$e || ["ReactNative", "NativeScript", "NS"].indexOf($e.product) < 0), tr = typeof WorkerGlobalScope < "u" && // eslint-disable-next-line no-undef
-self instanceof WorkerGlobalScope && typeof self.importScripts == "function", nr = Je && window.location.href || "http://localhost", rr = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+}, Ge = typeof window < "u" && typeof document < "u", ze = typeof navigator == "object" && navigator || void 0, or = Ge && (!ze || ["ReactNative", "NativeScript", "NS"].indexOf(ze.product) < 0), ir = typeof WorkerGlobalScope < "u" && // eslint-disable-next-line no-undef
+self instanceof WorkerGlobalScope && typeof self.importScripts == "function", sr = Ge && window.location.href || "http://localhost", ar = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  hasBrowserEnv: Je,
-  hasStandardBrowserEnv: er,
-  hasStandardBrowserWebWorkerEnv: tr,
-  navigator: $e,
-  origin: nr
-}, Symbol.toStringTag, { value: "Module" })), I = {
-  ...rr,
-  ...Zn
+  hasBrowserEnv: Ge,
+  hasStandardBrowserEnv: or,
+  hasStandardBrowserWebWorkerEnv: ir,
+  navigator: ze,
+  origin: sr
+}, Symbol.toStringTag, { value: "Module" })), U = {
+  ...ar,
+  ...rr
 };
-function or(e, t) {
-  return Fe(e, new I.classes.URLSearchParams(), {
+function lr(e, t) {
+  return Fe(e, new U.classes.URLSearchParams(), {
     visitor: function(n, r, o, s) {
-      return I.isNode && c.isBuffer(n) ? (this.append(r, n.toString("base64")), !1) : s.defaultVisitor.apply(this, arguments);
+      return U.isNode && c.isBuffer(n) ? (this.append(r, n.toString("base64")), !1) : s.defaultVisitor.apply(this, arguments);
     },
     ...t
   });
 }
-function ir(e) {
+function cr(e) {
   return c.matchAll(/\w+|\[(\w*)]/g, e).map((t) => t[0] === "[]" ? "" : t[1] || t[0]);
 }
-function sr(e) {
+function ur(e) {
   const t = {}, n = Object.keys(e);
   let r;
   const o = n.length;
@@ -567,17 +567,17 @@ function Ft(e) {
     let i = n[s++];
     if (i === "__proto__") return !0;
     const a = Number.isFinite(+i), f = s >= n.length;
-    return i = !i && c.isArray(o) ? o.length : i, f ? (c.hasOwnProp(o, i) ? o[i] = [o[i], r] : o[i] = r, !a) : ((!o[i] || !c.isObject(o[i])) && (o[i] = []), t(n, r, o[i], s) && c.isArray(o[i]) && (o[i] = sr(o[i])), !a);
+    return i = !i && c.isArray(o) ? o.length : i, f ? (c.hasOwnProp(o, i) ? o[i] = [o[i], r] : o[i] = r, !a) : ((!o[i] || !c.isObject(o[i])) && (o[i] = []), t(n, r, o[i], s) && c.isArray(o[i]) && (o[i] = ur(o[i])), !a);
   }
   if (c.isFormData(e) && c.isFunction(e.entries)) {
     const n = {};
     return c.forEachEntry(e, (r, o) => {
-      t(ir(r), o, n, 0);
+      t(cr(r), o, n, 0);
     }), n;
   }
   return null;
 }
-function ar(e, t, n) {
+function dr(e, t, n) {
   if (c.isString(e))
     try {
       return (t || JSON.parse)(e), c.trim(e);
@@ -587,8 +587,8 @@ function ar(e, t, n) {
     }
   return (n || JSON.stringify)(e);
 }
-const Re = {
-  transitional: We,
+const Te = {
+  transitional: Ye,
   adapter: ["xhr", "http", "fetch"],
   transformRequest: [
     function(t, n) {
@@ -604,7 +604,7 @@ const Re = {
       let a;
       if (s) {
         if (r.indexOf("application/x-www-form-urlencoded") > -1)
-          return or(t, this.formSerializer).toString();
+          return lr(t, this.formSerializer).toString();
         if ((a = c.isFileList(t)) || r.indexOf("multipart/form-data") > -1) {
           const f = this.env && this.env.FormData;
           return Fe(
@@ -614,12 +614,12 @@ const Re = {
           );
         }
       }
-      return s || o ? (n.setContentType("application/json", !1), ar(t)) : t;
+      return s || o ? (n.setContentType("application/json", !1), dr(t)) : t;
     }
   ],
   transformResponse: [
     function(t) {
-      const n = this.transitional || Re.transitional, r = n && n.forcedJSONParsing, o = this.responseType === "json";
+      const n = this.transitional || Te.transitional, r = n && n.forcedJSONParsing, o = this.responseType === "json";
       if (c.isResponse(t) || c.isReadableStream(t))
         return t;
       if (t && c.isString(t) && (r && !this.responseType || o)) {
@@ -644,8 +644,8 @@ const Re = {
   maxContentLength: -1,
   maxBodyLength: -1,
   env: {
-    FormData: I.classes.FormData,
-    Blob: I.classes.Blob
+    FormData: U.classes.FormData,
+    Blob: U.classes.Blob
   },
   validateStatus: function(t) {
     return t >= 200 && t < 300;
@@ -658,9 +658,9 @@ const Re = {
   }
 };
 c.forEach(["delete", "get", "head", "post", "put", "patch"], (e) => {
-  Re.headers[e] = {};
+  Te.headers[e] = {};
 });
-const lr = c.toObjectSet([
+const fr = c.toObjectSet([
   "age",
   "authorization",
   "content-length",
@@ -678,29 +678,29 @@ const lr = c.toObjectSet([
   "referer",
   "retry-after",
   "user-agent"
-]), cr = (e) => {
+]), pr = (e) => {
   const t = {};
   let n, r, o;
   return e && e.split(`
 `).forEach(function(i) {
-    o = i.indexOf(":"), n = i.substring(0, o).trim().toLowerCase(), r = i.substring(o + 1).trim(), !(!n || t[n] && lr[n]) && (n === "set-cookie" ? t[n] ? t[n].push(r) : t[n] = [r] : t[n] = t[n] ? t[n] + ", " + r : r);
+    o = i.indexOf(":"), n = i.substring(0, o).trim().toLowerCase(), r = i.substring(o + 1).trim(), !(!n || t[n] && fr[n]) && (n === "set-cookie" ? t[n] ? t[n].push(r) : t[n] = [r] : t[n] = t[n] ? t[n] + ", " + r : r);
   }), t;
-}, ot = Symbol("internals");
-function me(e) {
+}, lt = Symbol("internals");
+function ye(e) {
   return e && String(e).trim().toLowerCase();
 }
-function Ae(e) {
-  return e === !1 || e == null ? e : c.isArray(e) ? e.map(Ae) : String(e).replace(/[\r\n]+$/, "");
+function Ne(e) {
+  return e === !1 || e == null ? e : c.isArray(e) ? e.map(Ne) : String(e).replace(/[\r\n]+$/, "");
 }
-function ur(e) {
+function hr(e) {
   const t = /* @__PURE__ */ Object.create(null), n = /([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;
   let r;
   for (; r = n.exec(e); )
     t[r[1]] = r[2];
   return t;
 }
-const dr = (e) => /^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(e.trim());
-function Le(e, t, n, r, o) {
+const mr = (e) => /^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(e.trim());
+function Me(e, t, n, r, o) {
   if (c.isFunction(r))
     return r.call(this, t, n);
   if (o && (t = n), !!c.isString(t)) {
@@ -710,10 +710,10 @@ function Le(e, t, n, r, o) {
       return r.test(t);
   }
 }
-function fr(e) {
+function br(e) {
   return e.trim().toLowerCase().replace(/([a-z\d])(\w*)/g, (t, n, r) => n.toUpperCase() + r);
 }
-function pr(e, t) {
+function gr(e, t) {
   const n = c.toCamelCase(" " + t);
   ["get", "set", "has"].forEach((r) => {
     Object.defineProperty(e, r + n, {
@@ -724,24 +724,24 @@ function pr(e, t) {
     });
   });
 }
-let j = class {
+let W = class {
   constructor(t) {
     t && this.set(t);
   }
   set(t, n, r) {
     const o = this;
     function s(a, f, l) {
-      const u = me(f);
+      const u = ye(f);
       if (!u)
         throw new Error("header name must be a non-empty string");
-      const m = c.findKey(o, u);
-      (!m || o[m] === void 0 || l === !0 || l === void 0 && o[m] !== !1) && (o[m || f] = Ae(a));
+      const h = c.findKey(o, u);
+      (!h || o[h] === void 0 || l === !0 || l === void 0 && o[h] !== !1) && (o[h || f] = Ne(a));
     }
     const i = (a, f) => c.forEach(a, (l, u) => s(l, u, f));
     if (c.isPlainObject(t) || t instanceof this.constructor)
       i(t, n);
-    else if (c.isString(t) && (t = t.trim()) && !dr(t))
-      i(cr(t), n);
+    else if (c.isString(t) && (t = t.trim()) && !mr(t))
+      i(pr(t), n);
     else if (c.isObject(t) && c.isIterable(t)) {
       let a = {}, f, l;
       for (const u of t) {
@@ -755,14 +755,14 @@ let j = class {
     return this;
   }
   get(t, n) {
-    if (t = me(t), t) {
+    if (t = ye(t), t) {
       const r = c.findKey(this, t);
       if (r) {
         const o = this[r];
         if (!n)
           return o;
         if (n === !0)
-          return ur(o);
+          return hr(o);
         if (c.isFunction(n))
           return n.call(this, o, r);
         if (c.isRegExp(n))
@@ -772,9 +772,9 @@ let j = class {
     }
   }
   has(t, n) {
-    if (t = me(t), t) {
+    if (t = ye(t), t) {
       const r = c.findKey(this, t);
-      return !!(r && this[r] !== void 0 && (!n || Le(this, this[r], r, n)));
+      return !!(r && this[r] !== void 0 && (!n || Me(this, this[r], r, n)));
     }
     return !1;
   }
@@ -782,9 +782,9 @@ let j = class {
     const r = this;
     let o = !1;
     function s(i) {
-      if (i = me(i), i) {
+      if (i = ye(i), i) {
         const a = c.findKey(r, i);
-        a && (!n || Le(r, r[a], a, n)) && (delete r[a], o = !0);
+        a && (!n || Me(r, r[a], a, n)) && (delete r[a], o = !0);
       }
     }
     return c.isArray(t) ? t.forEach(s) : s(t), o;
@@ -794,7 +794,7 @@ let j = class {
     let r = n.length, o = !1;
     for (; r--; ) {
       const s = n[r];
-      (!t || Le(this, this[s], s, t, !0)) && (delete this[s], o = !0);
+      (!t || Me(this, this[s], s, t, !0)) && (delete this[s], o = !0);
     }
     return o;
   }
@@ -803,11 +803,11 @@ let j = class {
     return c.forEach(this, (o, s) => {
       const i = c.findKey(r, s);
       if (i) {
-        n[i] = Ae(o), delete n[s];
+        n[i] = Ne(o), delete n[s];
         return;
       }
-      const a = t ? fr(s) : String(s).trim();
-      a !== s && delete n[s], n[a] = Ae(o), r[a] = !0;
+      const a = t ? br(s) : String(s).trim();
+      a !== s && delete n[s], n[a] = Ne(o), r[a] = !0;
     }), this;
   }
   concat(...t) {
@@ -840,17 +840,17 @@ let j = class {
     return n.forEach((o) => r.set(o)), r;
   }
   static accessor(t) {
-    const r = (this[ot] = this[ot] = {
+    const r = (this[lt] = this[lt] = {
       accessors: {}
     }).accessors, o = this.prototype;
     function s(i) {
-      const a = me(i);
-      r[a] || (pr(o, i), r[a] = !0);
+      const a = ye(i);
+      r[a] || (gr(o, i), r[a] = !0);
     }
     return c.isArray(t) ? t.forEach(s) : s(t), this;
   }
 };
-j.accessor([
+W.accessor([
   "Content-Type",
   "Content-Length",
   "Accept",
@@ -858,7 +858,7 @@ j.accessor([
   "User-Agent",
   "Authorization"
 ]);
-c.reduceDescriptors(j.prototype, ({ value: e }, t) => {
+c.reduceDescriptors(W.prototype, ({ value: e }, t) => {
   let n = t[0].toUpperCase() + t.slice(1);
   return {
     get: () => e,
@@ -867,18 +867,18 @@ c.reduceDescriptors(j.prototype, ({ value: e }, t) => {
     }
   };
 });
-c.freezeMethods(j);
-function Be(e, t) {
-  const n = this || Re, r = t || n, o = j.from(r.headers);
+c.freezeMethods(W);
+function je(e, t) {
+  const n = this || Te, r = t || n, o = W.from(r.headers);
   let s = r.data;
   return c.forEach(e, function(a) {
     s = a.call(n, s, o.normalize(), t ? t.status : void 0);
   }), o.normalize(), s;
 }
-function kt(e) {
+function Bt(e) {
   return !!(e && e.__CANCEL__);
 }
-let Ee = class extends S {
+let Ce = class extends S {
   /**
    * A `CanceledError` is an object that is thrown when an operation is canceled.
    *
@@ -892,7 +892,7 @@ let Ee = class extends S {
     super(t ?? "canceled", S.ERR_CANCELED, n, r), this.name = "CanceledError", this.__CANCEL__ = !0;
   }
 };
-function Dt(e, t, n) {
+function Ut(e, t, n) {
   const r = n.config.validateStatus;
   !n.status || !r || r(n.status) ? e(n) : t(
     new S(
@@ -904,45 +904,45 @@ function Dt(e, t, n) {
     )
   );
 }
-function hr(e) {
+function yr(e) {
   const t = /^([-+\w]{1,25})(:?\/\/|:)/.exec(e);
   return t && t[1] || "";
 }
-function mr(e, t) {
+function wr(e, t) {
   e = e || 10;
   const n = new Array(e), r = new Array(e);
   let o = 0, s = 0, i;
   return t = t !== void 0 ? t : 1e3, function(f) {
     const l = Date.now(), u = r[s];
     i || (i = l), n[o] = f, r[o] = l;
-    let m = s, E = 0;
-    for (; m !== o; )
-      E += n[m++], m = m % e;
+    let h = s, E = 0;
+    for (; h !== o; )
+      E += n[h++], h = h % e;
     if (o = (o + 1) % e, o === s && (s = (s + 1) % e), l - i < t)
       return;
-    const A = u && l - u;
-    return A ? Math.round(E * 1e3 / A) : void 0;
+    const C = u && l - u;
+    return C ? Math.round(E * 1e3 / C) : void 0;
   };
 }
-function yr(e, t) {
+function Sr(e, t) {
   let n = 0, r = 1e3 / t, o, s;
   const i = (l, u = Date.now()) => {
     n = u, o = null, s && (clearTimeout(s), s = null), e(...l);
   };
   return [(...l) => {
-    const u = Date.now(), m = u - n;
-    m >= r ? i(l, u) : (o = l, s || (s = setTimeout(() => {
+    const u = Date.now(), h = u - n;
+    h >= r ? i(l, u) : (o = l, s || (s = setTimeout(() => {
       s = null, i(o);
-    }, r - m)));
+    }, r - h)));
   }, () => o && i(o)];
 }
-const Oe = (e, t, n = 3) => {
+const De = (e, t, n = 3) => {
   let r = 0;
-  const o = mr(50, 250);
-  return yr((s) => {
+  const o = wr(50, 250);
+  return Sr((s) => {
     const i = s.loaded, a = s.lengthComputable ? s.total : void 0, f = i - r, l = o(f), u = i <= a;
     r = i;
-    const m = {
+    const h = {
       loaded: i,
       total: a,
       progress: a ? i / a : void 0,
@@ -953,9 +953,9 @@ const Oe = (e, t, n = 3) => {
       lengthComputable: a != null,
       [t ? "download" : "upload"]: !0
     };
-    e(m);
+    e(h);
   }, n);
-}, it = (e, t) => {
+}, ct = (e, t) => {
   const n = e != null;
   return [
     (r) => t[0]({
@@ -965,10 +965,10 @@ const Oe = (e, t, n = 3) => {
     }),
     t[1]
   ];
-}, st = (e) => (...t) => c.asap(() => e(...t)), br = I.hasStandardBrowserEnv ? /* @__PURE__ */ ((e, t) => (n) => (n = new URL(n, I.origin), e.protocol === n.protocol && e.host === n.host && (t || e.port === n.port)))(
-  new URL(I.origin),
-  I.navigator && /(msie|trident)/i.test(I.navigator.userAgent)
-) : () => !0, gr = I.hasStandardBrowserEnv ? (
+}, ut = (e) => (...t) => c.asap(() => e(...t)), Rr = U.hasStandardBrowserEnv ? /* @__PURE__ */ ((e, t) => (n) => (n = new URL(n, U.origin), e.protocol === n.protocol && e.host === n.host && (t || e.port === n.port)))(
+  new URL(U.origin),
+  U.navigator && /(msie|trident)/i.test(U.navigator.userAgent)
+) : () => !0, Er = U.hasStandardBrowserEnv ? (
   // Standard browser envs support document.cookie
   {
     write(e, t, n, r, o, s, i) {
@@ -997,28 +997,28 @@ const Oe = (e, t, n = 3) => {
     }
   }
 );
-function wr(e) {
+function vr(e) {
   return typeof e != "string" ? !1 : /^([a-z][a-z\d+\-.]*:)?\/\//i.test(e);
 }
-function Sr(e, t) {
+function Tr(e, t) {
   return t ? e.replace(/\/?\/$/, "") + "/" + t.replace(/^\/+/, "") : e;
 }
-function Lt(e, t, n) {
-  let r = !wr(t);
-  return e && (r || n == !1) ? Sr(e, t) : t;
+function Mt(e, t, n) {
+  let r = !vr(t);
+  return e && (r || n == !1) ? Tr(e, t) : t;
 }
-const at = (e) => e instanceof j ? { ...e } : e;
-function se(e, t) {
+const dt = (e) => e instanceof W ? { ...e } : e;
+function ue(e, t) {
   t = t || {};
   const n = {};
-  function r(l, u, m, E) {
+  function r(l, u, h, E) {
     return c.isPlainObject(l) && c.isPlainObject(u) ? c.merge.call({ caseless: E }, l, u) : c.isPlainObject(u) ? c.merge({}, u) : c.isArray(u) ? u.slice() : u;
   }
-  function o(l, u, m, E) {
+  function o(l, u, h, E) {
     if (c.isUndefined(u)) {
       if (!c.isUndefined(l))
-        return r(void 0, l, m, E);
-    } else return r(l, u, m, E);
+        return r(void 0, l, h, E);
+    } else return r(l, u, h, E);
   }
   function s(l, u) {
     if (!c.isUndefined(u))
@@ -1030,10 +1030,10 @@ function se(e, t) {
         return r(void 0, l);
     } else return r(void 0, u);
   }
-  function a(l, u, m) {
-    if (m in t)
+  function a(l, u, h) {
+    if (h in t)
       return r(l, u);
-    if (m in e)
+    if (h in e)
       return r(void 0, l);
   }
   const f = {
@@ -1065,19 +1065,19 @@ function se(e, t) {
     socketPath: i,
     responseEncoding: i,
     validateStatus: a,
-    headers: (l, u, m) => o(at(l), at(u), m, !0)
+    headers: (l, u, h) => o(dt(l), dt(u), h, !0)
   };
   return c.forEach(Object.keys({ ...e, ...t }), function(u) {
     if (u === "__proto__" || u === "constructor" || u === "prototype") return;
-    const m = c.hasOwnProp(f, u) ? f[u] : o, E = m(e[u], t[u], u);
-    c.isUndefined(E) && m !== a || (n[u] = E);
+    const h = c.hasOwnProp(f, u) ? f[u] : o, E = h(e[u], t[u], u);
+    c.isUndefined(E) && h !== a || (n[u] = E);
   }), n;
 }
-const Bt = (e) => {
-  const t = se({}, e);
+const jt = (e) => {
+  const t = ue({}, e);
   let { data: n, withXSRFToken: r, xsrfHeaderName: o, xsrfCookieName: s, headers: i, auth: a } = t;
-  if (t.headers = i = j.from(i), t.url = _t(
-    Lt(t.baseURL, t.url, t.allowAbsoluteUrls),
+  if (t.headers = i = W.from(i), t.url = kt(
+    Mt(t.baseURL, t.url, t.allowAbsoluteUrls),
     e.params,
     e.paramsSerializer
   ), a && i.set(
@@ -1086,89 +1086,89 @@ const Bt = (e) => {
       (a.username || "") + ":" + (a.password ? unescape(encodeURIComponent(a.password)) : "")
     )
   ), c.isFormData(n)) {
-    if (I.hasStandardBrowserEnv || I.hasStandardBrowserWebWorkerEnv)
+    if (U.hasStandardBrowserEnv || U.hasStandardBrowserWebWorkerEnv)
       i.setContentType(void 0);
     else if (c.isFunction(n.getHeaders)) {
       const f = n.getHeaders(), l = ["content-type", "content-length"];
-      Object.entries(f).forEach(([u, m]) => {
-        l.includes(u.toLowerCase()) && i.set(u, m);
+      Object.entries(f).forEach(([u, h]) => {
+        l.includes(u.toLowerCase()) && i.set(u, h);
       });
     }
   }
-  if (I.hasStandardBrowserEnv && (r && c.isFunction(r) && (r = r(t)), r || r !== !1 && br(t.url))) {
-    const f = o && s && gr.read(s);
+  if (U.hasStandardBrowserEnv && (r && c.isFunction(r) && (r = r(t)), r || r !== !1 && Rr(t.url))) {
+    const f = o && s && Er.read(s);
     f && i.set(o, f);
   }
   return t;
-}, Rr = typeof XMLHttpRequest < "u", Er = Rr && function(e) {
+}, Cr = typeof XMLHttpRequest < "u", Ar = Cr && function(e) {
   return new Promise(function(n, r) {
-    const o = Bt(e);
+    const o = jt(e);
     let s = o.data;
-    const i = j.from(o.headers).normalize();
-    let { responseType: a, onUploadProgress: f, onDownloadProgress: l } = o, u, m, E, A, p;
-    function b() {
-      A && A(), p && p(), o.cancelToken && o.cancelToken.unsubscribe(u), o.signal && o.signal.removeEventListener("abort", u);
+    const i = W.from(o.headers).normalize();
+    let { responseType: a, onUploadProgress: f, onDownloadProgress: l } = o, u, h, E, C, p;
+    function g() {
+      C && C(), p && p(), o.cancelToken && o.cancelToken.unsubscribe(u), o.signal && o.signal.removeEventListener("abort", u);
     }
-    let y = new XMLHttpRequest();
-    y.open(o.method.toUpperCase(), o.url, !0), y.timeout = o.timeout;
-    function v() {
-      if (!y)
+    let m = new XMLHttpRequest();
+    m.open(o.method.toUpperCase(), o.url, !0), m.timeout = o.timeout;
+    function A() {
+      if (!m)
         return;
-      const C = j.from(
-        "getAllResponseHeaders" in y && y.getAllResponseHeaders()
-      ), N = {
-        data: !a || a === "text" || a === "json" ? y.responseText : y.response,
-        status: y.status,
-        statusText: y.statusText,
-        headers: C,
+      const N = W.from(
+        "getAllResponseHeaders" in m && m.getAllResponseHeaders()
+      ), L = {
+        data: !a || a === "text" || a === "json" ? m.responseText : m.response,
+        status: m.status,
+        statusText: m.statusText,
+        headers: N,
         config: e,
-        request: y
+        request: m
       };
-      Dt(
-        function(B) {
-          n(B), b();
+      Ut(
+        function(k) {
+          n(k), g();
         },
-        function(B) {
-          r(B), b();
+        function(k) {
+          r(k), g();
         },
-        N
-      ), y = null;
+        L
+      ), m = null;
     }
-    "onloadend" in y ? y.onloadend = v : y.onreadystatechange = function() {
-      !y || y.readyState !== 4 || y.status === 0 && !(y.responseURL && y.responseURL.indexOf("file:") === 0) || setTimeout(v);
-    }, y.onabort = function() {
-      y && (r(new S("Request aborted", S.ECONNABORTED, e, y)), y = null);
-    }, y.onerror = function(P) {
-      const N = P && P.message ? P.message : "Network Error", z = new S(N, S.ERR_NETWORK, e, y);
-      z.event = P || null, r(z), y = null;
-    }, y.ontimeout = function() {
-      let P = o.timeout ? "timeout of " + o.timeout + "ms exceeded" : "timeout exceeded";
-      const N = o.transitional || We;
-      o.timeoutErrorMessage && (P = o.timeoutErrorMessage), r(
+    "onloadend" in m ? m.onloadend = A : m.onreadystatechange = function() {
+      !m || m.readyState !== 4 || m.status === 0 && !(m.responseURL && m.responseURL.indexOf("file:") === 0) || setTimeout(A);
+    }, m.onabort = function() {
+      m && (r(new S("Request aborted", S.ECONNABORTED, e, m)), m = null);
+    }, m.onerror = function(I) {
+      const L = I && I.message ? I.message : "Network Error", j = new S(L, S.ERR_NETWORK, e, m);
+      j.event = I || null, r(j), m = null;
+    }, m.ontimeout = function() {
+      let I = o.timeout ? "timeout of " + o.timeout + "ms exceeded" : "timeout exceeded";
+      const L = o.transitional || Ye;
+      o.timeoutErrorMessage && (I = o.timeoutErrorMessage), r(
         new S(
-          P,
-          N.clarifyTimeoutError ? S.ETIMEDOUT : S.ECONNABORTED,
+          I,
+          L.clarifyTimeoutError ? S.ETIMEDOUT : S.ECONNABORTED,
           e,
-          y
+          m
         )
-      ), y = null;
-    }, s === void 0 && i.setContentType(null), "setRequestHeader" in y && c.forEach(i.toJSON(), function(P, N) {
-      y.setRequestHeader(N, P);
-    }), c.isUndefined(o.withCredentials) || (y.withCredentials = !!o.withCredentials), a && a !== "json" && (y.responseType = o.responseType), l && ([E, p] = Oe(l, !0), y.addEventListener("progress", E)), f && y.upload && ([m, A] = Oe(f), y.upload.addEventListener("progress", m), y.upload.addEventListener("loadend", A)), (o.cancelToken || o.signal) && (u = (C) => {
-      y && (r(!C || C.type ? new Ee(null, e, y) : C), y.abort(), y = null);
+      ), m = null;
+    }, s === void 0 && i.setContentType(null), "setRequestHeader" in m && c.forEach(i.toJSON(), function(I, L) {
+      m.setRequestHeader(L, I);
+    }), c.isUndefined(o.withCredentials) || (m.withCredentials = !!o.withCredentials), a && a !== "json" && (m.responseType = o.responseType), l && ([E, p] = De(l, !0), m.addEventListener("progress", E)), f && m.upload && ([h, C] = De(f), m.upload.addEventListener("progress", h), m.upload.addEventListener("loadend", C)), (o.cancelToken || o.signal) && (u = (N) => {
+      m && (r(!N || N.type ? new Ce(null, e, m) : N), m.abort(), m = null);
     }, o.cancelToken && o.cancelToken.subscribe(u), o.signal && (o.signal.aborted ? u() : o.signal.addEventListener("abort", u)));
-    const D = hr(o.url);
-    if (D && I.protocols.indexOf(D) === -1) {
+    const B = yr(o.url);
+    if (B && U.protocols.indexOf(B) === -1) {
       r(
         new S(
-          "Unsupported protocol " + D + ":",
+          "Unsupported protocol " + B + ":",
           S.ERR_BAD_REQUEST,
           e
         )
       );
       return;
     }
-    y.send(s || null);
+    m.send(s || null);
   });
 }, xr = (e, t) => {
   const { length: n } = e = e ? e.filter(Boolean) : [];
@@ -1179,7 +1179,7 @@ const Bt = (e) => {
         o = !0, a();
         const u = l instanceof Error ? l : this.reason;
         r.abort(
-          u instanceof S ? u : new Ee(u instanceof Error ? u.message : u)
+          u instanceof S ? u : new Ce(u instanceof Error ? u.message : u)
         );
       }
     };
@@ -1195,7 +1195,7 @@ const Bt = (e) => {
     const { signal: f } = r;
     return f.unsubscribe = () => c.asap(a), f;
   }
-}, vr = function* (e, t) {
+}, Or = function* (e, t) {
   let n = e.byteLength;
   if (n < t) {
     yield e;
@@ -1204,10 +1204,10 @@ const Bt = (e) => {
   let r = 0, o;
   for (; r < n; )
     o = r + t, yield e.slice(r, o), r = o;
-}, Tr = async function* (e, t) {
-  for await (const n of Ar(e))
-    yield* vr(n, t);
-}, Ar = async function* (e) {
+}, Pr = async function* (e, t) {
+  for await (const n of Nr(e))
+    yield* Or(n, t);
+}, Nr = async function* (e) {
   if (e[Symbol.asyncIterator]) {
     yield* e;
     return;
@@ -1223,8 +1223,8 @@ const Bt = (e) => {
   } finally {
     await t.cancel();
   }
-}, lt = (e, t, n, r) => {
-  const o = Tr(e, t);
+}, ft = (e, t, n, r) => {
+  const o = Pr(e, t);
   let s = 0, i, a = (f) => {
     i || (i = !0, r && r(f));
   };
@@ -1237,9 +1237,9 @@ const Bt = (e) => {
             a(), f.close();
             return;
           }
-          let m = u.byteLength;
+          let h = u.byteLength;
           if (n) {
-            let E = s += m;
+            let E = s += h;
             n(E);
           }
           f.enqueue(new Uint8Array(u));
@@ -1255,48 +1255,48 @@ const Bt = (e) => {
       highWaterMark: 2
     }
   );
-}, ct = 64 * 1024, { isFunction: xe } = c, Cr = (({ Request: e, Response: t }) => ({
+}, pt = 64 * 1024, { isFunction: Ae } = c, _r = (({ Request: e, Response: t }) => ({
   Request: e,
   Response: t
-}))(c.global), { ReadableStream: ut, TextEncoder: dt } = c.global, ft = (e, ...t) => {
+}))(c.global), { ReadableStream: ht, TextEncoder: mt } = c.global, bt = (e, ...t) => {
   try {
     return !!e(...t);
   } catch {
     return !1;
   }
-}, Or = (e) => {
+}, Dr = (e) => {
   e = c.merge.call(
     {
       skipUndefined: !0
     },
-    Cr,
+    _r,
     e
   );
-  const { fetch: t, Request: n, Response: r } = e, o = t ? xe(t) : typeof fetch == "function", s = xe(n), i = xe(r);
+  const { fetch: t, Request: n, Response: r } = e, o = t ? Ae(t) : typeof fetch == "function", s = Ae(n), i = Ae(r);
   if (!o)
     return !1;
-  const a = o && xe(ut), f = o && (typeof dt == "function" ? /* @__PURE__ */ ((p) => (b) => p.encode(b))(new dt()) : async (p) => new Uint8Array(await new n(p).arrayBuffer())), l = s && a && ft(() => {
+  const a = o && Ae(ht), f = o && (typeof mt == "function" ? /* @__PURE__ */ ((p) => (g) => p.encode(g))(new mt()) : async (p) => new Uint8Array(await new n(p).arrayBuffer())), l = s && a && bt(() => {
     let p = !1;
-    const b = new ut(), y = new n(I.origin, {
-      body: b,
+    const g = new ht(), m = new n(U.origin, {
+      body: g,
       method: "POST",
       get duplex() {
         return p = !0, "half";
       }
     }).headers.has("Content-Type");
-    return b.cancel(), p && !y;
-  }), u = i && a && ft(() => c.isReadableStream(new r("").body)), m = {
+    return g.cancel(), p && !m;
+  }), u = i && a && bt(() => c.isReadableStream(new r("").body)), h = {
     stream: u && ((p) => p.body)
   };
   o && ["text", "arrayBuffer", "blob", "formData", "stream"].forEach((p) => {
-    !m[p] && (m[p] = (b, y) => {
-      let v = b && b[p];
-      if (v)
-        return v.call(b);
+    !h[p] && (h[p] = (g, m) => {
+      let A = g && g[p];
+      if (A)
+        return A.call(g);
       throw new S(
         `Response type '${p}' is not supported`,
         S.ERR_NOT_SUPPORT,
-        y
+        m
       );
     });
   });
@@ -1306,7 +1306,7 @@ const Bt = (e) => {
     if (c.isBlob(p))
       return p.size;
     if (c.isSpecCompliantForm(p))
-      return (await new n(I.origin, {
+      return (await new n(U.origin, {
         method: "POST",
         body: p
       }).arrayBuffer()).byteLength;
@@ -1314,125 +1314,125 @@ const Bt = (e) => {
       return p.byteLength;
     if (c.isURLSearchParams(p) && (p = p + ""), c.isString(p))
       return (await f(p)).byteLength;
-  }, A = async (p, b) => {
-    const y = c.toFiniteNumber(p.getContentLength());
-    return y ?? E(b);
+  }, C = async (p, g) => {
+    const m = c.toFiniteNumber(p.getContentLength());
+    return m ?? E(g);
   };
   return async (p) => {
     let {
-      url: b,
-      method: y,
-      data: v,
-      signal: D,
-      cancelToken: C,
-      timeout: P,
-      onDownloadProgress: N,
-      onUploadProgress: z,
-      responseType: B,
-      headers: Y,
-      withCredentials: Q = "same-origin",
+      url: g,
+      method: m,
+      data: A,
+      signal: B,
+      cancelToken: N,
+      timeout: I,
+      onDownloadProgress: L,
+      onUploadProgress: j,
+      responseType: k,
+      headers: te,
+      withCredentials: ne = "same-origin",
       fetchOptions: ae
-    } = Bt(p), re = t || fetch;
-    B = B ? (B + "").toLowerCase() : "text";
-    let Z = xr(
-      [D, C && C.toAbortSignal()],
-      P
-    ), V = null;
-    const W = Z && Z.unsubscribe && (() => {
-      Z.unsubscribe();
+    } = jt(p), de = t || fetch;
+    k = k ? (k + "").toLowerCase() : "text";
+    let re = xr(
+      [B, N && N.toAbortSignal()],
+      I
+    ), J = null;
+    const Y = re && re.unsubscribe && (() => {
+      re.unsubscribe();
     });
-    let le;
+    let fe;
     try {
-      if (z && l && y !== "get" && y !== "head" && (le = await A(Y, v)) !== 0) {
-        let L = new n(b, {
+      if (j && l && m !== "get" && m !== "head" && (fe = await C(te, A)) !== 0) {
+        let T = new n(g, {
           method: "POST",
-          body: v,
+          body: A,
           duplex: "half"
         }), O;
-        if (c.isFormData(v) && (O = L.headers.get("content-type")) && Y.setContentType(O), L.body) {
-          const [X, H] = it(
-            le,
-            Oe(st(z))
+        if (c.isFormData(A) && (O = T.headers.get("content-type")) && te.setContentType(O), T.body) {
+          const [ee, z] = ct(
+            fe,
+            De(ut(j))
           );
-          v = lt(L.body, ct, X, H);
+          A = ft(T.body, pt, ee, z);
         }
       }
-      c.isString(Q) || (Q = Q ? "include" : "omit");
-      const k = s && "credentials" in n.prototype, d = {
+      c.isString(ne) || (ne = ne ? "include" : "omit");
+      const F = s && "credentials" in n.prototype, b = {
         ...ae,
-        signal: Z,
-        method: y.toUpperCase(),
-        headers: Y.normalize().toJSON(),
-        body: v,
+        signal: re,
+        method: m.toUpperCase(),
+        headers: te.normalize().toJSON(),
+        body: A,
         duplex: "half",
-        credentials: k ? Q : void 0
+        credentials: F ? ne : void 0
       };
-      V = s && new n(b, d);
-      let g = await (s ? re(V, ae) : re(b, d));
-      const x = u && (B === "stream" || B === "response");
-      if (u && (N || x && W)) {
-        const L = {};
-        ["status", "statusText", "headers"].forEach((K) => {
-          L[K] = g[K];
+      J = s && new n(g, b);
+      let x = await (s ? de(J, ae) : de(g, b));
+      const w = u && (k === "stream" || k === "response");
+      if (u && (L || w && Y)) {
+        const T = {};
+        ["status", "statusText", "headers"].forEach((Q) => {
+          T[Q] = x[Q];
         });
-        const O = c.toFiniteNumber(g.headers.get("content-length")), [X, H] = N && it(
+        const O = c.toFiniteNumber(x.headers.get("content-length")), [ee, z] = L && ct(
           O,
-          Oe(st(N), !0)
+          De(ut(L), !0)
         ) || [];
-        g = new r(
-          lt(g.body, ct, X, () => {
-            H && H(), W && W();
+        x = new r(
+          ft(x.body, pt, ee, () => {
+            z && z(), Y && Y();
           }),
-          L
+          T
         );
       }
-      B = B || "text";
-      let T = await m[c.findKey(m, B) || "text"](
-        g,
+      k = k || "text";
+      let R = await h[c.findKey(h, k) || "text"](
+        x,
         p
       );
-      return !x && W && W(), await new Promise((L, O) => {
-        Dt(L, O, {
-          data: T,
-          headers: j.from(g.headers),
-          status: g.status,
-          statusText: g.statusText,
+      return !w && Y && Y(), await new Promise((T, O) => {
+        Ut(T, O, {
+          data: R,
+          headers: W.from(x.headers),
+          status: x.status,
+          statusText: x.statusText,
           config: p,
-          request: V
+          request: J
         });
       });
-    } catch (k) {
-      throw W && W(), k && k.name === "TypeError" && /Load failed|fetch/i.test(k.message) ? Object.assign(
+    } catch (F) {
+      throw Y && Y(), F && F.name === "TypeError" && /Load failed|fetch/i.test(F.message) ? Object.assign(
         new S(
           "Network Error",
           S.ERR_NETWORK,
           p,
-          V,
-          k && k.response
+          J,
+          F && F.response
         ),
         {
-          cause: k.cause || k
+          cause: F.cause || F
         }
-      ) : S.from(k, k && k.code, p, V, k && k.response);
+      ) : S.from(F, F && F.code, p, J, F && F.response);
     }
   };
-}, Pr = /* @__PURE__ */ new Map(), It = (e) => {
+}, Ir = /* @__PURE__ */ new Map(), $t = (e) => {
   let t = e && e.env || {};
   const { fetch: n, Request: r, Response: o } = t, s = [r, o, n];
-  let i = s.length, a = i, f, l, u = Pr;
+  let i = s.length, a = i, f, l, u = Ir;
   for (; a--; )
-    f = s[a], l = u.get(f), l === void 0 && u.set(f, l = a ? /* @__PURE__ */ new Map() : Or(t)), u = l;
+    f = s[a], l = u.get(f), l === void 0 && u.set(f, l = a ? /* @__PURE__ */ new Map() : Dr(t)), u = l;
   return l;
 };
-It();
-const Ve = {
-  http: Jn,
-  xhr: Er,
+$t();
+const Xe = {
+  http: Gn,
+  xhr: Ar,
   fetch: {
-    get: It
+    get: $t
   }
 };
-c.forEach(Ve, (e, t) => {
+c.forEach(Xe, (e, t) => {
   if (e) {
     try {
       Object.defineProperty(e, "name", { value: t });
@@ -1441,8 +1441,8 @@ c.forEach(Ve, (e, t) => {
     Object.defineProperty(e, "adapterName", { value: t });
   }
 });
-const pt = (e) => `- ${e}`, Nr = (e) => c.isFunction(e) || e === null || e === !1;
-function _r(e, t) {
+const gt = (e) => `- ${e}`, Lr = (e) => c.isFunction(e) || e === null || e === !1;
+function kr(e, t) {
   e = c.isArray(e) ? e : [e];
   const { length: n } = e;
   let r, o;
@@ -1450,7 +1450,7 @@ function _r(e, t) {
   for (let i = 0; i < n; i++) {
     r = e[i];
     let a;
-    if (o = r, !Nr(r) && (o = Ve[(a = String(r)).toLowerCase()], o === void 0))
+    if (o = r, !Lr(r) && (o = Xe[(a = String(r)).toLowerCase()], o === void 0))
       throw new S(`Unknown adapter '${a}'`);
     if (o && (c.isFunction(o) || (o = o.get(t))))
       break;
@@ -1461,8 +1461,8 @@ function _r(e, t) {
       ([f, l]) => `adapter ${f} ` + (l === !1 ? "is not supported by the environment" : "is not available in the build")
     );
     let a = n ? i.length > 1 ? `since :
-` + i.map(pt).join(`
-`) : " " + pt(i[0]) : "as no adapter specified";
+` + i.map(gt).join(`
+`) : " " + gt(i[0]) : "as no adapter specified";
     throw new S(
       "There is no suitable adapter to dispatch the request " + a,
       "ERR_NOT_SUPPORT"
@@ -1470,46 +1470,46 @@ function _r(e, t) {
   }
   return o;
 }
-const Ut = {
+const Ht = {
   /**
    * Resolve an adapter from a list of adapter names or functions.
    * @type {Function}
    */
-  getAdapter: _r,
+  getAdapter: kr,
   /**
    * Exposes all known adapters
    * @type {Object<string, Function|Object>}
    */
-  adapters: Ve
+  adapters: Xe
 };
-function Ie(e) {
+function $e(e) {
   if (e.cancelToken && e.cancelToken.throwIfRequested(), e.signal && e.signal.aborted)
-    throw new Ee(null, e);
+    throw new Ce(null, e);
 }
-function ht(e) {
-  return Ie(e), e.headers = j.from(e.headers), e.data = Be.call(e, e.transformRequest), ["post", "put", "patch"].indexOf(e.method) !== -1 && e.headers.setContentType("application/x-www-form-urlencoded", !1), Ut.getAdapter(e.adapter || Re.adapter, e)(e).then(
+function yt(e) {
+  return $e(e), e.headers = W.from(e.headers), e.data = je.call(e, e.transformRequest), ["post", "put", "patch"].indexOf(e.method) !== -1 && e.headers.setContentType("application/x-www-form-urlencoded", !1), Ht.getAdapter(e.adapter || Te.adapter, e)(e).then(
     function(r) {
-      return Ie(e), r.data = Be.call(e, e.transformResponse, r), r.headers = j.from(r.headers), r;
+      return $e(e), r.data = je.call(e, e.transformResponse, r), r.headers = W.from(r.headers), r;
     },
     function(r) {
-      return kt(r) || (Ie(e), r && r.response && (r.response.data = Be.call(
+      return Bt(r) || ($e(e), r && r.response && (r.response.data = je.call(
         e,
         e.transformResponse,
         r.response
-      ), r.response.headers = j.from(r.response.headers))), Promise.reject(r);
+      ), r.response.headers = W.from(r.response.headers))), Promise.reject(r);
     }
   );
 }
-const Mt = "1.14.0", ke = {};
+const Wt = "1.14.0", Be = {};
 ["object", "boolean", "number", "function", "string", "symbol"].forEach((e, t) => {
-  ke[e] = function(r) {
+  Be[e] = function(r) {
     return typeof r === e || "a" + (t < 1 ? "n " : " ") + e;
   };
 });
-const mt = {};
-ke.transitional = function(t, n, r) {
+const wt = {};
+Be.transitional = function(t, n, r) {
   function o(s, i) {
-    return "[Axios v" + Mt + "] Transitional option '" + s + "'" + i + (r ? ". " + r : "");
+    return "[Axios v" + Wt + "] Transitional option '" + s + "'" + i + (r ? ". " + r : "");
   }
   return (s, i, a) => {
     if (t === !1)
@@ -1517,7 +1517,7 @@ ke.transitional = function(t, n, r) {
         o(i, " has been removed" + (n ? " in " + n : "")),
         S.ERR_DEPRECATED
       );
-    return n && !mt[i] && (mt[i] = !0, console.warn(
+    return n && !wt[i] && (wt[i] = !0, console.warn(
       o(
         i,
         " has been deprecated since v" + n + " and will be removed in the near future"
@@ -1525,7 +1525,7 @@ ke.transitional = function(t, n, r) {
     )), t ? t(s, i, a) : !0;
   };
 };
-ke.spelling = function(t) {
+Be.spelling = function(t) {
   return (n, r) => (console.warn(`${r} is likely a misspelling of ${t}`), !0);
 };
 function Fr(e, t, n) {
@@ -1548,15 +1548,15 @@ function Fr(e, t, n) {
       throw new S("Unknown option " + s, S.ERR_BAD_OPTION);
   }
 }
-const Ce = {
+const _e = {
   assertOptions: Fr,
-  validators: ke
-}, q = Ce.validators;
-let ie = class {
+  validators: Be
+}, q = _e.validators;
+let ce = class {
   constructor(t) {
     this.defaults = t || {}, this.interceptors = {
-      request: new rt(),
-      response: new rt()
+      request: new at(),
+      response: new at()
     };
   }
   /**
@@ -1585,9 +1585,9 @@ let ie = class {
     }
   }
   _request(t, n) {
-    typeof t == "string" ? (n = n || {}, n.url = t) : n = t || {}, n = se(this.defaults, n);
+    typeof t == "string" ? (n = n || {}, n.url = t) : n = t || {}, n = ue(this.defaults, n);
     const { transitional: r, paramsSerializer: o, headers: s } = n;
-    r !== void 0 && Ce.assertOptions(
+    r !== void 0 && _e.assertOptions(
       r,
       {
         silentJSONParsing: q.transitional(q.boolean),
@@ -1598,14 +1598,14 @@ let ie = class {
       !1
     ), o != null && (c.isFunction(o) ? n.paramsSerializer = {
       serialize: o
-    } : Ce.assertOptions(
+    } : _e.assertOptions(
       o,
       {
         encode: q.function,
         serialize: q.function
       },
       !0
-    )), n.allowAbsoluteUrls !== void 0 || (this.defaults.allowAbsoluteUrls !== void 0 ? n.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls : n.allowAbsoluteUrls = !0), Ce.assertOptions(
+    )), n.allowAbsoluteUrls !== void 0 || (this.defaults.allowAbsoluteUrls !== void 0 ? n.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls : n.allowAbsoluteUrls = !0), _e.assertOptions(
       n,
       {
         baseUrl: q.spelling("baseURL"),
@@ -1616,57 +1616,57 @@ let ie = class {
     let i = s && c.merge(s.common, s[n.method]);
     s && c.forEach(["delete", "get", "head", "post", "put", "patch", "common"], (p) => {
       delete s[p];
-    }), n.headers = j.concat(i, s);
+    }), n.headers = W.concat(i, s);
     const a = [];
     let f = !0;
-    this.interceptors.request.forEach(function(b) {
-      if (typeof b.runWhen == "function" && b.runWhen(n) === !1)
+    this.interceptors.request.forEach(function(g) {
+      if (typeof g.runWhen == "function" && g.runWhen(n) === !1)
         return;
-      f = f && b.synchronous;
-      const y = n.transitional || We;
-      y && y.legacyInterceptorReqResOrdering ? a.unshift(b.fulfilled, b.rejected) : a.push(b.fulfilled, b.rejected);
+      f = f && g.synchronous;
+      const m = n.transitional || Ye;
+      m && m.legacyInterceptorReqResOrdering ? a.unshift(g.fulfilled, g.rejected) : a.push(g.fulfilled, g.rejected);
     });
     const l = [];
-    this.interceptors.response.forEach(function(b) {
-      l.push(b.fulfilled, b.rejected);
+    this.interceptors.response.forEach(function(g) {
+      l.push(g.fulfilled, g.rejected);
     });
-    let u, m = 0, E;
+    let u, h = 0, E;
     if (!f) {
-      const p = [ht.bind(this), void 0];
-      for (p.unshift(...a), p.push(...l), E = p.length, u = Promise.resolve(n); m < E; )
-        u = u.then(p[m++], p[m++]);
+      const p = [yt.bind(this), void 0];
+      for (p.unshift(...a), p.push(...l), E = p.length, u = Promise.resolve(n); h < E; )
+        u = u.then(p[h++], p[h++]);
       return u;
     }
     E = a.length;
-    let A = n;
-    for (; m < E; ) {
-      const p = a[m++], b = a[m++];
+    let C = n;
+    for (; h < E; ) {
+      const p = a[h++], g = a[h++];
       try {
-        A = p(A);
-      } catch (y) {
-        b.call(this, y);
+        C = p(C);
+      } catch (m) {
+        g.call(this, m);
         break;
       }
     }
     try {
-      u = ht.call(this, A);
+      u = yt.call(this, C);
     } catch (p) {
       return Promise.reject(p);
     }
-    for (m = 0, E = l.length; m < E; )
-      u = u.then(l[m++], l[m++]);
+    for (h = 0, E = l.length; h < E; )
+      u = u.then(l[h++], l[h++]);
     return u;
   }
   getUri(t) {
-    t = se(this.defaults, t);
-    const n = Lt(t.baseURL, t.url, t.allowAbsoluteUrls);
-    return _t(n, t.params, t.paramsSerializer);
+    t = ue(this.defaults, t);
+    const n = Mt(t.baseURL, t.url, t.allowAbsoluteUrls);
+    return kt(n, t.params, t.paramsSerializer);
   }
 };
 c.forEach(["delete", "get", "head", "options"], function(t) {
-  ie.prototype[t] = function(n, r) {
+  ce.prototype[t] = function(n, r) {
     return this.request(
-      se(r || {}, {
+      ue(r || {}, {
         method: t,
         url: n,
         data: (r || {}).data
@@ -1678,7 +1678,7 @@ c.forEach(["post", "put", "patch"], function(t) {
   function n(r) {
     return function(s, i, a) {
       return this.request(
-        se(a || {}, {
+        ue(a || {}, {
           method: t,
           headers: r ? {
             "Content-Type": "multipart/form-data"
@@ -1689,9 +1689,9 @@ c.forEach(["post", "put", "patch"], function(t) {
       );
     };
   }
-  ie.prototype[t] = n(), ie.prototype[t + "Form"] = n(!0);
+  ce.prototype[t] = n(), ce.prototype[t + "Form"] = n(!0);
 });
-let kr = class $t {
+let Br = class zt {
   constructor(t) {
     if (typeof t != "function")
       throw new TypeError("executor must be a function.");
@@ -1715,7 +1715,7 @@ let kr = class $t {
         r.unsubscribe(s);
       }, i;
     }, t(function(s, i, a) {
-      r.reason || (r.reason = new Ee(s, i, a), n(r.reason));
+      r.reason || (r.reason = new Ce(s, i, a), n(r.reason));
     });
   }
   /**
@@ -1757,22 +1757,22 @@ let kr = class $t {
   static source() {
     let t;
     return {
-      token: new $t(function(o) {
+      token: new zt(function(o) {
         t = o;
       }),
       cancel: t
     };
   }
 };
-function Dr(e) {
+function Ur(e) {
   return function(n) {
     return e.apply(null, n);
   };
 }
-function Lr(e) {
+function Mr(e) {
   return c.isObject(e) && e.isAxiosError === !0;
 }
-const je = {
+const qe = {
   Continue: 100,
   SwitchingProtocols: 101,
   Processing: 102,
@@ -1843,58 +1843,58 @@ const je = {
   SslHandshakeFailed: 525,
   InvalidSslCertificate: 526
 };
-Object.entries(je).forEach(([e, t]) => {
-  je[t] = e;
+Object.entries(qe).forEach(([e, t]) => {
+  qe[t] = e;
 });
-function jt(e) {
-  const t = new ie(e), n = St(ie.prototype.request, t);
-  return c.extend(n, ie.prototype, t, { allOwnKeys: !0 }), c.extend(n, t, null, { allOwnKeys: !0 }), n.create = function(o) {
-    return jt(se(e, o));
+function qt(e) {
+  const t = new ce(e), n = Tt(ce.prototype.request, t);
+  return c.extend(n, ce.prototype, t, { allOwnKeys: !0 }), c.extend(n, t, null, { allOwnKeys: !0 }), n.create = function(o) {
+    return qt(ue(e, o));
   }, n;
 }
-const F = jt(Re);
-F.Axios = ie;
-F.CanceledError = Ee;
-F.CancelToken = kr;
-F.isCancel = kt;
-F.VERSION = Mt;
-F.toFormData = Fe;
-F.AxiosError = S;
-F.Cancel = F.CanceledError;
-F.all = function(t) {
+const D = qt(Te);
+D.Axios = ce;
+D.CanceledError = Ce;
+D.CancelToken = Br;
+D.isCancel = Bt;
+D.VERSION = Wt;
+D.toFormData = Fe;
+D.AxiosError = S;
+D.Cancel = D.CanceledError;
+D.all = function(t) {
   return Promise.all(t);
 };
-F.spread = Dr;
-F.isAxiosError = Lr;
-F.mergeConfig = se;
-F.AxiosHeaders = j;
-F.formToJSON = (e) => Ft(c.isHTMLForm(e) ? new FormData(e) : e);
-F.getAdapter = Ut.getAdapter;
-F.HttpStatusCode = je;
-F.default = F;
+D.spread = Ur;
+D.isAxiosError = Mr;
+D.mergeConfig = ue;
+D.AxiosHeaders = W;
+D.formToJSON = (e) => Ft(c.isHTMLForm(e) ? new FormData(e) : e);
+D.getAdapter = Ht.getAdapter;
+D.HttpStatusCode = qe;
+D.default = D;
 const {
-  Axios: ao,
-  AxiosError: lo,
-  CanceledError: co,
-  isCancel: uo,
-  CancelToken: fo,
-  VERSION: po,
-  all: ho,
-  Cancel: mo,
-  isAxiosError: yo,
-  spread: bo,
-  toFormData: go,
-  AxiosHeaders: wo,
-  HttpStatusCode: So,
-  formToJSON: Ro,
-  getAdapter: Eo,
-  mergeConfig: xo
-} = F, te = F.create({
+  Axios: ho,
+  AxiosError: mo,
+  CanceledError: bo,
+  isCancel: go,
+  CancelToken: yo,
+  VERSION: wo,
+  all: So,
+  Cancel: Ro,
+  isAxiosError: Eo,
+  spread: vo,
+  toFormData: To,
+  AxiosHeaders: Co,
+  HttpStatusCode: Ao,
+  formToJSON: xo,
+  getAdapter: Oo,
+  mergeConfig: Po
+} = D, ie = D.create({
   baseURL: "http://localhost:8080/api/v1",
   timeout: 3e4,
   headers: { "Content-Type": "application/json" }
 });
-te.interceptors.request.use((e) => {
+ie.interceptors.request.use((e) => {
   var t;
   try {
     const n = JSON.parse(localStorage.getItem("bpm-auth-storage") || "{}"), r = (t = n == null ? void 0 : n.state) == null ? void 0 : t.accessToken;
@@ -1903,15 +1903,15 @@ te.interceptors.request.use((e) => {
   }
   return e;
 });
-const be = {
-  list: (e) => te.get("/flows", { params: e }),
-  get: (e) => te.get(`/flows/${e}`),
-  create: (e) => te.post("/flows", e),
-  update: (e, t) => te.put(`/flows/${e}`, t),
-  execute: (e, t) => te.post(`/flows/${e}/execute`, t),
-  advance: (e, t) => te.put(`/flow-instances/${e}/advance`, t),
-  listInstances: (e) => te.get("/flow-instances", { params: e })
-}, ve = () => typeof window < "u" && window.__BPM_SHELL__, G = {
+const Se = {
+  list: (e) => ie.get("/flows", { params: e }),
+  get: (e) => ie.get(`/flows/${e}`),
+  create: (e) => ie.post("/flows", e),
+  update: (e, t) => ie.put(`/flows/${e}`, t),
+  execute: (e, t) => ie.post(`/flows/${e}/execute`, t),
+  advance: (e, t) => ie.put(`/flow-instances/${e}/advance`, t),
+  listInstances: (e) => ie.get("/flow-instances", { params: e })
+}, xe = () => typeof window < "u" && window.__BPM_SHELL__, Z = {
   page: { padding: "2rem", minHeight: "100%" },
   header: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" },
   title: { color: "var(--text-primary, #f1f5f9)", fontWeight: 800, fontSize: "1.5rem", margin: 0 },
@@ -1922,24 +1922,24 @@ const be = {
   muted: { color: "var(--text-muted, #64748b)" },
   err: { color: "var(--error, #f87171)" }
 };
-function Br() {
-  const [e, t] = _([]), [n, r] = _(!0), [o, s] = _(null), i = wt();
-  ye(() => {
+function jr() {
+  const [e, t] = _([]), [n, r] = _(!0), [o, s] = _(null), i = vt();
+  we(() => {
     var l;
-    return (l = ve()) == null || l.setBreadcrumb([
+    return (l = xe()) == null || l.setBreadcrumb([
       { label: "Studio", path: "/studio" },
       { label: "Flows" }
-    ]), be.list().then((u) => {
-      var m;
-      return t(((m = u.data) == null ? void 0 : m.content) || u.data || []);
+    ]), Se.list().then((u) => {
+      var h;
+      return t(((h = u.data) == null ? void 0 : h.content) || u.data || []);
     }).catch((u) => s(u.message)).finally(() => r(!1)), () => {
       var u;
-      return (u = ve()) == null ? void 0 : u.clearBreadcrumb();
+      return (u = xe()) == null ? void 0 : u.clearBreadcrumb();
     };
   }, []);
   const a = (l) => {
     var u;
-    (u = ve()) == null || u.openTab({
+    (u = xe()) == null || u.openTab({
       id: `flow-${l.id}`,
       label: l.name || l.id,
       icon: "🔀",
@@ -1947,53 +1947,53 @@ function Br() {
     }), i(`/studio/flows/${l.id}`);
   }, f = () => {
     var l;
-    (l = ve()) == null || l.openTab({
+    (l = xe()) == null || l.openTab({
       id: "flow-new",
       label: "New Flow",
       icon: "🔀",
       path: "/studio/flows/new"
     }), i("/studio/flows/new");
   };
-  return /* @__PURE__ */ w("div", { style: G.page, children: [
-    /* @__PURE__ */ w("div", { style: G.header, children: [
-      /* @__PURE__ */ h("h1", { style: G.title, children: "🔄 Flows" }),
-      /* @__PURE__ */ h("button", { style: G.btn, onClick: f, children: "+ Tạo Flow" })
+  return /* @__PURE__ */ y("div", { style: Z.page, children: [
+    /* @__PURE__ */ y("div", { style: Z.header, children: [
+      /* @__PURE__ */ d("h1", { style: Z.title, children: "🔄 Flows" }),
+      /* @__PURE__ */ d("button", { style: Z.btn, onClick: f, children: "+ Tạo Flow" })
     ] }),
-    n && /* @__PURE__ */ h("p", { style: G.muted, children: "Đang tải..." }),
-    o && /* @__PURE__ */ w("p", { style: G.err, children: [
+    n && /* @__PURE__ */ d("p", { style: Z.muted, children: "Đang tải..." }),
+    o && /* @__PURE__ */ y("p", { style: Z.err, children: [
       "Lỗi: ",
       o
     ] }),
-    /* @__PURE__ */ w("div", { children: [
-      e.map((l) => /* @__PURE__ */ w(
+    /* @__PURE__ */ y("div", { children: [
+      e.map((l) => /* @__PURE__ */ y(
         "div",
         {
-          style: G.card,
+          style: Z.card,
           onClick: () => a(l),
           onMouseEnter: (u) => u.currentTarget.style.borderColor = "#6366f1",
           onMouseLeave: (u) => u.currentTarget.style.borderColor = "#334155",
           children: [
-            /* @__PURE__ */ w("div", { children: [
-              /* @__PURE__ */ h("div", { style: G.name, children: l.name || l.id }),
-              /* @__PURE__ */ w("div", { style: G.meta, children: [
+            /* @__PURE__ */ y("div", { children: [
+              /* @__PURE__ */ d("div", { style: Z.name, children: l.name || l.id }),
+              /* @__PURE__ */ y("div", { style: Z.meta, children: [
                 l.description || "Flow definition",
                 " · v",
                 l.version || 1
               ] })
             ] }),
-            /* @__PURE__ */ h("span", { style: { color: "#6366f1", fontSize: "0.8rem", fontWeight: 600 }, children: l.status || "ACTIVE" })
+            /* @__PURE__ */ d("span", { style: { color: "#6366f1", fontSize: "0.8rem", fontWeight: 600 }, children: l.status || "ACTIVE" })
           ]
         },
         l.id
       )),
-      !n && e.length === 0 && /* @__PURE__ */ h("p", { style: G.muted, children: "Chưa có flow nào." })
+      !n && e.length === 0 && /* @__PURE__ */ d("p", { style: Z.muted, children: "Chưa có flow nào." })
     ] })
   ] });
 }
-const Ir = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const $r = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: Br
-}, Symbol.toStringTag, { value: "Module" })), zt = [
+  default: jr
+}, Symbol.toStringTag, { value: "Module" })), Vt = [
   { type: "Start", icon: "▶", color: "#22c55e", label: "Start" },
   { type: "End", icon: "⏹", color: "#ef4444", label: "End" },
   { type: "Assignment", icon: "👤", color: "#6366f1", label: "Assignment" },
@@ -2005,7 +2005,7 @@ const Ir = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   { type: "Integrator", icon: "🔌", color: "#0d9488", label: "Integrator" },
   { type: "Swimlane", icon: "≡", color: "#475569", label: "Swimlane" },
   { type: "Annotation", icon: "📝", color: "#94a3b8", label: "Annotation" }
-], Ht = [
+], Kt = [
   { type: "Approval", icon: "✅", color: "#16a34a", label: "Approval" },
   { type: "SendEmail", icon: "📧", color: "#f97316", label: "Send Email" },
   { type: "SendNotification", icon: "🔔", color: "#f97316", label: "Send Notification" },
@@ -2028,16 +2028,16 @@ const Ir = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   { type: "Agent", icon: "🤖", color: "#7c3aed", label: "Agent (GenAI)" },
   { type: "GenAIConnect", icon: "🧠", color: "#7c3aed", label: "GenAI Connect" },
   { type: "Questionnaire", icon: "❓", color: "#0d9488", label: "Questionnaire" }
-], qt = [
+], Jt = [
   { type: "AskQuestion", icon: "❔", color: "#0ea5e9", label: "Ask a Question" },
   { type: "SendMessage", icon: "💭", color: "#0ea5e9", label: "Send a Message" },
   { type: "ConversationFlow", icon: "🗨️", color: "#0ea5e9", label: "Conversation Flow" },
   { type: "CustomEvent", icon: "⚡", color: "#0ea5e9", label: "Custom Event" }
-], Ur = [
-  { id: "general", label: "General", shapes: zt },
-  { id: "automations", label: "Automations", shapes: Ht },
-  { id: "conversation", label: "Conversation", shapes: qt }
-], Ke = [...zt, ...Ht, ...qt], ce = {
+], Hr = [
+  { id: "general", label: "General", shapes: Vt },
+  { id: "automations", label: "Automations", shapes: Kt },
+  { id: "conversation", label: "Conversation", shapes: Jt }
+], Qe = [...Vt, ...Kt, ...Jt], pe = {
   panel: { width: 220, background: "#1e293b", borderRight: "1px solid #334155", padding: "0.75rem", overflowY: "auto", flexShrink: 0 },
   catHeader: { color: "#94a3b8", fontSize: "0.65rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginTop: "0.75rem", marginBottom: "0.35rem", cursor: "pointer", display: "flex", alignItems: "center", gap: "0.35rem", userSelect: "none" },
   chevron: { fontSize: "0.55rem", transition: "transform 0.15s" },
@@ -2045,20 +2045,20 @@ const Ir = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   icon: { fontSize: "0.9rem", width: 22, textAlign: "center", flexShrink: 0 },
   label: { color: "#e2e8f0", fontSize: "0.75rem", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }
 };
-function Mr({ onDragStart: e }) {
+function Wr({ onDragStart: e }) {
   const [t, n] = _(null), [r, o] = _({}), s = (i) => o((a) => ({ ...a, [i]: !a[i] }));
-  return /* @__PURE__ */ h("div", { style: ce.panel, children: Ur.map((i) => /* @__PURE__ */ w("div", { children: [
-    /* @__PURE__ */ w("div", { style: ce.catHeader, onClick: () => s(i.id), children: [
-      /* @__PURE__ */ h("span", { style: { ...ce.chevron, transform: r[i.id] ? "rotate(-90deg)" : "rotate(0deg)" }, children: "▾" }),
+  return /* @__PURE__ */ d("div", { style: pe.panel, children: Hr.map((i) => /* @__PURE__ */ y("div", { children: [
+    /* @__PURE__ */ y("div", { style: pe.catHeader, onClick: () => s(i.id), children: [
+      /* @__PURE__ */ d("span", { style: { ...pe.chevron, transform: r[i.id] ? "rotate(-90deg)" : "rotate(0deg)" }, children: "▾" }),
       i.label,
       " (",
       i.shapes.length,
       ")"
     ] }),
-    !r[i.id] && i.shapes.map((a) => /* @__PURE__ */ w(
+    !r[i.id] && i.shapes.map((a) => /* @__PURE__ */ y(
       "div",
       {
-        style: { ...ce.item, background: t === a.type ? "#334155" : "transparent", borderColor: t === a.type ? a.color + "60" : "transparent" },
+        style: { ...pe.item, background: t === a.type ? "#334155" : "transparent", borderColor: t === a.type ? a.color + "60" : "transparent" },
         draggable: !0,
         onDragStart: (f) => {
           f.dataTransfer.setData("application/bpm-shape", JSON.stringify(a)), e == null || e(a);
@@ -2066,27 +2066,27 @@ function Mr({ onDragStart: e }) {
         onMouseEnter: () => n(a.type),
         onMouseLeave: () => n(null),
         children: [
-          /* @__PURE__ */ h("span", { style: { ...ce.icon, color: a.color }, children: a.icon }),
-          /* @__PURE__ */ h("span", { style: ce.label, children: a.label })
+          /* @__PURE__ */ d("span", { style: { ...pe.icon, color: a.color }, children: a.icon }),
+          /* @__PURE__ */ d("span", { style: pe.label, children: a.label })
         ]
       },
       a.type
     ))
   ] }, i.id)) });
 }
-const yt = 20;
-function de(e) {
-  return Math.round(e / yt) * yt;
+const St = 20;
+function he(e) {
+  return Math.round(e / St) * St;
 }
-function $r(e) {
+function zr(e) {
   var t;
-  return ((t = Ke.find((n) => n.type === e)) == null ? void 0 : t.color) || "#64748b";
+  return ((t = Qe.find((n) => n.type === e)) == null ? void 0 : t.color) || "#64748b";
 }
-function jr(e) {
+function qr(e) {
   var t;
-  return ((t = Ke.find((n) => n.type === e)) == null ? void 0 : t.icon) || "?";
+  return ((t = Qe.find((n) => n.type === e)) == null ? void 0 : t.icon) || "?";
 }
-const M = {
+const $ = {
   canvas: {
     flex: 1,
     position: "relative",
@@ -2165,7 +2165,7 @@ const M = {
     pointerEvents: "none"
   }
 };
-function zr(e, t) {
+function Vr(e, t) {
   if (!e.length) return e;
   const n = {}, r = /* @__PURE__ */ new Set();
   t.forEach((l) => {
@@ -2188,144 +2188,144 @@ function zr(e, t) {
   });
   const f = {};
   return Object.entries(a).forEach(([l, u]) => {
-    const m = Number(l);
-    u.forEach((E, A) => {
-      f[E] = { x: de(60 + A * 180), y: de(60 + m * 120) };
+    const h = Number(l);
+    u.forEach((E, C) => {
+      f[E] = { x: he(60 + C * 180), y: he(60 + h * 120) };
     });
   }), e.map((l) => f[l.id] ? { ...l, ...f[l.id] } : l);
 }
-function Hr({ shapes: e, connectors: t, validationErrors: n, selectedId: r, onSelectShape: o, onUpdateShape: s, onUpdateShapes: i, onAddShape: a, onAddConnector: f, onDeleteShape: l, zoom: u, onZoomChange: m }) {
-  const E = Qe(null), [A, p] = _(null), [b, y] = _(null), [v, D] = _({ x: 0, y: 0 }), [C, P] = _(!1), N = Qe(null), z = ne((d) => {
-    d.preventDefault();
-    const g = d.dataTransfer.getData("application/bpm-shape");
-    if (!g) return;
-    const x = JSON.parse(g), T = E.current.getBoundingClientRect(), L = de((d.clientX - T.left - v.x) / u), O = de((d.clientY - T.top - v.y) / u);
-    a == null || a({ ...x, id: `shape_${Date.now()}`, x: L, y: O, name: x.label });
-  }, [a, v, u]), B = (d) => d.preventDefault(), Y = (d, g) => {
-    if (d.button !== 0) return;
-    d.stopPropagation(), o == null || o(g.id);
-    const x = E.current.getBoundingClientRect();
-    p({ id: g.id, offsetX: d.clientX - x.left - v.x - g.x * u, offsetY: d.clientY - x.top - v.y - g.y * u });
-  }, Q = (d) => {
-    if (A) {
-      const g = E.current.getBoundingClientRect(), x = de((d.clientX - g.left - v.x - A.offsetX) / u), T = de((d.clientY - g.top - v.y - A.offsetY) / u);
-      s == null || s(A.id, { x, y: T });
+function Kr({ shapes: e, connectors: t, validationErrors: n, selectedId: r, onSelectShape: o, onUpdateShape: s, onUpdateShapes: i, onAddShape: a, onAddConnector: f, onDeleteShape: l, zoom: u, onZoomChange: h }) {
+  const E = nt(null), [C, p] = _(null), [g, m] = _(null), [A, B] = _({ x: 0, y: 0 }), [N, I] = _(!1), L = nt(null), j = se((b) => {
+    b.preventDefault();
+    const x = b.dataTransfer.getData("application/bpm-shape");
+    if (!x) return;
+    const w = JSON.parse(x), R = E.current.getBoundingClientRect(), T = he((b.clientX - R.left - A.x) / u), O = he((b.clientY - R.top - A.y) / u);
+    a == null || a({ ...w, id: `shape_${Date.now()}`, x: T, y: O, name: w.label });
+  }, [a, A, u]), k = (b) => b.preventDefault(), te = (b, x) => {
+    if (b.button !== 0) return;
+    b.stopPropagation(), o == null || o(x.id);
+    const w = E.current.getBoundingClientRect();
+    p({ id: x.id, offsetX: b.clientX - w.left - A.x - x.x * u, offsetY: b.clientY - w.top - A.y - x.y * u });
+  }, ne = (b) => {
+    if (C) {
+      const x = E.current.getBoundingClientRect(), w = he((b.clientX - x.left - A.x - C.offsetX) / u), R = he((b.clientY - x.top - A.y - C.offsetY) / u);
+      s == null || s(C.id, { x: w, y: R });
     }
-    C && N.current && D({ x: d.clientX - N.current.x, y: d.clientY - N.current.y });
+    N && L.current && B({ x: b.clientX - L.current.x, y: b.clientY - L.current.y });
   }, ae = () => {
-    A && p(null), C && (P(!1), N.current = null);
-  }, re = (d) => {
-    d.button === 1 || d.button === 0 && d.altKey ? (P(!0), N.current = { x: d.clientX - v.x, y: d.clientY - v.y }) : (o == null || o(null), b && y(null));
-  }, Z = ne((d) => {
-    if (!d.ctrlKey && !d.metaKey) return;
-    d.preventDefault();
-    const g = d.deltaY > 0 ? -0.08 : 0.08;
-    m == null || m(Math.min(2, Math.max(0.3, u + g)));
-  }, [u, m]), V = (d) => {
-    b ? b !== d && (f == null || f({ id: `conn_${Date.now()}`, fromShapeId: b, toShapeId: d, label: "", condition: "" }), y(null)) : y(d);
-  }, W = (d) => {
-    d.key === "Escape" && b ? y(null) : (d.key === "Delete" || d.key === "Backspace") && r && (l == null || l(r));
-  }, le = () => {
-    const d = zr(e, t);
-    i == null || i(d);
-  }, k = (d) => (n || []).filter((g) => g.shapeId === d);
-  return /* @__PURE__ */ w(
+    C && p(null), N && (I(!1), L.current = null);
+  }, de = (b) => {
+    b.button === 1 || b.button === 0 && b.altKey ? (I(!0), L.current = { x: b.clientX - A.x, y: b.clientY - A.y }) : (o == null || o(null), g && m(null));
+  }, re = se((b) => {
+    if (!b.ctrlKey && !b.metaKey) return;
+    b.preventDefault();
+    const x = b.deltaY > 0 ? -0.08 : 0.08;
+    h == null || h(Math.min(2, Math.max(0.3, u + x)));
+  }, [u, h]), J = (b) => {
+    g ? g !== b && (f == null || f({ id: `conn_${Date.now()}`, fromShapeId: g, toShapeId: b, label: "", condition: "" }), m(null)) : m(b);
+  }, Y = (b) => {
+    b.key === "Escape" && g ? m(null) : (b.key === "Delete" || b.key === "Backspace") && r && (l == null || l(r));
+  }, fe = () => {
+    const b = Vr(e, t);
+    i == null || i(b);
+  }, F = (b) => (n || []).filter((x) => x.shapeId === b);
+  return /* @__PURE__ */ y(
     "div",
     {
       ref: E,
-      style: M.canvas,
-      onDrop: z,
-      onDragOver: B,
-      onMouseDown: re,
-      onMouseMove: Q,
+      style: $.canvas,
+      onDrop: j,
+      onDragOver: k,
+      onMouseDown: de,
+      onMouseMove: ne,
       onMouseUp: ae,
-      onWheel: Z,
-      onKeyDown: W,
+      onWheel: re,
+      onKeyDown: Y,
       tabIndex: 0,
       role: "application",
       "aria-label": "Flow Designer Canvas",
       children: [
-        /* @__PURE__ */ w("div", { style: M.toolbar, children: [
-          /* @__PURE__ */ h("button", { style: M.toolBtn, onClick: () => m == null ? void 0 : m(Math.min(u + 0.1, 2)), title: "Zoom In", children: "🔍+" }),
-          /* @__PURE__ */ h("button", { style: M.toolBtn, onClick: () => m == null ? void 0 : m(Math.max(u - 0.1, 0.3)), title: "Zoom Out", children: "🔍−" }),
-          /* @__PURE__ */ h("button", { style: M.toolBtn, onClick: () => {
-            m == null || m(1), D({ x: 0, y: 0 });
+        /* @__PURE__ */ y("div", { style: $.toolbar, children: [
+          /* @__PURE__ */ d("button", { style: $.toolBtn, onClick: () => h == null ? void 0 : h(Math.min(u + 0.1, 2)), title: "Zoom In", children: "🔍+" }),
+          /* @__PURE__ */ d("button", { style: $.toolBtn, onClick: () => h == null ? void 0 : h(Math.max(u - 0.1, 0.3)), title: "Zoom Out", children: "🔍−" }),
+          /* @__PURE__ */ d("button", { style: $.toolBtn, onClick: () => {
+            h == null || h(1), B({ x: 0, y: 0 });
           }, title: "Reset View", children: "⟲" }),
-          /* @__PURE__ */ h("button", { style: M.toolBtn, onClick: le, title: "Auto Layout", children: "⊞" })
+          /* @__PURE__ */ d("button", { style: $.toolBtn, onClick: fe, title: "Auto Layout", children: "⊞" })
         ] }),
-        b && /* @__PURE__ */ h("div", { style: { position: "absolute", top: 8, left: "50%", transform: "translateX(-50%)", zIndex: 10, padding: "0.25rem 0.75rem", background: "#6366f1", borderRadius: "0.25rem", color: "#fff", fontSize: "0.7rem", fontWeight: 600 }, children: "Click target shape to connect" }),
-        /* @__PURE__ */ w("div", { style: { ...M.inner, transform: `translate(${v.x}px, ${v.y}px) scale(${u})`, transformOrigin: "0 0" }, children: [
-          (t || []).map((d) => {
-            const g = e.find((he) => he.id === d.fromShapeId), x = e.find((he) => he.id === d.toShapeId);
-            if (!g || !x) return null;
-            const T = g.x + 120, L = g.y + 28, O = x.x, X = x.y + 28, H = Math.min(T, O) - 20, K = Math.min(L, X) - 20, Wt = Math.max(T, O) + 20, Jt = Math.max(L, X) + 20, Vt = Wt - H, Kt = Math.max(Jt - K, 1), Ge = Math.abs(O - T) * 0.5, Xe = `M ${T - H} ${L - K} C ${T + Ge - H} ${L - K}, ${O - Ge - H} ${X - K}, ${O - H} ${X - K}`, Ye = r === d.id;
-            return /* @__PURE__ */ w("svg", { style: { position: "absolute", left: H, top: K, pointerEvents: "none", overflow: "visible" }, width: Vt, height: Kt, children: [
-              /* @__PURE__ */ h("defs", { children: /* @__PURE__ */ h("marker", { id: `arrow-${d.id}`, markerWidth: "8", markerHeight: "6", refX: "8", refY: "3", orient: "auto", children: /* @__PURE__ */ h("polygon", { points: "0 0, 8 3, 0 6", fill: Ye ? "#60a5fa" : "#94a3b8" }) }) }),
-              /* @__PURE__ */ h(
+        g && /* @__PURE__ */ d("div", { style: { position: "absolute", top: 8, left: "50%", transform: "translateX(-50%)", zIndex: 10, padding: "0.25rem 0.75rem", background: "#6366f1", borderRadius: "0.25rem", color: "#fff", fontSize: "0.7rem", fontWeight: 600 }, children: "Click target shape to connect" }),
+        /* @__PURE__ */ y("div", { style: { ...$.inner, transform: `translate(${A.x}px, ${A.y}px) scale(${u})`, transformOrigin: "0 0" }, children: [
+          (t || []).map((b) => {
+            const x = e.find((ge) => ge.id === b.fromShapeId), w = e.find((ge) => ge.id === b.toShapeId);
+            if (!x || !w) return null;
+            const R = x.x + 120, T = x.y + 28, O = w.x, ee = w.y + 28, z = Math.min(R, O) - 20, Q = Math.min(T, ee) - 20, Yt = Math.max(R, O) + 20, Gt = Math.max(T, ee) + 20, Xt = Yt - z, Qt = Math.max(Gt - Q, 1), Ze = Math.abs(O - R) * 0.5, et = `M ${R - z} ${T - Q} C ${R + Ze - z} ${T - Q}, ${O - Ze - z} ${ee - Q}, ${O - z} ${ee - Q}`, tt = r === b.id;
+            return /* @__PURE__ */ y("svg", { style: { position: "absolute", left: z, top: Q, pointerEvents: "none", overflow: "visible" }, width: Xt, height: Qt, children: [
+              /* @__PURE__ */ d("defs", { children: /* @__PURE__ */ d("marker", { id: `arrow-${b.id}`, markerWidth: "8", markerHeight: "6", refX: "8", refY: "3", orient: "auto", children: /* @__PURE__ */ d("polygon", { points: "0 0, 8 3, 0 6", fill: tt ? "#60a5fa" : "#94a3b8" }) }) }),
+              /* @__PURE__ */ d(
                 "path",
                 {
-                  d: Xe,
+                  d: et,
                   stroke: "transparent",
                   strokeWidth: 12,
                   fill: "none",
                   style: { pointerEvents: "stroke", cursor: "pointer" },
-                  onClick: (he) => {
-                    he.stopPropagation(), o == null || o(d.id);
+                  onClick: (ge) => {
+                    ge.stopPropagation(), o == null || o(b.id);
                   }
                 }
               ),
-              /* @__PURE__ */ h("path", { d: Xe, stroke: Ye ? "#60a5fa" : "#94a3b8", strokeWidth: 2, fill: "none", markerEnd: `url(#arrow-${d.id})` }),
-              d.label && /* @__PURE__ */ h("text", { x: (T + O) / 2 - H, y: (L + X) / 2 - K - 8, fill: "#94a3b8", fontSize: "10", textAnchor: "middle", children: d.label })
-            ] }, d.id);
+              /* @__PURE__ */ d("path", { d: et, stroke: tt ? "#60a5fa" : "#94a3b8", strokeWidth: 2, fill: "none", markerEnd: `url(#arrow-${b.id})` }),
+              b.label && /* @__PURE__ */ d("text", { x: (R + O) / 2 - z, y: (T + ee) / 2 - Q - 8, fill: "#94a3b8", fontSize: "10", textAnchor: "middle", children: b.label })
+            ] }, b.id);
           }),
-          (e || []).map((d) => {
-            const g = $r(d.type), x = k(d.id), T = r === d.id, L = b === d.id;
-            return /* @__PURE__ */ w(
+          (e || []).map((b) => {
+            const x = zr(b.type), w = F(b.id), R = r === b.id, T = g === b.id;
+            return /* @__PURE__ */ y(
               "div",
               {
                 style: {
-                  ...M.shape,
-                  left: d.x,
-                  top: d.y,
-                  background: g + "20",
-                  border: `2px solid ${L ? "#22c55e" : T ? "#fff" : g}`,
-                  boxShadow: T ? `0 0 0 2px ${g}80` : "none"
+                  ...$.shape,
+                  left: b.x,
+                  top: b.y,
+                  background: x + "20",
+                  border: `2px solid ${T ? "#22c55e" : R ? "#fff" : x}`,
+                  boxShadow: R ? `0 0 0 2px ${x}80` : "none"
                 },
-                onMouseDown: (O) => Y(O, d),
+                onMouseDown: (O) => te(O, b),
                 role: "button",
-                "aria-label": `${d.type}: ${d.name || d.type}`,
+                "aria-label": `${b.type}: ${b.name || b.type}`,
                 children: [
-                  /* @__PURE__ */ h("span", { style: M.shapeIcon, children: jr(d.type) }),
-                  /* @__PURE__ */ h("span", { style: M.shapeLabel, children: d.name || d.type }),
-                  d.type !== "End" && /* @__PURE__ */ h(
+                  /* @__PURE__ */ d("span", { style: $.shapeIcon, children: qr(b.type) }),
+                  /* @__PURE__ */ d("span", { style: $.shapeLabel, children: b.name || b.type }),
+                  b.type !== "End" && /* @__PURE__ */ d(
                     "div",
                     {
-                      style: { ...M.port, right: -6, top: "50%", transform: "translateY(-50%)" },
+                      style: { ...$.port, right: -6, top: "50%", transform: "translateY(-50%)" },
                       onClick: (O) => {
-                        O.stopPropagation(), V(d.id);
+                        O.stopPropagation(), J(b.id);
                       },
                       title: "Connect from here"
                     }
                   ),
-                  d.type !== "Start" && /* @__PURE__ */ h(
+                  b.type !== "Start" && /* @__PURE__ */ d(
                     "div",
                     {
-                      style: { ...M.port, left: -6, top: "50%", transform: "translateY(-50%)" },
+                      style: { ...$.port, left: -6, top: "50%", transform: "translateY(-50%)" },
                       onClick: (O) => {
-                        O.stopPropagation(), V(d.id);
+                        O.stopPropagation(), J(b.id);
                       },
                       title: "Connect to here"
                     }
                   ),
-                  x.length > 0 && /* @__PURE__ */ h("div", { style: M.validationBadge, title: x.map((O) => O.message).join(", "), children: x.length })
+                  w.length > 0 && /* @__PURE__ */ d("div", { style: $.validationBadge, title: w.map((O) => O.message).join(", "), children: w.length })
                 ]
               },
-              d.id
+              b.id
             );
           }),
-          (!e || e.length === 0) && /* @__PURE__ */ w("div", { style: M.dropHint, children: [
+          (!e || e.length === 0) && /* @__PURE__ */ y("div", { style: $.dropHint, children: [
             "Kéo Shape từ palette bên trái vào đây",
-            /* @__PURE__ */ h("br", {}),
+            /* @__PURE__ */ d("br", {}),
             "để bắt đầu thiết kế Flow"
           ] })
         ] })
@@ -2333,9 +2333,9 @@ function Hr({ shapes: e, connectors: t, validationErrors: n, selectedId: r, onSe
     }
   );
 }
-const R = {
+const v = {
   panel: {
-    width: 280,
+    width: 300,
     background: "#1e293b",
     borderLeft: "1px solid #334155",
     padding: "1rem",
@@ -2344,7 +2344,7 @@ const R = {
   },
   title: { color: "#f1f5f9", fontWeight: 700, fontSize: "0.9rem", marginBottom: "1rem" },
   empty: { color: "#64748b", fontSize: "0.8rem", fontStyle: "italic" },
-  group: { marginBottom: "1rem" },
+  group: { marginBottom: "0.75rem" },
   label: { color: "#94a3b8", fontSize: "0.7rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.25rem" },
   input: {
     width: "100%",
@@ -2356,6 +2356,20 @@ const R = {
     fontSize: "0.8rem",
     outline: "none",
     boxSizing: "border-box"
+  },
+  textarea: {
+    width: "100%",
+    padding: "0.4rem 0.5rem",
+    background: "#0f172a",
+    border: "1px solid #334155",
+    borderRadius: "0.375rem",
+    color: "#e2e8f0",
+    fontSize: "0.8rem",
+    outline: "none",
+    boxSizing: "border-box",
+    minHeight: 48,
+    resize: "vertical",
+    fontFamily: "inherit"
   },
   select: {
     width: "100%",
@@ -2390,167 +2404,293 @@ const R = {
     cursor: "pointer"
   },
   hint: { color: "#64748b", fontSize: "0.7rem", fontStyle: "italic", marginTop: "0.25rem" },
-  checkbox: { marginRight: "0.5rem" }
+  checkbox: { marginRight: "0.5rem" },
+  section: {
+    marginTop: "0.75rem",
+    paddingTop: "0.75rem",
+    borderTop: "1px solid #334155"
+  },
+  sectionTitle: { color: "#60a5fa", fontSize: "0.75rem", fontWeight: 700, marginBottom: "0.5rem" }
 };
-function qr({ shape: e, onChange: t }) {
-  const n = e.type, r = (o, s, i, a = "text") => /* @__PURE__ */ w("div", { style: R.group, children: [
-    /* @__PURE__ */ h("div", { style: R.label, children: o }),
-    /* @__PURE__ */ h(
-      "input",
-      {
-        style: R.input,
-        type: a,
-        value: e[s] || "",
-        placeholder: i,
-        onChange: (f) => t(s, a === "number" ? Number(f.target.value) : f.target.value)
-      }
-    )
+function P({ label: e, hint: t, children: n }) {
+  return /* @__PURE__ */ y("div", { style: v.group, children: [
+    /* @__PURE__ */ d("div", { style: v.label, children: e }),
+    n,
+    t && /* @__PURE__ */ d("div", { style: v.hint, children: t })
   ] });
-  return n === "Assignment" ? r("Assign To", "assignTo", "Operator or Work Queue") : n === "Decision" ? r("When Rule", "whenRule", "When rule name") : n === "SubProcess" ? r("Sub-Flow Name", "subFlowName", "Flow name") : n === "Wait" ? r("Wait Duration (min)", "waitMinutes", "Minutes", "number") : n === "Approval" ? /* @__PURE__ */ w(ue, { children: [
-    r("Approver", "approver", "Operator or reporting structure"),
-    /* @__PURE__ */ w("div", { style: R.group, children: [
-      /* @__PURE__ */ h("div", { style: R.label, children: "Approval Type" }),
-      /* @__PURE__ */ w(
-        "select",
-        {
-          style: R.select,
-          value: e.approvalType || "single",
-          onChange: (o) => t("approvalType", o.target.value),
-          children: [
-            /* @__PURE__ */ h("option", { value: "single", children: "Single Approver" }),
-            /* @__PURE__ */ h("option", { value: "cascading", children: "Cascading" }),
-            /* @__PURE__ */ h("option", { value: "authority", children: "Authority Matrix" })
-          ]
-        }
-      )
-    ] })
-  ] }) : n === "SendEmail" ? /* @__PURE__ */ w(ue, { children: [
-    r("To (Participants)", "emailTo", "Comma-separated participants"),
-    r("Correspondence", "correspondence", "Correspondence rule name")
-  ] }) : n === "SendNotification" ? r("Notification Rule", "notificationRule", "Notification rule name") : n === "CreateCase" ? /* @__PURE__ */ w(ue, { children: [
-    r("Case Type", "caseType", "e.g. LoanRequest"),
-    /* @__PURE__ */ w("div", { style: R.group, children: [
-      /* @__PURE__ */ h("div", { style: R.label, children: "Relationship" }),
-      /* @__PURE__ */ w(
-        "select",
-        {
-          style: R.select,
-          value: e.caseRelation || "child",
-          onChange: (o) => t("caseRelation", o.target.value),
-          children: [
-            /* @__PURE__ */ h("option", { value: "child", children: "Child Case" }),
-            /* @__PURE__ */ h("option", { value: "toplevel", children: "Top-level Case" }),
-            /* @__PURE__ */ h("option", { value: "spinoff", children: "Spin-off" })
-          ]
-        }
-      )
-    ] })
-  ] }) : n === "RunDataTransform" ? r("Data Transform", "dataTransform", "Data Transform name") : n === "ChangeToStage" ? r("Target Stage", "targetStage", "Stage name") : n === "PostToPulse" ? r("Message", "pulseMessage", "Pulse message text") : n === "AttachContent" ? /* @__PURE__ */ w(ue, { children: [
-    r("Attachment Category", "attachCategory", "e.g. File, URL"),
-    /* @__PURE__ */ h("div", { style: R.hint, children: "Attaches a file or URL to the Case" })
-  ] }) : n === "CreatePDF" ? r("Section Name", "pdfSection", "Section to render as PDF") : n === "GenerateDocument" ? r("Document Template", "docTemplate", "Word template name") : n === "SearchDuplicates" ? r("Match Criteria", "matchCriteria", "Properties to match") : n === "UpdateCase" ? /* @__PURE__ */ w(ue, { children: [
-    r("Target Case", "targetCase", 'Case ID or "all children"'),
-    r("Property to Update", "updateProperty", "e.g. .pyUrgencyWork")
-  ] }) : n === "LoadDataPage" || n === "SaveDataPage" ? r("Data Page", "dataPage", "Data Page name") : n === "RunInBackground" ? r("Activity", "bgActivity", "Activity name") : n === "Agent" ? r("Agent Rule", "agentRule", "Agent rule name") : n === "GenAIConnect" ? r("GenAI Connect Rule", "genaiRule", "Connect GenAI rule name") : n === "Questionnaire" ? r("Questionnaire Name", "questionnaire", "Questionnaire rule") : n === "PushNotification" ? r("Notification Template", "pushTemplate", "Template name") : n === "Integrator" ? r("Connector Activity", "connectorActivity", "Activity name") : n === "AskQuestion" ? r("Question Text", "questionText", "What to ask the user") : n === "SendMessage" ? r("Message Text", "messageText", "Message to display") : n === "ConversationFlow" ? r("Conversation Process", "convProcess", "Process name") : null;
 }
-function Wr({ connector: e, onChange: t }) {
-  return /* @__PURE__ */ w(ue, { children: [
-    /* @__PURE__ */ w("div", { style: R.group, children: [
-      /* @__PURE__ */ h("div", { style: R.label, children: "Label" }),
-      /* @__PURE__ */ h(
-        "input",
-        {
-          style: R.input,
-          value: e.label || "",
-          placeholder: 'e.g. "Approved", "Rejected"',
-          onChange: (n) => t("label", n.target.value)
-        }
-      )
+function K({ value: e, placeholder: t, onChange: n, type: r = "text" }) {
+  return /* @__PURE__ */ d("input", { style: v.input, type: r, value: e || "", placeholder: t, onChange: (o) => n(r === "number" ? Number(o.target.value) : o.target.value) });
+}
+function Oe({ value: e, placeholder: t, onChange: n }) {
+  return /* @__PURE__ */ d("textarea", { style: v.textarea, value: e || "", placeholder: t, onChange: (r) => n(r.target.value) });
+}
+function V({ value: e, options: t, onChange: n }) {
+  var r;
+  return /* @__PURE__ */ d("select", { style: v.select, value: e || ((r = t[0]) == null ? void 0 : r.value) || "", onChange: (o) => n(o.target.value), children: t.map((o) => /* @__PURE__ */ d("option", { value: o.value, children: o.label }, o.value)) });
+}
+function Jr({ label: e, checked: t, onChange: n }) {
+  return /* @__PURE__ */ y("label", { style: { display: "flex", alignItems: "center", color: "#e2e8f0", fontSize: "0.8rem", cursor: "pointer" }, children: [
+    /* @__PURE__ */ d("input", { type: "checkbox", style: v.checkbox, checked: t || !1, onChange: (r) => n(r.target.checked) }),
+    e
+  ] });
+}
+function Yr({ shape: e, onChange: t }) {
+  const n = e.type, r = (a) => (f) => t(a, f), o = (a, f, l) => /* @__PURE__ */ d(P, { label: a, children: /* @__PURE__ */ d(K, { value: e[f], placeholder: l, onChange: r(f) }) }), s = (a, f, l) => /* @__PURE__ */ d(P, { label: a, children: /* @__PURE__ */ d(K, { value: e[f], placeholder: l, type: "number", onChange: r(f) }) });
+  if (n === "Assignment") return /* @__PURE__ */ y(G, { children: [
+    /* @__PURE__ */ d(P, { label: "Routing Strategy", children: /* @__PURE__ */ d(V, { value: e.routingStrategy, onChange: r("routingStrategy"), options: [
+      { value: "WORKLIST", label: "Worklist (specific operator)" },
+      { value: "WORKBASKET", label: "Workbasket (work queue)" },
+      { value: "SKILL_BASED", label: "Skill-based routing" },
+      { value: "BUSINESS_LOGIC", label: "Business logic (rule)" },
+      { value: "ROUND_ROBIN", label: "Round robin" }
+    ] }) }),
+    o("Assign To", "assignTo", "Operator ID or expression"),
+    (e.routingStrategy === "WORKBASKET" || e.routingStrategy === "SKILL_BASED") && o("Work Queue", "workQueue", "Work queue name"),
+    e.routingStrategy === "BUSINESS_LOGIC" && o("Routing Rule", "routingRuleId", "Routing rule reference"),
+    /* @__PURE__ */ d(P, { label: "Instruction Text", hint: "Guidance displayed to the operator", children: /* @__PURE__ */ d(Oe, { value: e.instructionText, placeholder: "Instructions for the operator...", onChange: r("instructionText") }) }),
+    o("SLA Reference", "slaRef", "SLA rule name"),
+    /* @__PURE__ */ d("div", { style: v.hint, children: "💡 Flow Actions (forms, pre/post processing) are configured on connectors leaving this shape." })
+  ] });
+  if (n === "End") return /* @__PURE__ */ y(P, { label: "Resolved Status", children: [
+    /* @__PURE__ */ d(V, { value: e.status, onChange: r("status"), options: [
+      { value: "Resolved-Completed", label: "Resolved-Completed" },
+      { value: "Resolved-Rejected", label: "Resolved-Rejected" },
+      { value: "Resolved-Withdrawn", label: "Resolved-Withdrawn" },
+      { value: "custom", label: "(Custom status)" }
     ] }),
-    /* @__PURE__ */ w("div", { style: R.group, children: [
-      /* @__PURE__ */ h("div", { style: R.label, children: "When Condition" }),
-      /* @__PURE__ */ h(
-        "input",
-        {
-          style: R.input,
-          value: e.condition || "",
-          placeholder: "When rule name or expression",
-          onChange: (n) => t("condition", n.target.value)
-        }
-      ),
-      /* @__PURE__ */ h("div", { style: R.hint, children: "Branch condition for Decision connectors" })
+    e.status === "custom" && /* @__PURE__ */ d(K, { value: e.customStatus, placeholder: "Custom status...", onChange: r("customStatus") })
+  ] });
+  if (n === "Decision") return /* @__PURE__ */ y(G, { children: [
+    /* @__PURE__ */ d(P, { label: "Decision Logic Type", children: /* @__PURE__ */ d(V, { value: e.decisionLogicType, onChange: r("decisionLogicType"), options: [
+      { value: "WHEN_RULE", label: "When Rule" },
+      { value: "EXPRESSION", label: "Expression" },
+      { value: "DECISION_TABLE", label: "Decision Table" },
+      { value: "DECISION_TREE", label: "Decision Tree" }
+    ] }) }),
+    (!e.decisionLogicType || e.decisionLogicType === "WHEN_RULE") && o("When Rule", "whenRule", "When rule name"),
+    e.decisionLogicType === "EXPRESSION" && /* @__PURE__ */ d(P, { label: "Expression", children: /* @__PURE__ */ d(Oe, { value: e.expression, placeholder: "Boolean expression...", onChange: r("expression") }) }),
+    e.decisionLogicType === "DECISION_TABLE" && o("Decision Table", "decisionTableRef", "Decision Table name"),
+    e.decisionLogicType === "DECISION_TREE" && o("Decision Tree", "decisionTreeRef", "Decision Tree name")
+  ] });
+  if (n === "Approval") return /* @__PURE__ */ y(G, { children: [
+    o("Approver", "approver", "Operator or reporting structure"),
+    /* @__PURE__ */ d(P, { label: "Approval Mode", children: /* @__PURE__ */ d(V, { value: e.approvalType, onChange: r("approvalType"), options: [
+      { value: "SINGLE", label: "Single Approver" },
+      { value: "ALL_MUST_APPROVE", label: "All Must Approve" },
+      { value: "MAJORITY", label: "Majority" },
+      { value: "CASCADING", label: "Cascading (reporting levels)" },
+      { value: "AUTHORITY_MATRIX", label: "Authority Matrix" }
+    ] }) }),
+    e.approvalType === "CASCADING" && s("Cascading Levels", "cascadingLevels", "3"),
+    e.approvalType === "AUTHORITY_MATRIX" && o("Authority Matrix", "authorityMatrixRef", "Matrix rule reference"),
+    o("On Reject → Stage", "onRejectStage", "Stage name on rejection")
+  ] });
+  if (n === "Wait") return /* @__PURE__ */ y(G, { children: [
+    /* @__PURE__ */ d(P, { label: "Wait Condition Type", children: /* @__PURE__ */ d(V, { value: e.waitConditionType, onChange: r("waitConditionType"), options: [
+      { value: "DURATION", label: "Duration" },
+      { value: "DATETIME_PROPERTY", label: "DateTime property" },
+      { value: "CASE_STATUS", label: "Case status change" },
+      { value: "EVENT", label: "External event" }
+    ] }) }),
+    (!e.waitConditionType || e.waitConditionType === "DURATION") && /* @__PURE__ */ y("div", { style: { display: "flex", gap: "0.5rem" }, children: [
+      /* @__PURE__ */ d("div", { style: { flex: 1 }, children: s("Duration", "durationValue", "30") }),
+      /* @__PURE__ */ d("div", { style: { flex: 1 }, children: /* @__PURE__ */ d(P, { label: "Unit", children: /* @__PURE__ */ d(V, { value: e.durationUnit, onChange: r("durationUnit"), options: [
+        { value: "MINUTES", label: "Minutes" },
+        { value: "HOURS", label: "Hours" },
+        { value: "DAYS", label: "Days" },
+        { value: "BUSINESS_DAYS", label: "Business Days" }
+      ] }) }) })
     ] }),
-    /* @__PURE__ */ h("div", { style: R.group, children: /* @__PURE__ */ w("label", { style: { display: "flex", alignItems: "center", color: "#e2e8f0", fontSize: "0.8rem", cursor: "pointer" }, children: [
-      /* @__PURE__ */ h(
-        "input",
-        {
-          type: "checkbox",
-          style: R.checkbox,
-          checked: e.isDefault || !1,
-          onChange: (n) => t("isDefault", n.target.checked)
-        }
-      ),
-      "Default branch"
+    e.waitConditionType === "DATETIME_PROPERTY" && o("DateTime Property", "dateTimeProperty", ".PropertyPath"),
+    e.waitConditionType === "CASE_STATUS" && /* @__PURE__ */ y(G, { children: [
+      o("Target Case", "targetCaseId", "Case ID expression"),
+      o("Target Status", "targetStatus", "e.g. Resolved-Completed")
+    ] }),
+    e.waitConditionType === "EVENT" && o("Event Name", "eventName", "Event name to wait for")
+  ] });
+  if (n === "CreateCase") return /* @__PURE__ */ y(G, { children: [
+    o("Case Type", "caseType", "e.g. LoanRequest"),
+    /* @__PURE__ */ d(P, { label: "Relationship", children: /* @__PURE__ */ d(V, { value: e.caseRelation, onChange: r("caseRelation"), options: [
+      { value: "CHILD", label: "Child Case" },
+      { value: "TOP_LEVEL", label: "Top-level Case" },
+      { value: "SPIN_OFF", label: "Spin-off" }
+    ] }) }),
+    o("Init Data Transform", "dataTransformId", "Data Transform to initialize child"),
+    e.caseRelation === "CHILD" && /* @__PURE__ */ d(P, { label: "Data Propagation", children: /* @__PURE__ */ d(V, { value: e.propagationMode, onChange: r("propagationMode"), options: [
+      { value: "NONE", label: "None" },
+      { value: "PARENT_TO_CHILD", label: "Parent → Child" },
+      { value: "BIDIRECTIONAL", label: "Bidirectional" }
     ] }) })
   ] });
+  if (n === "SubProcess") return o("Sub-Flow Name", "subFlowName", "Flow name");
+  if (n === "SendEmail") return /* @__PURE__ */ y(G, { children: [
+    o("To", "emailTo", "Recipient expression"),
+    o("CC", "ccExpression", "CC recipients"),
+    o("Correspondence", "correspondence", "Correspondence rule name")
+  ] });
+  if (n === "Annotation") return /* @__PURE__ */ d(P, { label: "Annotation Text", children: /* @__PURE__ */ d(Oe, { value: e.annotationText, placeholder: "Notes or comments...", onChange: r("annotationText") }) });
+  if (n === "AskQuestion") return /* @__PURE__ */ y(G, { children: [
+    /* @__PURE__ */ d(P, { label: "Question Text", children: /* @__PURE__ */ d(Oe, { value: e.questionText, placeholder: "What to ask the user...", onChange: r("questionText") }) }),
+    /* @__PURE__ */ d(P, { label: "Response Type", children: /* @__PURE__ */ d(V, { value: e.questionType, onChange: r("questionType"), options: [
+      { value: "TEXT", label: "Free text" },
+      { value: "SINGLE_CHOICE", label: "Single choice" },
+      { value: "MULTI_CHOICE", label: "Multiple choice" },
+      { value: "DATE", label: "Date" },
+      { value: "NUMBER", label: "Number" },
+      { value: "BOOLEAN", label: "Yes/No" }
+    ] }) }),
+    o("Response Property", "responsePropertyPath", ".PropertyPath")
+  ] });
+  if (n === "CustomEvent") return /* @__PURE__ */ d(G, { children: o("Event Name", "eventName", "Custom event name") });
+  const i = {
+    SendNotification: ["Notification Rule", "notificationRule", "Notification rule name"],
+    RunDataTransform: ["Data Transform", "dataTransform", "Data Transform name"],
+    ChangeToStage: ["Target Stage", "targetStage", "Stage name"],
+    PostToPulse: ["Message", "pulseMessage", "Pulse message text"],
+    AttachContent: ["Attachment Category", "attachCategory", "e.g. File, URL"],
+    CreatePDF: ["Section Name", "pdfSection", "Section to render as PDF"],
+    GenerateDocument: ["Document Template", "docTemplate", "Word template name"],
+    SearchDuplicates: ["Match Criteria", "matchCriteria", "Properties to match"],
+    PushNotification: ["Notification Template", "pushTemplate", "Template name"],
+    LoadDataPage: ["Data Page", "dataPage", "Data Page name"],
+    SaveDataPage: ["Data Page", "dataPage", "Data Page name"],
+    RunInBackground: ["Activity", "bgActivity", "Activity name"],
+    Agent: ["Agent Rule", "agentRule", "Agent rule name"],
+    GenAIConnect: ["GenAI Connect Rule", "genaiRule", "Connect GenAI rule name"],
+    Questionnaire: ["Questionnaire", "questionnaire", "Questionnaire rule"],
+    Integrator: ["Connector Activity", "connectorActivity", "Activity name"],
+    SendMessage: ["Message Text", "messageText", "Message to display"],
+    ConversationFlow: ["Conversation Process", "convProcess", "Process name"],
+    Utility: ["Activity Reference", "activityRef", "Activity or Automation name"]
+  };
+  return i[n] ? o(...i[n]) : n === "UpdateCase" ? /* @__PURE__ */ y(G, { children: [
+    o("Target Case", "targetCase", 'Case ID or "all children"'),
+    o("Property to Update", "updateProperty", "e.g. .pyUrgencyWork")
+  ] }) : null;
 }
-function Jr({ shape: e, connector: t, validationErrors: n, onUpdateShape: r, onUpdateConnector: o, onDeleteShape: s }) {
+function Gr({ connector: e, shapes: t, onChange: n }) {
+  const r = t == null ? void 0 : t.find((i) => i.id === e.fromShapeId), o = (r == null ? void 0 : r.type) === "Assignment" || (r == null ? void 0 : r.type) === "Approval", s = (i) => (a) => n(i, a);
+  return /* @__PURE__ */ y(G, { children: [
+    /* @__PURE__ */ d(P, { label: "Label", children: /* @__PURE__ */ d(K, { value: e.label, placeholder: 'e.g. "Approved", "Rejected"', onChange: s("label") }) }),
+    o && /* @__PURE__ */ y("div", { style: v.section, children: [
+      /* @__PURE__ */ d("div", { style: v.sectionTitle, children: "⚡ Flow Action" }),
+      /* @__PURE__ */ d(P, { label: "Flow Action Name", hint: "Name of the action button (e.g. Submit, Approve)", children: /* @__PURE__ */ d(K, { value: e.flowActionName, placeholder: "e.g. Submit", onChange: s("flowActionName") }) }),
+      /* @__PURE__ */ d(P, { label: "Likelihood (%)", hint: "Expected % of users choosing this path", children: /* @__PURE__ */ d(K, { value: e.likelihood, placeholder: "50", type: "number", onChange: s("likelihood") }) })
+    ] }),
+    !o && /* @__PURE__ */ y("div", { style: v.section, children: [
+      /* @__PURE__ */ d("div", { style: v.sectionTitle, children: "🔀 Condition" }),
+      /* @__PURE__ */ d(P, { label: "Condition Type", children: /* @__PURE__ */ d(V, { value: e.conditionType, onChange: s("conditionType"), options: [
+        { value: "ALWAYS", label: "Always (unconditional)" },
+        { value: "WHEN", label: "When Rule" },
+        { value: "RESULT", label: "Result value match" },
+        { value: "ELSE", label: "Otherwise (else)" }
+      ] }) }),
+      (e.conditionType === "WHEN" || !e.conditionType && e.condition) && /* @__PURE__ */ d(P, { label: "When Rule", children: /* @__PURE__ */ d(K, { value: e.whenRule || e.condition, placeholder: "When rule name", onChange: s("whenRule") }) }),
+      /* @__PURE__ */ d(P, { label: "", children: /* @__PURE__ */ d(Jr, { label: "Default branch", checked: e.isDefault, onChange: s("isDefault") }) })
+    ] })
+  ] });
+}
+function Xr({ flowActions: e, onUpdateFlowActions: t }) {
+  if (!t) return null;
+  const n = e || [], r = () => {
+    t([...n, {
+      actionName: "New Action",
+      actionType: "CONNECTOR",
+      viewId: "",
+      style: "PRIMARY"
+    }]);
+  }, o = (i, a, f) => {
+    const l = n.map((u, h) => h === i ? { ...u, [a]: f } : u);
+    t(l);
+  }, s = (i) => {
+    t(n.filter((a, f) => f !== i));
+  };
+  return /* @__PURE__ */ y("div", { style: v.section, children: [
+    /* @__PURE__ */ d("div", { style: v.sectionTitle, children: "⚡ Flow Actions" }),
+    /* @__PURE__ */ d("div", { style: v.hint, children: "Define actions available on Assignment connectors" }),
+    n.map((i, a) => /* @__PURE__ */ y("div", { style: { marginTop: "0.5rem", padding: "0.5rem", background: "#0f172a", borderRadius: "0.375rem", border: "1px solid #334155" }, children: [
+      /* @__PURE__ */ y("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.25rem" }, children: [
+        /* @__PURE__ */ y("span", { style: { color: "#e2e8f0", fontSize: "0.75rem", fontWeight: 600 }, children: [
+          "Action #",
+          a + 1
+        ] }),
+        /* @__PURE__ */ d("button", { style: { background: "none", border: "none", color: "#f87171", cursor: "pointer", fontSize: "0.7rem" }, onClick: () => s(a), children: "✕ Remove" })
+      ] }),
+      /* @__PURE__ */ d(P, { label: "Name", children: /* @__PURE__ */ d(K, { value: i.actionName, placeholder: "Submit", onChange: (f) => o(a, "actionName", f) }) }),
+      /* @__PURE__ */ d(P, { label: "Type", children: /* @__PURE__ */ d(V, { value: i.actionType, onChange: (f) => o(a, "actionType", f), options: [
+        { value: "CONNECTOR", label: "Connector (advances flow)" },
+        { value: "LOCAL", label: "Local (no advance)" }
+      ] }) }),
+      /* @__PURE__ */ d(P, { label: "View / Section", hint: "Form displayed for this action", children: /* @__PURE__ */ d(K, { value: i.viewId, placeholder: "Section rule name", onChange: (f) => o(a, "viewId", f) }) }),
+      /* @__PURE__ */ d(P, { label: "Style", children: /* @__PURE__ */ d(V, { value: i.style, onChange: (f) => o(a, "style", f), options: [
+        { value: "PRIMARY", label: "Primary" },
+        { value: "SECONDARY", label: "Secondary" },
+        { value: "DANGER", label: "Danger" },
+        { value: "LINK", label: "Link" }
+      ] }) }),
+      /* @__PURE__ */ d(P, { label: "Validate Rule", children: /* @__PURE__ */ d(K, { value: i.validateRule, placeholder: "Validate rule name", onChange: (f) => o(a, "validateRule", f) }) }),
+      /* @__PURE__ */ d(P, { label: "Confirm Message", children: /* @__PURE__ */ d(K, { value: i.confirmMessage, placeholder: "Are you sure?", onChange: (f) => o(a, "confirmMessage", f) }) })
+    ] }, a)),
+    /* @__PURE__ */ d("button", { style: { ...v.deleteBtn, background: "#1e3a5f", borderColor: "#2563eb", color: "#60a5fa", marginTop: "0.5rem" }, onClick: r, children: "+ Add Flow Action" })
+  ] });
+}
+function Qr({ shape: e, connector: t, shapes: n, validationErrors: r, flowActions: o, onUpdateShape: s, onUpdateConnector: i, onDeleteShape: a, onUpdateFlowActions: f }) {
+  var E, C;
   if (t) {
-    const l = (u, m) => o == null ? void 0 : o(t.id, { [u]: m });
-    return /* @__PURE__ */ w("div", { style: R.panel, children: [
-      /* @__PURE__ */ h("div", { style: R.title, children: "🔗 Connector Properties" }),
-      /* @__PURE__ */ w("div", { style: R.group, children: [
-        /* @__PURE__ */ h("div", { style: R.label, children: "From → To" }),
-        /* @__PURE__ */ w("div", { style: { color: "#e2e8f0", fontSize: "0.8rem" }, children: [
-          t.fromShapeId,
+    const p = (g, m) => i == null ? void 0 : i(t.id, { [g]: m });
+    return /* @__PURE__ */ y("div", { style: v.panel, children: [
+      /* @__PURE__ */ d("div", { style: v.title, children: "🔗 Connector Properties" }),
+      /* @__PURE__ */ y("div", { style: v.group, children: [
+        /* @__PURE__ */ d("div", { style: v.label, children: "From → To" }),
+        /* @__PURE__ */ y("div", { style: { color: "#e2e8f0", fontSize: "0.8rem" }, children: [
+          ((E = n == null ? void 0 : n.find((g) => g.id === t.fromShapeId)) == null ? void 0 : E.name) || t.fromShapeId,
           " → ",
-          t.toShapeId
+          ((C = n == null ? void 0 : n.find((g) => g.id === t.toShapeId)) == null ? void 0 : C.name) || t.toShapeId
         ] })
       ] }),
-      /* @__PURE__ */ h(Wr, { connector: t, onChange: l }),
-      /* @__PURE__ */ h("button", { style: R.deleteBtn, onClick: () => s == null ? void 0 : s(t.id), children: "🗑 Delete Connector" })
+      /* @__PURE__ */ d(Gr, { connector: t, shapes: n, onChange: p }),
+      /* @__PURE__ */ d("button", { style: v.deleteBtn, onClick: () => a == null ? void 0 : a(t.id), children: "🗑 Delete Connector" })
     ] });
   }
   if (!e)
-    return /* @__PURE__ */ w("div", { style: R.panel, children: [
-      /* @__PURE__ */ h("div", { style: R.title, children: "Properties" }),
-      /* @__PURE__ */ h("p", { style: R.empty, children: "Chọn một Shape hoặc Connector trên canvas để xem thuộc tính." })
+    return /* @__PURE__ */ y("div", { style: v.panel, children: [
+      /* @__PURE__ */ d("div", { style: v.title, children: "Properties" }),
+      /* @__PURE__ */ d("p", { style: v.empty, children: "Chọn một Shape hoặc Connector trên canvas để xem thuộc tính." }),
+      /* @__PURE__ */ d(Xr, { flowActions: o, onUpdateFlowActions: f })
     ] });
-  const i = Ke.find((l) => l.type === e.type), a = (n || []).filter((l) => l.shapeId === e.id), f = (l, u) => r == null ? void 0 : r(e.id, { [l]: u });
-  return /* @__PURE__ */ w("div", { style: R.panel, children: [
-    /* @__PURE__ */ w("div", { style: R.title, children: [
-      /* @__PURE__ */ h("span", { style: { color: (i == null ? void 0 : i.color) || "#fff" }, children: i == null ? void 0 : i.icon }),
+  const l = Qe.find((p) => p.type === e.type), u = (r || []).filter((p) => p.shapeId === e.id), h = (p, g) => s == null ? void 0 : s(e.id, { [p]: g });
+  return /* @__PURE__ */ y("div", { style: v.panel, children: [
+    /* @__PURE__ */ y("div", { style: v.title, children: [
+      /* @__PURE__ */ d("span", { style: { color: (l == null ? void 0 : l.color) || "#fff" }, children: l == null ? void 0 : l.icon }),
       " ",
-      (i == null ? void 0 : i.label) || e.type,
+      (l == null ? void 0 : l.label) || e.type,
       " Properties"
     ] }),
-    /* @__PURE__ */ w("div", { style: R.group, children: [
-      /* @__PURE__ */ h("div", { style: R.label, children: "Name" }),
-      /* @__PURE__ */ h("input", { style: R.input, value: e.name || "", onChange: (l) => f("name", l.target.value) })
+    /* @__PURE__ */ d(P, { label: "Name", children: /* @__PURE__ */ d(K, { value: e.name, onChange: (p) => h("name", p) }) }),
+    /* @__PURE__ */ y("div", { style: v.group, children: [
+      /* @__PURE__ */ d("div", { style: v.label, children: "Type" }),
+      /* @__PURE__ */ d("div", { style: { ...v.badge, background: ((l == null ? void 0 : l.color) || "#64748b") + "20", color: (l == null ? void 0 : l.color) || "#64748b" }, children: (l == null ? void 0 : l.label) || e.type })
     ] }),
-    /* @__PURE__ */ w("div", { style: R.group, children: [
-      /* @__PURE__ */ h("div", { style: R.label, children: "Type" }),
-      /* @__PURE__ */ h("div", { style: { ...R.badge, background: ((i == null ? void 0 : i.color) || "#64748b") + "20", color: (i == null ? void 0 : i.color) || "#64748b" }, children: (i == null ? void 0 : i.label) || e.type })
-    ] }),
-    /* @__PURE__ */ w("div", { style: R.group, children: [
-      /* @__PURE__ */ h("div", { style: R.label, children: "Position" }),
-      /* @__PURE__ */ w("div", { style: { display: "flex", gap: "0.5rem" }, children: [
-        /* @__PURE__ */ h("input", { style: { ...R.input, width: "50%" }, type: "number", value: e.x || 0, onChange: (l) => f("x", Number(l.target.value)) }),
-        /* @__PURE__ */ h("input", { style: { ...R.input, width: "50%" }, type: "number", value: e.y || 0, onChange: (l) => f("y", Number(l.target.value)) })
+    /* @__PURE__ */ y("div", { style: v.group, children: [
+      /* @__PURE__ */ d("div", { style: v.label, children: "Position" }),
+      /* @__PURE__ */ y("div", { style: { display: "flex", gap: "0.5rem" }, children: [
+        /* @__PURE__ */ d("input", { style: { ...v.input, width: "50%" }, type: "number", value: e.x || 0, onChange: (p) => h("x", Number(p.target.value)) }),
+        /* @__PURE__ */ d("input", { style: { ...v.input, width: "50%" }, type: "number", value: e.y || 0, onChange: (p) => h("y", Number(p.target.value)) })
       ] })
     ] }),
-    /* @__PURE__ */ h(qr, { shape: e, onChange: f }),
-    a.length > 0 && /* @__PURE__ */ w("div", { style: R.group, children: [
-      /* @__PURE__ */ h("div", { style: { ...R.label, color: "#f87171" }, children: "Validation Errors" }),
-      /* @__PURE__ */ h("ul", { style: R.errList, children: a.map((l, u) => /* @__PURE__ */ w("li", { style: R.errItem, children: [
+    /* @__PURE__ */ d(Yr, { shape: e, onChange: h }),
+    u.length > 0 && /* @__PURE__ */ y("div", { style: v.group, children: [
+      /* @__PURE__ */ d("div", { style: { ...v.label, color: "#f87171" }, children: "Validation Errors" }),
+      /* @__PURE__ */ d("ul", { style: v.errList, children: u.map((p, g) => /* @__PURE__ */ y("li", { style: v.errItem, children: [
         "⚠ ",
-        l.message
-      ] }, u)) })
+        p.message
+      ] }, g)) })
     ] }),
-    /* @__PURE__ */ h("button", { style: R.deleteBtn, onClick: () => s == null ? void 0 : s(e.id), children: "🗑 Delete Shape" })
+    /* @__PURE__ */ d("button", { style: v.deleteBtn, onClick: () => a == null ? void 0 : a(e.id), children: "🗑 Delete Shape" })
   ] });
 }
-const U = {
+const M = {
   page: { display: "flex", flexDirection: "column", height: "100%", background: "#0f172a" },
   header: {
     display: "flex",
@@ -2580,148 +2720,161 @@ const U = {
   saved: { color: "#22c55e", fontSize: "0.75rem", fontWeight: 600 },
   errCount: { color: "#f87171", fontSize: "0.75rem", fontWeight: 600 }
 };
-function Vr(e, t) {
+function Zr(e, t) {
   const n = [], r = e.filter((s) => s.type === "Start"), o = e.filter((s) => s.type === "End");
   return r.length === 0 && n.push({ shapeId: null, message: "Flow must have exactly 1 Start shape" }), r.length > 1 && r.forEach((s) => n.push({ shapeId: s.id, message: "Only 1 Start shape allowed" })), o.length === 0 && n.push({ shapeId: null, message: "Flow must have at least 1 End shape" }), e.forEach((s) => {
     s.type !== "Start" && s.type !== "Annotation" && !t.some((i) => i.toShapeId === s.id) && n.push({ shapeId: s.id, message: `${s.name || s.type} has no incoming connector` }), s.type !== "End" && s.type !== "Annotation" && s.type !== "Swimlane" && !t.some((i) => i.fromShapeId === s.id) && n.push({ shapeId: s.id, message: `${s.name || s.type} has no outgoing connector` });
   }), n;
 }
-function Kr(e, t, n) {
-  const r = /* @__PURE__ */ new Set(["id", "type", "name", "x", "y", "icon", "color", "label"]);
+function eo(e, t, n, r) {
+  const o = /* @__PURE__ */ new Set(["id", "type", "name", "x", "y", "icon", "color", "label"]), s = (i) => {
+    const a = {};
+    return Object.entries(i).forEach(([f, l]) => {
+      l !== void 0 && l !== "" && l !== null && (a[f] = l);
+    }), a;
+  };
   return {
     ruleType: "Rule-Obj-Flow",
     name: e,
-    shapes: t.map((o) => {
-      const s = { id: o.id, type: o.type, name: o.name, x: o.x, y: o.y };
-      return Object.keys(o).forEach((i) => {
-        !r.has(i) && o[i] !== void 0 && o[i] !== "" && (s[i] = o[i]);
-      }), s;
+    shapes: t.map((i) => {
+      const a = { id: i.id, type: i.type, name: i.name, x: i.x, y: i.y };
+      return Object.keys(i).forEach((f) => {
+        !o.has(f) && i[f] !== void 0 && i[f] !== "" && (a[f] = i[f]);
+      }), a;
     }),
-    connectors: n.map((o) => ({
-      id: o.id,
-      fromShapeId: o.fromShapeId,
-      toShapeId: o.toShapeId,
-      ...o.label ? { label: o.label } : {},
-      ...o.condition ? { condition: o.condition } : {},
-      ...o.isDefault ? { isDefault: !0 } : {}
-    }))
+    connectors: n.map((i) => s({
+      id: i.id,
+      fromShapeId: i.fromShapeId,
+      toShapeId: i.toShapeId,
+      label: i.label,
+      whenRule: i.whenRule,
+      condition: i.condition,
+      flowActionName: i.flowActionName,
+      likelihood: i.likelihood,
+      conditionType: i.conditionType,
+      isDefault: i.isDefault || void 0
+    })),
+    ...r != null && r.length ? { flowActions: r } : {}
   };
 }
-function Gr() {
-  const { id: e } = Qt(), t = wt(), n = e === "new", r = typeof URLSearchParams < "u" ? new URLSearchParams(typeof window < "u" ? window.location.search : "") : null, o = (r == null ? void 0 : r.get("processName")) || "", [s, i] = _(n ? o || "New Flow" : ""), [a, f] = _([]), [l, u] = _([]), [m, E] = _(null), [A, p] = _(1), [b, y] = _(!n), [v, D] = _(null), [C, P] = _(!1), [N, z] = _([]);
-  ye(() => {
-    const d = typeof window < "u" && window.__BPM_SHELL__;
-    return d == null || d.setBreadcrumb([
+function to() {
+  const { id: e } = nn(), t = vt(), n = e === "new", r = typeof URLSearchParams < "u" ? new URLSearchParams(typeof window < "u" ? window.location.search : "") : null, o = (r == null ? void 0 : r.get("processName")) || "", [s, i] = _(n ? o || "New Flow" : ""), [a, f] = _([]), [l, u] = _([]), [h, E] = _([]), [C, p] = _(null), [g, m] = _(1), [A, B] = _(!n), [N, I] = _(null), [L, j] = _(!1), [k, te] = _([]);
+  we(() => {
+    const w = typeof window < "u" && window.__BPM_SHELL__;
+    return w == null || w.setBreadcrumb([
       { label: "Studio", path: "/studio" },
       { label: "Flows", path: "/studio/flows" },
       { label: s || (n ? "New Flow" : e) }
-    ]), () => d == null ? void 0 : d.clearBreadcrumb();
-  }, [s, e, n]), ye(() => {
-    n || be.get(e).then((d) => {
-      var x;
-      const g = ((x = d.data) == null ? void 0 : x.content) || d.data;
-      i((g == null ? void 0 : g.name) || e), f((g == null ? void 0 : g.shapes) || []), u((g == null ? void 0 : g.connectors) || []);
-    }).catch((d) => D(d.message)).finally(() => y(!1));
-  }, [e, n]), ye(() => {
-    a.length > 0 ? z(Vr(a, l)) : z([]);
+    ]), () => w == null ? void 0 : w.clearBreadcrumb();
+  }, [s, e, n]), we(() => {
+    n || Se.get(e).then((w) => {
+      var T;
+      const R = ((T = w.data) == null ? void 0 : T.content) || w.data;
+      i((R == null ? void 0 : R.name) || e), f((R == null ? void 0 : R.shapes) || []), u((R == null ? void 0 : R.connectors) || []), E((R == null ? void 0 : R.flowActions) || []);
+    }).catch((w) => I(w.message)).finally(() => B(!1));
+  }, [e, n]), we(() => {
+    a.length > 0 ? te(Zr(a, l)) : te([]);
   }, [a, l]);
-  const B = ne((d) => f((g) => [...g, d]), []), Y = ne((d, g) => {
-    f((x) => x.map((T) => T.id === d ? { ...T, ...g } : T));
-  }, []), Q = ne((d) => f(d), []), ae = ne((d, g) => {
-    u((x) => x.map((T) => T.id === d ? { ...T, ...g } : T));
-  }, []), re = ne((d) => {
-    if (d != null && d.startsWith("conn_")) {
-      u((g) => g.filter((x) => x.id !== d)), m === d && E(null);
+  const ne = se((w) => f((R) => [...R, w]), []), ae = se((w, R) => {
+    f((T) => T.map((O) => O.id === w ? { ...O, ...R } : O));
+  }, []), de = se((w) => f(w), []), re = se((w, R) => {
+    u((T) => T.map((O) => O.id === w ? { ...O, ...R } : O));
+  }, []), J = se((w) => {
+    if (w != null && w.startsWith("conn_")) {
+      u((R) => R.filter((T) => T.id !== w)), C === w && p(null);
       return;
     }
-    f((g) => g.filter((x) => x.id !== d)), u((g) => g.filter((x) => x.fromShapeId !== d && x.toShapeId !== d)), m === d && E(null);
-  }, [m]), Z = ne((d) => u((g) => [...g, d]), []), V = async () => {
-    var g;
-    const d = Kr(s, a, l);
+    f((R) => R.filter((T) => T.id !== w)), u((R) => R.filter((T) => T.fromShapeId !== w && T.toShapeId !== w)), C === w && p(null);
+  }, [C]), Y = se((w) => u((R) => [...R, w]), []), fe = async () => {
+    var R;
+    const w = eo(s, a, l, h);
     try {
       if (n) {
-        const x = await be.create(d);
-        P(!0), setTimeout(() => P(!1), 2e3);
-        const T = (g = x.data) == null ? void 0 : g.id;
-        T && t(`/studio/flows/${T}`, { replace: !0 });
+        const T = await Se.create(w);
+        j(!0), setTimeout(() => j(!1), 2e3);
+        const O = (R = T.data) == null ? void 0 : R.id;
+        O && t(`/studio/flows/${O}`, { replace: !0 });
       } else
-        await be.update(e, d), P(!0), setTimeout(() => P(!1), 2e3);
-    } catch (x) {
-      D(x.message);
+        await Se.update(e, w), j(!0), setTimeout(() => j(!1), 2e3);
+    } catch (T) {
+      I(T.message);
     }
-  }, W = a.find((d) => d.id === m), le = l.find((d) => d.id === m), k = N.length;
-  return b ? /* @__PURE__ */ h("div", { style: U.loading, children: "Đang tải Flow..." }) : v && !a.length ? /* @__PURE__ */ w("div", { style: U.err, children: [
+  }, F = a.find((w) => w.id === C), b = l.find((w) => w.id === C), x = k.length;
+  return A ? /* @__PURE__ */ d("div", { style: M.loading, children: "Đang tải Flow..." }) : N && !a.length ? /* @__PURE__ */ y("div", { style: M.err, children: [
     "Lỗi: ",
-    v
-  ] }) : /* @__PURE__ */ w("div", { style: U.page, children: [
-    /* @__PURE__ */ w("div", { style: U.header, children: [
-      /* @__PURE__ */ w("div", { style: U.titleArea, children: [
-        /* @__PURE__ */ h("span", { style: { fontSize: "1.2rem" }, children: "🔀" }),
-        /* @__PURE__ */ w("div", { children: [
-          /* @__PURE__ */ h(
+    N
+  ] }) : /* @__PURE__ */ y("div", { style: M.page, children: [
+    /* @__PURE__ */ y("div", { style: M.header, children: [
+      /* @__PURE__ */ y("div", { style: M.titleArea, children: [
+        /* @__PURE__ */ d("span", { style: { fontSize: "1.2rem" }, children: "🔀" }),
+        /* @__PURE__ */ y("div", { children: [
+          /* @__PURE__ */ d(
             "input",
             {
-              style: { ...U.title, background: "transparent", border: "none", outline: "none", width: 200 },
+              style: { ...M.title, background: "transparent", border: "none", outline: "none", width: 200 },
               value: s,
-              onChange: (d) => i(d.target.value)
+              onChange: (w) => i(w.target.value)
             }
           ),
-          /* @__PURE__ */ w("div", { style: U.meta, children: [
+          /* @__PURE__ */ y("div", { style: M.meta, children: [
             a.length,
             " shapes · ",
             l.length,
             " connectors",
-            k > 0 && /* @__PURE__ */ w("span", { style: U.errCount, children: [
+            x > 0 && /* @__PURE__ */ y("span", { style: M.errCount, children: [
               " · ",
-              k,
+              x,
               " errors"
             ] })
           ] })
         ] }),
-        C && /* @__PURE__ */ h("span", { style: U.saved, children: "✓ Saved" })
+        L && /* @__PURE__ */ d("span", { style: M.saved, children: "✓ Saved" })
       ] }),
-      /* @__PURE__ */ w("div", { style: U.actions, children: [
-        /* @__PURE__ */ h("button", { style: { ...U.btn, ...U.backBtn }, onClick: () => t("/studio/flows"), children: "← Back" }),
-        /* @__PURE__ */ h("button", { style: { ...U.btn, ...U.saveBtn }, onClick: V, children: "💾 Save" })
+      /* @__PURE__ */ y("div", { style: M.actions, children: [
+        /* @__PURE__ */ d("button", { style: { ...M.btn, ...M.backBtn }, onClick: () => t("/studio/flows"), children: "← Back" }),
+        /* @__PURE__ */ d("button", { style: { ...M.btn, ...M.saveBtn }, onClick: fe, children: "💾 Save" })
       ] })
     ] }),
-    /* @__PURE__ */ w("div", { style: U.body, children: [
-      /* @__PURE__ */ h(Mr, {}),
-      /* @__PURE__ */ h(
-        Hr,
+    /* @__PURE__ */ y("div", { style: M.body, children: [
+      /* @__PURE__ */ d(Wr, {}),
+      /* @__PURE__ */ d(
+        Kr,
         {
           shapes: a,
           connectors: l,
-          validationErrors: N,
-          selectedId: m,
-          onSelectShape: E,
-          onUpdateShape: Y,
-          onUpdateShapes: Q,
-          onAddShape: B,
-          onAddConnector: Z,
-          onDeleteShape: re,
-          zoom: A,
-          onZoomChange: p
+          validationErrors: k,
+          selectedId: C,
+          onSelectShape: p,
+          onUpdateShape: ae,
+          onUpdateShapes: de,
+          onAddShape: ne,
+          onAddConnector: Y,
+          onDeleteShape: J,
+          zoom: g,
+          onZoomChange: m
         }
       ),
-      /* @__PURE__ */ h(
-        Jr,
+      /* @__PURE__ */ d(
+        Qr,
         {
-          shape: W,
-          connector: le,
-          validationErrors: N,
-          onUpdateShape: Y,
-          onUpdateConnector: ae,
-          onDeleteShape: re
+          shape: F,
+          connector: b,
+          shapes: a,
+          validationErrors: k,
+          flowActions: h,
+          onUpdateShape: ae,
+          onUpdateConnector: re,
+          onDeleteShape: J,
+          onUpdateFlowActions: E
         }
       )
     ] })
   ] });
 }
-const Xr = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const no = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: Gr
-}, Symbol.toStringTag, { value: "Module" })), bt = () => typeof window < "u" && window.__BPM_SHELL__, gt = { RUNNING: "#22c55e", COMPLETED: "#6366f1", FAILED: "#ef4444", SUSPENDED: "#f59e0b" }, ee = {
+  default: to
+}, Symbol.toStringTag, { value: "Module" })), Rt = () => typeof window < "u" && window.__BPM_SHELL__, Et = { RUNNING: "#22c55e", COMPLETED: "#6366f1", FAILED: "#ef4444", SUSPENDED: "#f59e0b" }, oe = {
   page: { padding: "2rem", minHeight: "100%" },
   title: { color: "var(--text-primary, #f1f5f9)", fontWeight: 800, fontSize: "1.5rem", margin: "0 0 1.5rem" },
   card: { background: "var(--bg-surface, #1e293b)", border: "1px solid var(--border-light, #334155)", borderRadius: "0.75rem", padding: "1rem 1.25rem", display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem" },
@@ -2730,50 +2883,50 @@ const Xr = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   muted: { color: "var(--text-muted, #64748b)" },
   err: { color: "var(--error, #f87171)" }
 };
-function Yr() {
+function ro() {
   const [e, t] = _([]), [n, r] = _(!0), [o, s] = _(null);
-  return ye(() => {
+  return we(() => {
     var i;
-    return (i = bt()) == null || i.setBreadcrumb([
+    return (i = Rt()) == null || i.setBreadcrumb([
       { label: "Studio", path: "/studio" },
       { label: "Flows", path: "/studio/flows" },
       { label: "Instances" }
-    ]), be.listInstances().then((a) => {
+    ]), Se.listInstances().then((a) => {
       var f;
       return t(((f = a.data) == null ? void 0 : f.content) || a.data || []);
     }).catch((a) => s(a.message)).finally(() => r(!1)), () => {
       var a;
-      return (a = bt()) == null ? void 0 : a.clearBreadcrumb();
+      return (a = Rt()) == null ? void 0 : a.clearBreadcrumb();
     };
-  }, []), /* @__PURE__ */ w("div", { style: ee.page, children: [
-    /* @__PURE__ */ h("h1", { style: ee.title, children: "🔄 Flow Instances" }),
-    n && /* @__PURE__ */ h("p", { style: ee.muted, children: "Đang tải..." }),
-    o && /* @__PURE__ */ w("p", { style: ee.err, children: [
+  }, []), /* @__PURE__ */ y("div", { style: oe.page, children: [
+    /* @__PURE__ */ d("h1", { style: oe.title, children: "🔄 Flow Instances" }),
+    n && /* @__PURE__ */ d("p", { style: oe.muted, children: "Đang tải..." }),
+    o && /* @__PURE__ */ y("p", { style: oe.err, children: [
       "Lỗi: ",
       o
     ] }),
-    /* @__PURE__ */ w("div", { children: [
-      e.map((i) => /* @__PURE__ */ w("div", { style: ee.card, children: [
-        /* @__PURE__ */ w("div", { children: [
-          /* @__PURE__ */ h("div", { style: ee.name, children: i.id }),
-          /* @__PURE__ */ w("div", { style: ee.meta, children: [
+    /* @__PURE__ */ y("div", { children: [
+      e.map((i) => /* @__PURE__ */ y("div", { style: oe.card, children: [
+        /* @__PURE__ */ y("div", { children: [
+          /* @__PURE__ */ d("div", { style: oe.name, children: i.id }),
+          /* @__PURE__ */ y("div", { style: oe.meta, children: [
             i.flowId || i.flowName,
             " · ",
             i.currentStep || "N/A"
           ] })
         ] }),
-        /* @__PURE__ */ h("span", { style: { padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.75rem", fontWeight: 700, background: `${gt[i.status] || "#64748b"}20`, color: gt[i.status] || "#64748b" }, children: i.status })
+        /* @__PURE__ */ d("span", { style: { padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.75rem", fontWeight: 700, background: `${Et[i.status] || "#64748b"}20`, color: Et[i.status] || "#64748b" }, children: i.status })
       ] }, i.id)),
-      !n && e.length === 0 && /* @__PURE__ */ h("p", { style: ee.muted, children: "Chưa có instance nào." })
+      !n && e.length === 0 && /* @__PURE__ */ d("p", { style: oe.muted, children: "Chưa có instance nào." })
     ] })
   ] });
 }
-const Qr = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const oo = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: Yr
+  default: ro
 }, Symbol.toStringTag, { value: "Module" }));
 export {
-  ro as default,
-  no as navItems,
-  nn as routes
+  co as default,
+  lo as navItems,
+  an as routes
 };
