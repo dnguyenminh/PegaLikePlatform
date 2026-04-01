@@ -234,6 +234,44 @@ function ShapeFields({ shape, onChange }) {
   // ── SubProcess ──
   if (t === 'SubProcess') return text('Sub-Flow Name', 'subFlowName', 'Flow name')
 
+  // ── Fork (Split Join) ──
+  if (t === 'Fork') return (
+    <Field label="Join Type" hint="AND = wait all branches, OR = wait first">
+      <Select value={shape.joinType} onChange={set('joinType')} options={[
+        { value: 'AND', label: 'AND (wait all)' },
+        { value: 'OR', label: 'OR (wait any)' },
+      ]} />
+    </Field>
+  )
+
+  // ── Split For Each ──
+  if (t === 'SplitForEach') return (
+    <>
+      {text('Iterator Property', 'iteratorPropertyPath', '.PageListProperty')}
+      {text('Sub-Flow', 'subFlowId', 'Flow to run for each item')}
+    </>
+  )
+
+  // ── Swimlane ──
+  if (t === 'Swimlane') return (
+    <>
+      {text('Swimlane Name', 'swimlaneName', 'Lane name')}
+      {text('Role / Team', 'roleName', 'Role or team responsible')}
+    </>
+  )
+
+  // ── Ticket ──
+  if (t === 'Ticket') return (
+    <Field label="Ticket Name" hint="Named checkpoint — flow can jump here">
+      <TextInput value={shape.ticketName} placeholder="e.g. ErrorHandler" onChange={set('ticketName')} />
+    </Field>
+  )
+
+  // ── Persist Case ──
+  if (t === 'PersistCase') return (
+    <div style={S.hint}>💾 Forces a save of case data at this point in the flow. No configuration needed.</div>
+  )
+
   // ── Send Email ──
   if (t === 'SendEmail') return (
     <>
@@ -359,6 +397,33 @@ function ConnectorFields({ connector, shapes, onChange }) {
   )
 }
 
+// ─── Processing Steps editor (for Flow Action pre/post processing) ───────────
+
+function ProcessingSteps({ label, steps, onChange }) {
+  const items = steps || []
+  const add = () => onChange([...items, { type: 'DATA_TRANSFORM', ruleName: '' }])
+  const update = (idx, field, val) => onChange(items.map((s, i) => i === idx ? { ...s, [field]: val } : s))
+  const remove = (idx) => onChange(items.filter((_, i) => i !== idx))
+
+  return (
+    <div style={{ marginTop: '0.25rem' }}>
+      <div style={{ ...S.label, color: '#94a3b8' }}>{label}</div>
+      {items.map((step, idx) => (
+        <div key={idx} style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.25rem', alignItems: 'center' }}>
+          <select style={{ ...S.select, width: '40%', padding: '0.25rem' }} value={step.type} onChange={(e) => update(idx, 'type', e.target.value)}>
+            <option value="DATA_TRANSFORM">Data Transform</option>
+            <option value="ACTIVITY">Activity</option>
+            <option value="AUTOMATION">Automation</option>
+          </select>
+          <input style={{ ...S.input, flex: 1, padding: '0.25rem' }} value={step.ruleName || ''} placeholder="Rule name" onChange={(e) => update(idx, 'ruleName', e.target.value)} />
+          <button style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', fontSize: '0.7rem', padding: '0.25rem' }} onClick={() => remove(idx)}>✕</button>
+        </div>
+      ))}
+      <button style={{ background: 'none', border: 'none', color: '#60a5fa', cursor: 'pointer', fontSize: '0.7rem', padding: '0.15rem 0' }} onClick={add}>+ Add step</button>
+    </div>
+  )
+}
+
 // ─── Flow Action inline editor (for managing flow actions on the flow) ───────
 
 function FlowActionsPanel({ flowActions, onUpdateFlowActions }) {
@@ -414,6 +479,8 @@ function FlowActionsPanel({ flowActions, onUpdateFlowActions }) {
           </Field>
           <Field label="Validate Rule"><TextInput value={action.validateRule} placeholder="Validate rule name" onChange={(v) => updateAction(idx, 'validateRule', v)} /></Field>
           <Field label="Confirm Message"><TextInput value={action.confirmMessage} placeholder="Are you sure?" onChange={(v) => updateAction(idx, 'confirmMessage', v)} /></Field>
+          <ProcessingSteps label="Pre-Processing" steps={action.preProcessing} onChange={(v) => updateAction(idx, 'preProcessing', v)} />
+          <ProcessingSteps label="Post-Processing" steps={action.postProcessing} onChange={(v) => updateAction(idx, 'postProcessing', v)} />
         </div>
       ))}
       <button style={{ ...S.deleteBtn, background: '#1e3a5f', borderColor: '#2563eb', color: '#60a5fa', marginTop: '0.5rem' }} onClick={addAction}>+ Add Flow Action</button>

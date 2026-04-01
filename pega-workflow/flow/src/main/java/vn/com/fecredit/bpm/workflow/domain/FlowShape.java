@@ -1,5 +1,6 @@
 package vn.com.fecredit.bpm.workflow.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
@@ -36,6 +37,7 @@ import java.util.Map;
         @JsonSubTypes.Type(value = FlowShape.NotifyShape.class, name = "NotifyShape"),
         @JsonSubTypes.Type(value = FlowShape.WaitShape.class, name = "WaitShape")
 })
+@JsonIgnoreProperties(ignoreUnknown = true)
 public sealed interface FlowShape
         permits FlowShape.StartShape,
                 FlowShape.EndShape,

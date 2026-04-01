@@ -249,6 +249,9 @@ export default function FlowCanvas({ shapes, connectors, validationErrors, selec
               {c.label && (
                 <text x={(x1 + x2) / 2 - minX} y={(y1 + y2) / 2 - minY - 8} fill="#94a3b8" fontSize="10" textAnchor="middle">{c.label}</text>
               )}
+              {!c.label && c.flowActionName && (
+                <text x={(x1 + x2) / 2 - minX} y={(y1 + y2) / 2 - minY - 8} fill="#60a5fa" fontSize="9" textAnchor="middle" fontStyle="italic">⚡{c.flowActionName}</text>
+              )}
             </svg>
           )
         })}

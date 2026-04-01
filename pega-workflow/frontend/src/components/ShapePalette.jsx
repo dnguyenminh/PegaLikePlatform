@@ -51,13 +51,19 @@ const CONVERSATION_SHAPES = [
   { type: 'CustomEvent',      icon: '⚡', color: '#0ea5e9', label: 'Custom Event' },
 ]
 
+const SYSTEM_SHAPES = [
+  { type: 'Ticket',       icon: '🎫', color: '#d97706', label: 'Ticket' },
+  { type: 'PersistCase',  icon: '💾', color: '#64748b', label: 'Persist Case' },
+]
+
 export const SHAPE_CATEGORIES = [
   { id: 'general',      label: 'General',       shapes: GENERAL_SHAPES },
   { id: 'automations',  label: 'Automations',   shapes: AUTOMATION_SHAPES },
   { id: 'conversation', label: 'Conversation',  shapes: CONVERSATION_SHAPES },
+  { id: 'system',       label: 'System',        shapes: SYSTEM_SHAPES },
 ]
 
-export const ALL_SHAPES = [...GENERAL_SHAPES, ...AUTOMATION_SHAPES, ...CONVERSATION_SHAPES]
+export const ALL_SHAPES = [...GENERAL_SHAPES, ...AUTOMATION_SHAPES, ...CONVERSATION_SHAPES, ...SYSTEM_SHAPES]
 export const SHAPE_TYPES = ALL_SHAPES
 
 const S = {

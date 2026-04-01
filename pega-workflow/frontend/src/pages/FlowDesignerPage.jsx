@@ -36,8 +36,9 @@ function validateFlow(shapes, connectors) {
   if (starts.length === 0) errors.push({ shapeId: null, message: 'Flow must have exactly 1 Start shape' })
   if (starts.length > 1) starts.forEach((s) => errors.push({ shapeId: s.id, message: 'Only 1 Start shape allowed' }))
   if (ends.length === 0) errors.push({ shapeId: null, message: 'Flow must have at least 1 End shape' })
+  const NON_CONNECTABLE = new Set(['Start', 'Annotation', 'Swimlane', 'PersistCase'])
   shapes.forEach((s) => {
-    if (s.type !== 'Start' && s.type !== 'Annotation' && !connectors.some((c) => c.toShapeId === s.id))
+    if (s.type !== 'Start' && s.type !== 'Annotation' && s.type !== 'Swimlane' && !connectors.some((c) => c.toShapeId === s.id))
       errors.push({ shapeId: s.id, message: `${s.name || s.type} has no incoming connector` })
     if (s.type !== 'End' && s.type !== 'Annotation' && s.type !== 'Swimlane' && !connectors.some((c) => c.fromShapeId === s.id))
       errors.push({ shapeId: s.id, message: `${s.name || s.type} has no outgoing connector` })
