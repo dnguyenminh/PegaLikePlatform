@@ -4438,3 +4438,58 @@ public record SecurityKekContent(String keyStoreName, String alias, String algor
 **VERDICT: APPROVED FOR IMPLEMENTATION — FINAL (Iteration 8, 0 gaps)**
 
 *Last updated: 26/03/2026 — Architecture Review Iteration 8 (Final) by Pega LSA + Java Architect Expert*
+
+
+---
+
+## Command Pattern & Rule Tracer (Iteration 9)
+
+### Command Pattern cho Cross-Rule Invocation
+
+Mọi cross-rule call đều đi qua `RuleCommand` → `RuleCommandExecutor`:
+
+```
+RuleCommand (sealed interface — 13 records)
+├── InvokeActivityCommand
+├── InvokeDataTransformCommand
+├── InvokeConnectorCommand (REST/SQL/Kafka/...)
+├── InvokeWhenRuleCommand
+├── InvokeDecisionTableCommand / InvokeDecisionTreeCommand
+├── InvokeDataPageCommand
+├── InvokeFlowCommand
+├── InvokeSLACommand
+├── InvokeCorrespondenceCommand
+├── InvokeMapValueCommand
+├── InvokeStrategyCommand
+└── InvokeValidationCommand
+
+RuleCommandExecutor.execute(command, context) → CommandResult (Success | Failure)
+  1. Auto-trace nếu RuleTracer session active
+  2. Pattern matching dispatch đến service tương ứng
+  3. Record CommandTrace entry
+```
+
+**Modules đã refactor:**
+- `ActivityExecutionService` — ConnectRest/CallActivity/ApplyDT → Commands
+- `DataTransformServiceImpl` — ApplyDataTransform → Commands
+- `FlowExecutionServiceImpl` — UtilityShape/NotifyShape/SubProcessShape → Commands
+- `SLAEscalationExecutor` — Notify/Escalate/Reroute/AutoResolve → Commands
+- `DeclarativeRuleServiceImpl` — Trigger fires Activity/DT → Commands
+
+### Pega-style Rule Tracer
+
+```
+POST /api/v1/tracer/sessions          — start session
+GET  /api/v1/tracer/sessions/{id}     — get trace entries
+GET  /api/v1/tracer/sessions          — list sessions
+DELETE /api/v1/tracer/sessions/{id}   — stop session
+```
+
+Mỗi trace entry ghi nhận:
+- `ruleType`, `ruleName`, `appliesTo` — rule nào được gọi
+- `callerRule`, `depth` — ai gọi, nesting level
+- `inputs`, `output` — dữ liệu vào/ra (configurable)
+- `resolutionChain` — inheritance path khi resolve
+- `durationMs`, `status` — thời gian và kết quả
+
+Zero overhead khi tracer không active (ThreadLocal check).

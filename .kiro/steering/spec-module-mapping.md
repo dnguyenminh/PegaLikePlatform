@@ -147,3 +147,13 @@ pega-security:auth       → pega-core, :access
 | Load full design.md | ~35,000 tokens |
 | Load targeted spec file | ~1,500-3,000 tokens |
 | **Savings** | **~90%** |
+
+
+## Command Pattern & Tracer Mapping
+
+| Component | Spec File | Module | Package |
+|-----------|-----------|--------|---------|
+| `RuleCommand` (13 records) | `command-pattern-design.md` | `pega-core` | `vn.com.fecredit.bpm.core.command` |
+| `RuleCommandExecutorImpl` | `command-pattern-design.md` | `pega-app` | `vn.com.fecredit.bpm.app.command` |
+| `RuleTracer` | `cross-cutting-platform.md` | `pega-core` | `vn.com.fecredit.bpm.core.tracer` |
+| `RuleTracerController` | `cross-cutting-platform.md` | `pega-core` | `vn.com.fecredit.bpm.core.tracer` |

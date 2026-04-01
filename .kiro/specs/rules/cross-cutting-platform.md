@@ -319,3 +319,37 @@ Strategy → DataPage (import candidates)
          → When Rule (filtering)
          → Adaptive Model (propensity)
 ```
+
+
+## Command Pattern & Rule Tracer
+
+### Cross-Rule Invocation via Command Pattern
+
+Mọi rule-to-rule call đi qua `RuleCommand` → `RuleCommandExecutor`:
+
+| Package | Class | Purpose |
+|---------|-------|---------|
+| `core.command` | `RuleCommand` | Sealed interface — 13 concrete command records |
+| `core.command` | `RuleCommandExecutor` | Interface — execute/executeAsync |
+| `core.command` | `CommandResult` | Sealed — Success/Failure |
+| `core.command` | `ExecutionContext` | Case data + trace context |
+| `core.command` | `CommandTrace` | Execution chain log |
+| `app.command` | `RuleCommandExecutorImpl` | Pattern matching dispatch to services |
+| `app.command` | `CommandTraceController` | REST API for trace data |
+
+### Rule Tracer (Pega-style Debug Tool)
+
+| Package | Class | Purpose |
+|---------|-------|---------|
+| `core.tracer` | `RuleTracer` | Session-based tracer with ThreadLocal |
+| `core.tracer` | `RuleTracerController` | REST API: start/stop/view sessions |
+| `core.tracer` | `RuleTracerConfig` | Spring bean registration |
+
+### Tracer API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/v1/tracer/sessions` | Start tracer session |
+| GET | `/api/v1/tracer/sessions/{id}` | Get trace entries |
+| GET | `/api/v1/tracer/sessions` | List recent sessions |
+| DELETE | `/api/v1/tracer/sessions/{id}` | Stop session |
