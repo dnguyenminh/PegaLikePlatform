@@ -28,12 +28,12 @@ const DecisionTableEditor = ({ payload, setPayload }) => {
     };
 
     return (
-        <div className="decision-table-container glass h-full flex flex-col">
+        <div className="decision-table-container glass h-full flex flex-col" data-testid="decision-table-designer-form">
             <header className="designer-toolbar flex items-center justify-between p-4 bg-slate-100 border-b">
                 <div className="tools flex gap-2">
-                    <button className="tool-btn bg-white border border-slate-300 px-3 py-1 rounded shadow-sm text-sm hover:bg-slate-50">+ Add Condition</button>
+                    <button className="tool-btn bg-white border border-slate-300 px-3 py-1 rounded shadow-sm text-sm hover:bg-slate-50" data-testid="add-condition-button">+ Add Condition</button>
                     <button className="tool-btn bg-white border border-slate-300 px-3 py-1 rounded shadow-sm text-sm hover:bg-slate-50">+ Add Result</button>
-                    <button className="tool-btn bg-white border border-slate-300 px-3 py-1 rounded shadow-sm text-sm hover:bg-slate-50" onClick={() => {
+                    <button className="tool-btn bg-white border border-slate-300 px-3 py-1 rounded shadow-sm text-sm hover:bg-slate-50" data-testid="add-row-button" onClick={() => {
                         const newRow = { 
                             id: `row${Date.now()}`, 
                             conditionValues: Array(conditions.length).fill(''), 
@@ -47,7 +47,7 @@ const DecisionTableEditor = ({ payload, setPayload }) => {
 
             <div className="table-workspace flex-1 overflow-auto p-6 bg-slate-50">
                 <div className="decision-grid-wrapper bg-white shadow-sm border border-slate-200 rounded-lg overflow-hidden inline-block min-w-full">
-                    <table className="decision-grid w-full text-left border-collapse">
+                    <table className="decision-grid w-full text-left border-collapse" data-testid="decision-table-grid">
                         <thead className="bg-slate-100 border-b border-slate-200">
                             <tr>
                                 <th rowSpan="2" className="p-3 border-r border-slate-200 text-center text-slate-500 font-semibold w-12">#</th>

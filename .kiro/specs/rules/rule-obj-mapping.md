@@ -95,3 +95,36 @@ public record ExcelColumnMapping(int columnIndex, String columnName, String mapT
 - Mapping editor: source ↔ target field mapping (drag-drop)
 - Parse config: delimiter, encoding, header row
 - Preview: sample input → parsed output
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+- _(leaf rule — transforms data format only)_
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Connector** | Request/response mapping (JSON, XML, CSV, Excel) |
+| **DataPage** | Post-load mapping |
+| **Activity** | Parse step (Parse-JSON, Parse-XML, Parse-Delimited) |
+
+### Mapping Types
+- Map-JSON / Parse-JSON: clipboard ↔ JSON
+- Map-XML / Parse-XML: clipboard ↔ XML (XPath)
+- Parse-Delimited: CSV with field mapping
+- Parse-Excel: spreadsheet with column mapping
+- Map-Structured: fixed-length record format
+
+### Error Handling
+- Parse error → MappingException, partial data may be written
+- Missing field → null value mapped
+- Type mismatch → conversion attempted, error logged
+
+### E2E Coverage
+- `features/cross-rule/integration-chain.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-mapping-cross-rule.feature`

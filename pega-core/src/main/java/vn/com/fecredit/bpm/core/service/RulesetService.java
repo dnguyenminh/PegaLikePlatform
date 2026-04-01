@@ -171,16 +171,28 @@ public class RulesetService {
      * Throws RulesetLockedException if not OPEN.
      */
     public void ensureWritable(String rulesetName, String rulesetVersion) {
-        if (rulesetName == null || rulesetVersion == null) {
+        if (rulesetName == null || rulesetName.isBlank()) {
             return; // Rules without ruleset assignment are always writable
         }
-        var rulesetOpt = rulesetRepository.findByNameAndVersion(rulesetName, rulesetVersion);
-        if (rulesetOpt.isEmpty()) {
-            return; // Ruleset not managed — allow write
-        }
-        var ruleset = rulesetOpt.get();
-        if (ruleset.getStatus() != RulesetStatus.OPEN) {
-            throw new RulesetLockedException(rulesetName, rulesetVersion, ruleset.getStatus());
+        if (rulesetVersion != null) {
+            var rulesetOpt = rulesetRepository.findByNameAndVersion(rulesetName, rulesetVersion);
+            if (rulesetOpt.isEmpty()) {
+                return; // Ruleset not managed — allow write
+            }
+            var ruleset = rulesetOpt.get();
+            if (ruleset.getStatus() != RulesetStatus.OPEN) {
+                throw new RulesetLockedException(rulesetName, rulesetVersion, ruleset.getStatus());
+            }
+        } else {
+            // No version specified — check latest version of this ruleset
+            var latestOpt = rulesetRepository.findFirstByNameOrderByVersionDesc(rulesetName);
+            if (latestOpt.isEmpty()) {
+                return; // Ruleset doesn't exist — allow write
+            }
+            var latest = latestOpt.get();
+            if (latest.getStatus() != RulesetStatus.OPEN) {
+                throw new RulesetLockedException(rulesetName, latest.getVersion(), latest.getStatus());
+            }
         }
     }
 

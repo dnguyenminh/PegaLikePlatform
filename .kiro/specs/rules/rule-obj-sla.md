@@ -347,3 +347,45 @@ public interface SLAService {
 
 ## Related Properties
 - Property 18: SLA Pause/Resume Elapsed Time
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Activity** | Escalation RunActivity action on goal/deadline exceeded |
+| **Correspondence** | Escalation NotifyAction — send email/SMS |
+| **Service Calendar** | Business hours calculation for BUSINESS_DAYS interval |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Flow** (AssignmentShape slaRef) | SLA attached to assignment |
+| **CaseType** | Case-level or Stage-level SLA |
+
+### Escalation Chain
+```
+Goal exceeded → urgency += goalIncrement, run onGoalExceeded actions
+Deadline exceeded → urgency += deadlineIncrement, run onDeadlineExceeded actions
+Passed deadline → repeats every interval, run onPassedDeadline actions (max N times)
+```
+
+### Pause/Resume
+- Case status Pending-* → SLA paused (elapsed_ms frozen)
+- Case resumes → SLA resumed (elapsed_ms continues from frozen point)
+
+### Error Handling
+- SLA rule not found → assignment continues without SLA (graceful degradation)
+- Escalation Activity fails → error logged, SLA continues tracking
+- Service Calendar not configured → fallback to 24/7
+
+### E2E Coverage
+- `features/cross-rule/flow-orchestration.feature`
+- `features/cross-rule/case-lifecycle-full.feature`
+- `features/cross-rule/integration-chain.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-sla-cross-rule.feature`

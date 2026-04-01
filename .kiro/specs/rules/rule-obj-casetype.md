@@ -603,3 +603,44 @@ CREATE TABLE case_instances (
 ## Related Properties
 - Property 23: Case Status Lifecycle Validity
 - Property 24: Audit Trail Immutability
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound (This Rule Calls)
+
+| Target Rule | Mechanism | Data Flow |
+|-------------|-----------|-----------|
+| **Flow** | Stage → Process → Flow | Each Process references a Flow rule. Flow started when case enters stage. |
+| **SLA** | Case-level or Stage-level SLA | SLA attached at creation. Tracks goal/deadline for entire case or per stage. |
+| **DataTransform** | Init data on case creation | DataTransform populates default values when case created. |
+| **Section/Harness** | Default view | CaseType references default Harness for Perform/Review/New views. |
+| **Validation Rule** | Stage entrance criteria | When Rule evaluated before entering stage. Blocks if false. |
+| **When Rule** | Stage skip condition | Evaluated to determine if stage should be skipped. |
+
+### Inbound (Called By)
+
+| Caller | When | Context |
+|--------|------|---------|
+| **Flow** (CreateCaseShape) | Child case creation | Parent flow spawns child case of this type. Data propagation configured. |
+| **Application** | Case type registry | Application defines which CaseTypes are available. |
+| **GenAI Blueprint** | Auto-generation | Blueprint generates CaseType from natural language description. |
+
+### Stage Lifecycle Integration
+```
+CREATE stage → runs once at case creation
+PRIMARY stages → sequential, auto/manual/conditional advance
+ALTERNATE stages → exception handling (rejection, escalation)
+RESOLUTION stages → terminal (Resolved-Completed, Resolved-Rejected)
+```
+
+### Error Handling
+- Stage entrance criteria fails → BpmValidationException, case stays in current stage
+- Flow not found for Process → case creation fails
+- Child case creation fails → parent flow shape FAIL
+
+### E2E Test Coverage
+- `features/cross-rule/case-lifecycle-full.feature` — 5 scenarios
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-casetype-cross-rule.feature`

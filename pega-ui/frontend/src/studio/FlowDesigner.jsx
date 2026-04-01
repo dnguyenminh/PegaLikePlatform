@@ -54,7 +54,7 @@ const FlowEditor = ({ payload, setPayload }) => {
     return (
         <div className="flex h-full bg-slate-50">
             {/* Toolbox */}
-            <aside className="w-64 bg-white border-r border-slate-200 p-4 shrink-0 shadow-sm flex flex-col gap-3 overflow-y-auto">
+            <aside data-testid="shape-palette" className="w-64 bg-white border-r border-slate-200 p-4 shrink-0 shadow-sm flex flex-col gap-3 overflow-y-auto">
                 <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Flow Shapes</h3>
                 
                 <button onClick={() => addNode('ASSIGNMENT')} className="flex items-center gap-3 p-3 border border-slate-200 hover:border-blue-400 hover:bg-blue-50 rounded bg-white shadow-sm text-sm font-medium text-slate-700 transition">
@@ -72,7 +72,7 @@ const FlowEditor = ({ payload, setPayload }) => {
             </aside>
 
             {/* Sequence Builder Canvas */}
-            <main className="flex-1 p-8 overflow-auto bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiNlMmU4ZjAiLz48L3N2Zz4=')]">
+            <main data-testid="flow-canvas" className="flex-1 p-8 overflow-auto bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiNlMmU4ZjAiLz48L3N2Zz4=')]">
                 <div className="max-w-2xl mx-auto flex flex-col items-center">
                     {nodes.map((node, index) => (
                         <React.Fragment key={node.id}>
@@ -175,13 +175,15 @@ const FlowEditor = ({ payload, setPayload }) => {
 
 const FlowDesigner = () => {
     return (
-        <RuleDesignerShell 
-            ruleType="Rule-Obj-Flow" 
-            defaultPayload={DEFAULT_PAYLOAD}
-            renderUI={(payload, setPayload) => (
-                <FlowEditor payload={payload} setPayload={setPayload} />
-            )}
-        />
+        <div data-testid="flow-designer-container" style={{ height: '100%' }}>
+            <RuleDesignerShell 
+                ruleType="Rule-Obj-Flow" 
+                defaultPayload={DEFAULT_PAYLOAD}
+                renderUI={(payload, setPayload) => (
+                    <FlowEditor payload={payload} setPayload={setPayload} />
+                )}
+            />
+        </div>
     );
 };
 

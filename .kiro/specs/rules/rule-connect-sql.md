@@ -86,3 +86,36 @@ Inherits `BaseConnectorContent` fields (endpointUrl = JDBC URL, auth, resilience
 - Result mapping (SQL columns → clipboard properties)
 - Max rows / fetch size config
 - Test panel: execute query, view results
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Mapping** | resultMapping — map ResultSet columns to clipboard properties |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Activity** (Connect-SQL step) | Execute parameterized SQL query |
+| **DataPage** (sourceType=CONNECTOR) | Load data from database with caching |
+| **Report Definition** | Query source for report execution |
+
+### Error Handling
+- SQL syntax error → ConnectorResponse with error, step FAIL
+- Connection timeout → retry per config
+- No results → empty PageList returned
+
+### Performance
+- HikariCP connection pooling (max 20 connections)
+- Parameterized queries prevent SQL injection
+- fetchSize limits memory for large result sets
+
+### E2E Coverage
+- `features/cross-rule/integration-chain.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-connect-sql-cross-rule.feature`

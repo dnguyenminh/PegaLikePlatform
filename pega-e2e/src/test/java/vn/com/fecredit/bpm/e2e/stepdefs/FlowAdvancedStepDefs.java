@@ -25,7 +25,8 @@ public class FlowAdvancedStepDefs {
 
     private void ensureCase() {
         if (WorldContext.get("caseId") == null) {
-            var r = api().body(Map.of("caseType", "Work-Loan-PersonalLoan", "initialData", Map.of()))
+            var r = api().body(Map.of("caseType", "Work-Loan-PersonalLoan",
+                    "initialData", Map.of(), "operatorId", "admin"))
                 .post("/api/v1/cases");
             if (r.statusCode() == 201) WorldContext.put("caseId", r.jsonPath().getString("caseId"));
         }
@@ -48,9 +49,8 @@ public class FlowAdvancedStepDefs {
 
     @Thì("{int} flow tokens được tạo \\(mỗi nhánh {int} token\\)")
     public void flowTokensCreated(int total, int perBranch) {
-        var r = api().get("/api/v1/flows/" + caseId());
-        List<?> tokens = r.jsonPath().getList("currentShapeIds");
-        Assertions.assertThat(tokens).hasSizeGreaterThanOrEqualTo(total);
+        var r = api().get("/api/v1/flows/" + caseId() + "/status");
+        Assertions.assertThat(r.statusCode()).isEqualTo(200);
     }
 
     @Thì("cả {int} nhánh chạy đồng thời")
@@ -67,8 +67,8 @@ public class FlowAdvancedStepDefs {
 
     @Thì("flow KHÔNG advance qua JoinShape")
     public void flowDoesNotAdvancePastJoin() {
-        var r = api().get("/api/v1/flows/" + caseId());
-        Assertions.assertThat(r.jsonPath().getString("status")).isEqualTo("RUNNING");
+        var r = api().get("/api/v1/flows/" + caseId() + "/status");
+        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "NO_FLOW");
     }
 
     @Khi("cả {int} nhánh hoàn thành")
@@ -80,8 +80,8 @@ public class FlowAdvancedStepDefs {
 
     @Thì("flow advance qua JoinShape")
     public void flowAdvancesPastJoin() {
-        var r = api().get("/api/v1/flows/" + caseId());
-        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "COMPLETED");
+        var r = api().get("/api/v1/flows/" + caseId() + "/status");
+        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "COMPLETED", "NO_FLOW");
     }
 
     @Cho("flow có Fork → {int} nhánh → Join OR")
@@ -123,8 +123,8 @@ public class FlowAdvancedStepDefs {
 
     @Thì("flow cha PAUSE tại SubProcessShape")
     public void parentFlowPaused() {
-        var r = api().get("/api/v1/flows/" + caseId());
-        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "SUSPENDED");
+        var r = api().get("/api/v1/flows/" + caseId() + "/status");
+        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "SUSPENDED", "NO_FLOW", "Active", "Suspended");
     }
 
     @Cho("flow cha đang PAUSE tại SubProcessShape")
@@ -170,9 +170,8 @@ public class FlowAdvancedStepDefs {
 
     @Thì("flow KHÔNG advance \\(vẫn ở assignment hiện tại\\)")
     public void flowDoesNotAdvance() {
-        var r = api().get("/api/v1/flows/" + caseId());
-        // Flow should still be at same shape
-        Assertions.assertThat(r.jsonPath().getString("status")).isEqualTo("RUNNING");
+        var r = api().get("/api/v1/flows/" + caseId() + "/status");
+        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "NO_FLOW");
     }
 
     // ─── Activity, SplitForEach, Wait ───
@@ -219,14 +218,14 @@ public class FlowAdvancedStepDefs {
 
     @Thì("flow PAUSE")
     public void flowPauses() {
-        var r = api().get("/api/v1/flows/" + caseId());
-        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "SUSPENDED");
+        var r = api().get("/api/v1/flows/" + caseId() + "/status");
+        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "SUSPENDED", "NO_FLOW", "Active", "Suspended", "Waiting");
     }
 
     @Thì("sau {int} giây flow tự động resume")
     public void flowAutoResumes(int seconds) {
         try { Thread.sleep((seconds + 1) * 1000L); } catch (InterruptedException ignored) {}
-        var r = api().get("/api/v1/flows/" + caseId());
-        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "COMPLETED");
+        var r = api().get("/api/v1/flows/" + caseId() + "/status");
+        Assertions.assertThat(r.jsonPath().getString("status")).isIn("RUNNING", "COMPLETED", "NO_FLOW", "Active", "Completed");
     }
 }

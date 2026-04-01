@@ -5,48 +5,94 @@ Tính năng: Full Loan Application Journey — End-to-End
   Tôi muốn xử lý hoàn chỉnh một đơn vay cá nhân
   Để verify toàn bộ cross-module integration
 
-  Tình huống: Loan application từ tạo đến giải ngân
-    # Stage 1: Thu Thập Thông Tin
-    Cho tôi đã đăng nhập là operator "caseWorker01"
-    Khi tôi tạo case mới với caseType "Work-Loan-PersonalLoan"
-    Thì case có status "New"
-    Và case có caseId format "C-" theo sau bởi số
+  Bối cảnh:
+    Cho hệ thống đã seed TestData với CaseType "Work-Loan-PersonalLoan"
 
-    Khi flow "CollectLoanInfo" được start tự động
-    Thì flow instance có status "RUNNING"
+  # ═══ CRITICAL PATH: Login → Worklist → Create → Fill → Submit → Decision → Approve → Resolve → Audit ═══
 
-    Khi tôi complete assignment "Nhập Hồ Sơ" với data:
+  Tình huống: Case Worker xử lý đơn vay từ tạo đến giải ngân thành công
+    # Step 1: Login & Worklist
+    Cho case worker "caseWorker01" đã đăng nhập vào hệ thống
+    Khi tôi gọi API tạo case mới loại "Work-Loan-PersonalLoan"
+    Thì response trả về status 201
+    Và case mới có caseId bắt đầu bằng "C-"
+    Và case mới có status "New"
+    Và case mới có currentStage "Thu Thập Thông Tin"
+
+    # Step 2: Worklist hiển thị case
+    Khi tôi gọi API lấy worklist
+    Thì worklist chứa ít nhất 1 assignment
+
+    # Step 3: Điền thông tin khách hàng
+    Khi tôi gọi API cập nhật case data với:
       | field        | value          |
       | CustomerName | Nguyen Van A   |
       | LoanAmount   | 500000000      |
       | LoanType     | PersonalLoan   |
-    Thì case advance đến stage "Thẩm Định"
-    Và case có status "Pending-Approval"
-    Và audit trail chứa event "case.stage.entered"
 
-    # Stage 2: Thẩm Định
-    Khi Decision Table "RiskAssessment" evaluate với creditScore=750
-    Thì kết quả risk level là "LOW"
+    # Step 4: Submit → advance stage
+    Khi tôi gọi API complete assignment hiện tại với action "Submit"
+    Thì case hiện tại có status chứa "Pending"
+    Và case hiện tại có currentStage "Thẩm Định"
+    Và audit trail của case chứa event "case.stage.entered"
 
-    Khi manager "manager01" complete assignment "Phê Duyệt" với action "Approve"
-    Thì case advance đến stage "Giải Ngân"
-    Và case có status "Open"
+    # Step 5: Decision Table đánh giá rủi ro
+    Khi tôi gọi API evaluate Decision Table "RiskAssessment" với creditScore 750
+    Thì kết quả evaluate là "LOW"
 
-    # Stage 3: Giải Ngân
-    Khi automation step "Xử Lý Giải Ngân" thực thi
-    Thì case được resolve với status "Resolved-Completed"
-    Và resolvedAt không null
-    Và notification email được gửi cho customer
+    # Step 6: Manager phê duyệt
+    Khi tôi gọi API complete assignment hiện tại với action "Approve"
+    Thì case hiện tại có currentStage "Giải Ngân"
 
-  Tình huống: Loan application bị từ chối → Alternate Stage
-    Cho tôi đã tạo case và advance đến stage "Thẩm Định"
-    Khi manager "manager01" complete assignment "Phê Duyệt" với action "Reject"
-    Thì case chuyển sang Alternate Stage "Từ Chối"
-    Và case có status "Resolved-Rejected"
+    # Step 7: Giải ngân & resolve
+    Khi tôi gọi API resolve case hiện tại với resolution "Completed"
+    Thì case hiện tại có status "Resolved-Completed"
+    Và case hiện tại có resolvedAt khác null
 
-  Tình huống: SLA escalation trong quá trình xử lý
-    Cho tôi đã tạo case với SLA goal 2 giờ
-    Và assignment đang mở quá 2 giờ
-    Khi SLA scheduler chạy
-    Thì urgency tăng
-    Và notification escalation được gửi cho manager
+    # Step 8: Audit trail đầy đủ
+    Khi tôi gọi API lấy audit trail của case hiện tại
+    Thì audit trail có ít nhất 4 entries
+
+  # ═══ ALTERNATE PATH: Từ chối ═══
+
+  Tình huống: Đơn vay bị từ chối chuyển sang Alternate Stage
+    Cho case worker "caseWorker01" đã đăng nhập vào hệ thống
+    Khi tôi gọi API tạo case mới loại "Work-Loan-PersonalLoan"
+    Và tôi gọi API complete assignment hiện tại với action "Submit"
+    Và tôi gọi API complete assignment hiện tại với action "Reject"
+    Thì case hiện tại có status chứa "Rejected"
+
+  # ═══ SLA ESCALATION TRONG QUÁ TRÌNH XỬ LÝ ═══
+
+  Tình huống: SLA escalation tăng urgency khi vượt goal
+    Cho case worker "caseWorker01" đã đăng nhập vào hệ thống
+    Khi tôi gọi API tạo case mới loại "Work-Loan-PersonalLoan"
+    Và tôi attach SLA "DefaultSLA" cho case hiện tại
+    Và tôi trigger SLA check-escalate
+    Thì case hiện tại có urgency lớn hơn hoặc bằng 10
+
+  # ═══ NOTIFICATION SAU RESOLVE ═══
+
+  Tình huống: Notification được gửi sau khi case resolved thành công
+    Cho case worker "caseWorker01" đã đăng nhập vào hệ thống
+    Khi tôi gọi API tạo case mới loại "Work-Loan-PersonalLoan"
+    Và tôi gọi API cập nhật case data với:
+      | field        | value          |
+      | CustomerName | Nguyen Van B   |
+      | LoanAmount   | 300000000      |
+    Và tôi gọi API complete assignment hiện tại với action "Submit"
+    Và tôi gọi API complete assignment hiện tại với action "Approve"
+    Và tôi gọi API resolve case hiện tại với resolution "Completed"
+    Thì case hiện tại có status "Resolved-Completed"
+    Khi tôi lấy notifications cho case hiện tại
+    Thì danh sách notifications không rỗng
+
+  # ═══ DX API TRONG JOURNEY ═══
+
+  Tình huống: DX API trả về view metadata đúng trong quá trình xử lý case
+    Cho case worker "caseWorker01" đã đăng nhập vào hệ thống
+    Khi tôi gọi API tạo case mới loại "Work-Loan-PersonalLoan"
+    Và tôi gọi GET /api/dx/view cho case hiện tại
+    Thì response chứa "metadata" với sections và fields
+    Và response chứa "data" map
+    Và response chứa "actions" list

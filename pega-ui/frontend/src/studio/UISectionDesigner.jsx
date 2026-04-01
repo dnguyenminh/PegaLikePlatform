@@ -33,7 +33,7 @@ const UISectionEditor = ({ payload, setPayload }) => {
     };
 
     return (
-        <div className="flex h-full bg-slate-100">
+        <div data-testid="section-designer-form" className="flex h-full bg-slate-100">
             {/* Toolbox Widget Area */}
             <aside className="w-64 bg-white border-r border-slate-200 flex flex-col items-center py-4 gap-3 shrink-0 overflow-y-auto shadow-sm">
                 <h3 className="w-full px-4 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Standard UI Components</h3>

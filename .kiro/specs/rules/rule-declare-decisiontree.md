@@ -308,3 +308,32 @@ public record TreeBranch(String id, String operator, Object value,
 - Leaf node: result display
 - Drag-drop restructure
 - Test panel with sample inputs
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+- _(leaf rule — evaluates clipboard properties only)_
+
+### Inbound
+| Caller | When | Context |
+|--------|------|---------|
+| **Flow** (DecisionShape) | Branch evaluation | Traverses tree nodes, returns leaf result. |
+| **Activity** | Evaluate step | Explicit evaluation with inputs. |
+
+### Tree Structure
+- BranchNode: property + operator + branches (recursive)
+- ResultNode: leaf with return value
+- Traversal: depth-first, first matching branch at each level
+
+### Error Handling
+- No branch matches → otherwise branch (if exists) → null
+- Property not found → branch condition false, skip
+
+### E2E Coverage
+- `features/cross-rule/decision-composition.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-decisiontree-cross-rule.feature`

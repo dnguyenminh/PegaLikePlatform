@@ -47,7 +47,7 @@ public class ClassHierarchyService {
      */
     @Transactional
     public ClassDefinition createClass(ClassDefinition definition) {
-        validate(definition);
+        validate(definition, false);
 
         JsonNode content = objectMapper.valueToTree(definition);
         var now = Instant.now();
@@ -66,6 +66,35 @@ public class ClassHierarchyService {
         ruleRepository.save(rule);
         log.info("Created class: {} (type={}, inheritsFrom={})",
                 definition.className(), definition.classType(), definition.inheritsFrom());
+        return definition;
+    }
+
+    /**
+     * Updates an existing class definition. Skips "already exists" check,
+     * validates inheritsFrom and detects circular inheritance.
+     */
+    @Transactional
+    public ClassDefinition updateClass(ClassDefinition definition) {
+        validate(definition, true);
+
+        Rule existingRule = findClassRule(definition.className());
+        JsonNode content = objectMapper.valueToTree(definition);
+        var now = Instant.now();
+        var updatedRule = Rule.builder()
+                .id(existingRule.getId())
+                .ruleType(RULE_TYPE)
+                .name(definition.className())
+                .appliesTo(definition.className())
+                .version(existingRule.getVersion())
+                .status(existingRule.getStatus())
+                .content(content)
+                .createdAt(existingRule.getCreatedAt())
+                .updatedAt(now)
+                .build();
+
+        ruleRepository.save(updatedRule);
+        log.info("Updated class: {} (inheritsFrom={})",
+                definition.className(), definition.inheritsFrom());
         return definition;
     }
 
@@ -128,7 +157,7 @@ public class ClassHierarchyService {
 
     // ─── Validation ──────────────────────────────────────────────────────────
 
-    private void validate(ClassDefinition definition) {
+    private void validate(ClassDefinition definition, boolean isUpdate) {
         List<String> errors = new ArrayList<>();
 
         if (definition.className() == null || definition.className().isBlank()) {
@@ -138,8 +167,8 @@ public class ClassHierarchyService {
             errors.add("classType must not be null");
         }
 
-        // Check className doesn't already exist
-        if (definition.className() != null && !definition.className().isBlank()) {
+        // Check className doesn't already exist (skip for updates)
+        if (!isUpdate && definition.className() != null && !definition.className().isBlank()) {
             Optional<Rule> existing = ruleRepository.findByRuleTypeAndNameAndAppliesTo(
                     RULE_TYPE, definition.className(), definition.className());
             if (existing.isPresent()) {
@@ -157,6 +186,11 @@ public class ClassHierarchyService {
             }
         }
 
+        // Detect circular inheritance via inheritsFrom chain
+        if (inheritsFrom != null && !inheritsFrom.isBlank() && !BASE_CLASS.equals(inheritsFrom)) {
+            detectCircularInheritsFrom(definition.className(), inheritsFrom, errors);
+        }
+
         // Detect circular inheritance via directedInheritance
         if (definition.directedInheritance() != null && !definition.directedInheritance().isBlank()) {
             detectCircularInheritance(definition.className(), definition.directedInheritance(), errors);
@@ -164,6 +198,24 @@ public class ClassHierarchyService {
 
         if (!errors.isEmpty()) {
             throw new RuleValidationException(errors);
+        }
+    }
+
+    private void detectCircularInheritsFrom(String className, String parent, List<String> errors) {
+        Set<String> visited = new HashSet<>();
+        visited.add(className);
+        String current = parent;
+
+        while (current != null && !current.isBlank() && !BASE_CLASS.equals(current)) {
+            if (!visited.add(current)) {
+                errors.add("Circular inheritance detected: '%s' → '%s' creates a cycle".formatted(className, current));
+                return;
+            }
+            Optional<Rule> parentRule = ruleRepository.findByRuleTypeAndNameAndAppliesTo(
+                    RULE_TYPE, current, current);
+            if (parentRule.isEmpty()) break;
+            ClassDefinition parentDef = deserialize(parentRule.get());
+            current = parentDef.inheritsFrom();
         }
     }
 

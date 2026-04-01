@@ -262,3 +262,60 @@ public interface QueueProcessor {
 
 ## Related Properties
 - Property 25: Tenant Data Isolation
+
+
+---
+
+## Cross-Rule Interaction Matrix
+
+This section documents how the 158 rule types interact with each other at runtime.
+
+### Interaction Categories
+
+| Category | Description | Test Coverage |
+|----------|-------------|---------------|
+| Activity Orchestration | Activity calls Activity, DataTransform, Connector, When Rule | `cross-rule/activity-calls-rules.feature` |
+| Data Virtualization | DataPage sourced from Connector, Activity, Report, DataTransform | `cross-rule/datapage-sources.feature` |
+| Flow Orchestration | Flow uses Decision, Activity, DataTransform, SubProcess, SLA | `cross-rule/flow-orchestration.feature` |
+| Declarative Chaining | Expression, Trigger, OnChange, Index, Constraint auto-fire | `cross-rule/declarative-triggers.feature` |
+| Decision Composition | DecisionTable, Tree, When, MapValue, Strategy compose | `cross-rule/decision-composition.feature` |
+| Case Lifecycle | Stage → Process → Flow → Decision → SLA → Notification | `cross-rule/case-lifecycle-full.feature` |
+| Integration Chain | Connector → Mapping → DataPage → Activity → Case | `cross-rule/integration-chain.feature` |
+| UI Data Binding | Section/Harness bind DataPage, When Rule, Validation | `cross-rule/ui-data-binding.feature` |
+
+### Key Interaction Patterns
+
+```
+CaseType → Flow → AssignmentShape → FlowAction → DataTransform (pre/post)
+                                                → Section (view)
+                                                → Validation Rule → When Rule
+                → DecisionShape → When Rule / DecisionTable
+                → UtilityShape → Activity → DataTransform
+                                          → Connector → Mapping
+                                          → Activity (nested)
+                                          → DataPage → Connector
+                → SubProcessShape → Flow (child)
+                → CreateCaseShape → CaseType (child case)
+                → SendEmailShape → Correspondence → DataTransform (variables)
+                → IntegratorShape → Connector → Auth Profile
+
+DataPage → Connector (REST/SQL/Kafka) → Mapping (parse response)
+         → Activity (custom load logic)
+         → Report Definition (query)
+         → DataTransform (post-load enrichment)
+
+Declare Expression → auto-compute when dependsOn properties change
+Declare Trigger → fire Activity/DataTransform on save/delete
+Declare OnChange → fire DataTransform/Activity on property change
+Declare Constraint → validate using When Rule on property change
+Declare Index → maintain search index on save
+
+SLA → escalation → Activity (RunActivity)
+                  → Correspondence (Notify)
+                  → Reassign (change routing)
+
+Strategy → DataPage (import candidates)
+         → DecisionTable (scoring)
+         → When Rule (filtering)
+         → Adaptive Model (propensity)
+```

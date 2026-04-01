@@ -395,3 +395,45 @@ boolean evaluateWhenRule(String ruleName, String className, Map<String, Object> 
 
 ## Related Properties
 - Property 6: When Rule Boolean Evaluation
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound (This Rule Calls)
+- _(none — When Rule is a leaf evaluation rule, it only reads clipboard properties)_
+
+### Inbound (Called By)
+
+| Caller | When | Context |
+|--------|------|---------|
+| **Flow** (DecisionShape) | Connector whenExpression | Evaluates to choose which branch to follow. |
+| **Activity** (Branch step) | Step whenCondition | Evaluates to decide whether to execute step or jump. |
+| **Section** (field visibility) | visibilityCondition | Evaluates to show/hide field dynamically. |
+| **Validation Rule** | Condition reference | Evaluates to determine if validation passes. |
+| **Declare Constraint** | Constraint condition | Evaluates to check if property value is valid. |
+| **FlowAction** (connector) | Connector condition | Evaluates to determine which flow path after action. |
+| **DataTransform** (conditional) | Action whenCondition | Evaluates to decide if DT action executes. |
+| **Navigation** | Navigation condition | Evaluates to determine if navigation link is visible. |
+| **DecisionTable** | Condition column | When Rule logic reused in DT condition evaluation. |
+
+### Expression Types
+- SIMPLE: property-operator-value conditions with AND/OR logic string
+- ADVANCED: SpEL expression for complex logic
+
+### Error Handling
+- When Rule not found → caller handles (usually treats as false)
+- Invalid expression → evaluates to false, warning logged
+- Missing property → condition evaluates to false
+
+### Performance
+- When Rules are lightweight (no DB calls, pure expression evaluation)
+- Cached by Rule Resolution (Caffeine L1 cache)
+- Circumstance-based: different When Rule per context
+
+### E2E Test Coverage
+- `features/cross-rule/decision-composition.feature` — When Rule in DT/Flow
+- `features/cross-rule/ui-data-binding.feature` — When Rule for field visibility
+- `features/cross-rule/declarative-triggers.feature` — When Rule in Constraint
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-when-cross-rule.feature`

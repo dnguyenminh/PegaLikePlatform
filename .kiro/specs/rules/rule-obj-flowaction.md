@@ -322,3 +322,37 @@ public record RefreshCondition(String property, String whenRule, String action) 
 - Connector button editor
 - Refresh condition builder
 - Harness reference picker
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism | Data Flow |
+|--------|-----------|-----------|
+| **DataTransform** | Pre/post processing list | Pre: runs before flow advance. Post: runs after. |
+| **Activity** | Pre/post processing list | Same as DT but for complex logic. |
+| **Section** | View reference (harnessId) | Defines which form displays for the assignment. |
+| **Validation Rule** | validateForm=true | Validates form data before allowing submit. |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Flow** (AssignmentShape) | flowActionId references this FlowAction. Defines user interaction. |
+
+### Action Types
+- CONNECTOR: advance flow via matching connector label
+- LOCAL: execute without advancing flow (Save Draft, Add Note)
+
+### Error Handling
+- Pre-processing fails → flow does NOT advance, error shown to user
+- Post-processing fails → flow already advanced, error logged
+- Validation fails → form not submitted, field errors displayed
+
+### E2E Coverage
+- `features/cross-rule/flow-orchestration.feature`
+- `features/cross-rule/ui-data-binding.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-flowaction-cross-rule.feature`

@@ -490,3 +490,43 @@ public record FieldDef(String id, String property, String label, String controlT
 
 ## Related Properties
 - Property 22: Semantic Form Engine Coverage
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **When Rule** | Field visibilityCondition/disableCondition — show/hide/enable fields dynamically |
+| **DataPage** | Dropdown dataSource — populate picklist options from D_xxx |
+| **Validation Rule** | Field validation on ON_CHANGE/ON_BLUR/ON_SUBMIT |
+| **Property** | Field propertyRef binding — read/write case data |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Harness** | Region content — Section placed in LEFT/CENTER/RIGHT region |
+| **FlowAction** | View reference — Section displayed for assignment |
+| **Section** | Nested include — Section embedded in another Section |
+
+### Layout Types
+- INLINE_GRID_SINGLE/DOUBLE/TRIPLE: column layouts
+- STACKED: vertical stack
+- REPEATING_GRID: PageList display with add/delete/reorder
+
+### Error Handling
+- When Rule not found → field always visible (safe default)
+- DataPage fails → Dropdown shows empty options
+- Property not found → field renders empty
+
+### Performance
+- Lazy rendering: hidden fields not rendered until visible
+- DataPage for Dropdown cached per scope
+
+### E2E Coverage
+- `features/cross-rule/ui-data-binding.feature` — 5 scenarios
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-html-section-cross-rule.feature`

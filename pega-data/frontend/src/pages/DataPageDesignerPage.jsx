@@ -39,15 +39,15 @@ export default function DataPageDesignerPage() {
     <div style={S.page}>
       <div style={S.header}>
         <h1 style={S.title}>📄 Data Page Designer</h1>
-        <button style={S.btn}>💾 Save</button>
+        <button style={S.btn} data-testid="save-button">💾 Save</button>
       </div>
 
-      <div style={S.form}>
+      <div style={S.form} data-testid="data-page-designer-form">
         <div style={S.section}>General</div>
         <div style={S.grid}>
           <div style={S.field}>
             <label style={S.label}>Page Name</label>
-            <input style={S.input} value={form.name} onChange={set('name')} aria-label="Page name" />
+            <input style={S.input} value={form.name} onChange={set('name')} aria-label="Page name" data-testid="data-page-name-input" />
           </div>
           <div style={S.field}>
             <label style={S.label}>Object Class</label>
@@ -55,13 +55,13 @@ export default function DataPageDesignerPage() {
           </div>
           <div style={S.field}>
             <label style={S.label}>Structure</label>
-            <select style={S.select} value={form.structure} onChange={set('structure')} aria-label="Structure">
+            <select style={S.select} value={form.structure} onChange={set('structure')} aria-label="Structure" data-testid="data-page-structure-select">
               {STRUCTURES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
           <div style={S.field}>
             <label style={S.label}>Scope</label>
-            <select style={S.select} value={form.scope} onChange={set('scope')} aria-label="Scope">
+            <select style={S.select} value={form.scope} onChange={set('scope')} aria-label="Scope" data-testid="data-page-scope-select">
               {SCOPES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
@@ -87,7 +87,7 @@ export default function DataPageDesignerPage() {
         <div style={S.grid}>
           <div style={S.field}>
             <label style={S.label}>Source Type</label>
-            <select style={S.select} value={form.dataSource} onChange={set('dataSource')} aria-label="Data source type">
+            <select style={S.select} value={form.dataSource} onChange={set('dataSource')} aria-label="Data source type" data-testid="data-source-select">
               {DATA_SOURCES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>

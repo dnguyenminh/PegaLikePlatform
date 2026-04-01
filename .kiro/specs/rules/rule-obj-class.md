@@ -662,3 +662,32 @@ Shadowing: stop at first class containing matching rule
 - Property 12: Rule Resolution Version Selection
 - Property 13: Directed Inheritance Fallback
 - Property 14: Ruleset Priority
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Property** | Field definitions — class owns its properties |
+| **Class** | Inheritance chain — inheritsFrom, directedInheritance |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Rule Resolution** | Class hierarchy traversal for Pattern/Directed Inheritance |
+| **All rule types** | appliesTo field references a class name |
+
+### Inheritance
+- Pattern: strip name segments right-to-left (Work-Loan-Personal → Work-Loan → Work → @baseclass)
+- Directed: explicit inheritsFrom pointer
+- Shadowing: rule at child class overrides parent
+
+### E2E Coverage
+- `features/core/class-hierarchy.feature`
+- `features/core/rule-resolution.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-class-cross-rule.feature`

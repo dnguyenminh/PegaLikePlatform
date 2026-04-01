@@ -7,7 +7,7 @@ Tính năng: Case Type Designer — Workflow Tab Interactions
 
   Bối cảnh:
     Cho tôi đã đăng nhập với tài khoản "admin" và mật khẩu "password123"
-    Và tôi đang ở trang Case Type Designer cho "PersonalLoan"
+    Và tôi đang ở "Case Type" Designer cho "PersonalLoan"
 
   Tình huống: Hiển thị pipeline stages dạng Kanban ngang
     Thì tôi thấy pipeline với các stages hiển thị dạng cột

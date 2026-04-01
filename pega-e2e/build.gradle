@@ -92,7 +92,7 @@ tasks.register('e2eUnitTest', Test) {
         'json:target/cucumber-reports/cucumber.json',
         'io.cucumber.core.plugin.SerenityReporterParallel',
     ].join(',')
-    systemProperty 'cucumber.features', 'src/test/resources/features'
+    systemProperty 'cucumber.features', project.findProperty('cucumberFeatures') ?: 'src/test/resources/features'
     systemProperty 'cucumber.glue',     'vn.com.fecredit.bpm.e2e'
 
     // aggregate report is optional — run separately with: ./gradlew :pega-e2e:aggregate

@@ -50,18 +50,60 @@ public class AssignmentServiceImpl implements AssignmentService {
 
     @Override
     public Assignment completeAssignment(UUID assignmentId) {
-        var assignment = assignmentRepo.findById(assignmentId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Assignment not found: " + assignmentId));
-
+        var assignment = findAssignment(assignmentId);
         if (assignment.getStatus() != AssignmentStatus.OPEN) {
             throw new IllegalStateException(
                     "Cannot complete assignment with status: " + assignment.getStatus());
         }
-
         assignment.setStatus(AssignmentStatus.COMPLETED);
         assignment.setCompletedAt(Instant.now());
         return assignmentRepo.save(assignment);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Assignment getAssignment(UUID assignmentId) {
+        return findAssignment(assignmentId);
+    }
+
+    @Override
+    public Assignment claimAssignment(UUID assignmentId, String operatorId) {
+        var assignment = findAssignment(assignmentId);
+        if (assignment.getAssignedTo() != null && !assignment.getAssignedTo().isBlank()
+                && !assignment.getAssignedTo().equals(operatorId)) {
+            throw new IllegalStateException(
+                    "Assignment already claimed by: " + assignment.getAssignedTo());
+        }
+        assignment.setAssignedTo(operatorId);
+        return assignmentRepo.save(assignment);
+    }
+
+    @Override
+    public Assignment releaseAssignment(UUID assignmentId) {
+        var assignment = findAssignment(assignmentId);
+        assignment.setAssignedTo(null);
+        return assignmentRepo.save(assignment);
+    }
+
+    @Override
+    public Assignment delegateAssignment(UUID assignmentId, String targetOperatorId) {
+        var assignment = findAssignment(assignmentId);
+        assignment.setAssignedTo(targetOperatorId);
+        return assignmentRepo.save(assignment);
+    }
+
+    @Override
+    public Assignment transferAssignment(UUID assignmentId, String targetWorkQueue) {
+        var assignment = findAssignment(assignmentId);
+        assignment.setWorkQueue(targetWorkQueue);
+        assignment.setAssignedTo(null);
+        return assignmentRepo.save(assignment);
+    }
+
+    private Assignment findAssignment(UUID assignmentId) {
+        return assignmentRepo.findById(assignmentId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Assignment not found: " + assignmentId));
     }
 
     @Override
@@ -74,5 +116,15 @@ public class AssignmentServiceImpl implements AssignmentService {
     @Transactional(readOnly = true)
     public List<Assignment> getWorkbasket(String workQueue) {
         return assignmentRepo.findByWorkQueueAndStatus(workQueue, AssignmentStatus.OPEN);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UUID getLatestAssignmentId() {
+        return assignmentRepo.findAll(
+                org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"))
+                .stream().findFirst()
+                .map(Assignment::getId)
+                .orElseThrow(() -> new IllegalArgumentException("No assignments found"));
     }
 }

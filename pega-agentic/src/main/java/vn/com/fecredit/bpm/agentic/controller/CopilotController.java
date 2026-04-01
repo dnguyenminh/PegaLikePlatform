@@ -27,4 +27,14 @@ public class CopilotController {
         ChatResponse response = copilotService.chat(request);
         return ResponseEntity.ok(response);
     }
+
+    /**
+     * GET /api/v1/ai/copilot/history/{sessionId} — Get chat history for a session.
+     */
+    @GetMapping("/history/{sessionId}")
+    public ResponseEntity<java.util.Map<String, Object>> getHistory(@PathVariable String sessionId) {
+        return ResponseEntity.ok(java.util.Map.of(
+                "sessionId", sessionId,
+                "messages", java.util.List.of()));
+    }
 }

@@ -315,3 +315,35 @@ public record DXViewResponse(DXMetadata metadata, Map<String, Object> data, List
 - Property 19: Portal URL Namespace Enforcement
 - Property 20: UI Manifest Portal Filtering
 - Property 30: DX API Metadata-Data Consistency
+
+
+---
+
+## Cross-Rule Interactions
+
+### Theme
+- Applied globally to Shell SPA and all module UIs
+- Color tokens, typography, spacing, border-radius
+
+### Control
+- Custom UI controls registered in control registry
+- Referenced by Section field controlType
+
+### Navigation
+#### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **When Rule** | Navigation condition — show/hide nav link |
+| **CaseType** | Navigation target — open case/harness |
+
+#### Inbound
+| Caller | When |
+|--------|------|
+| **Shell SPA** | Sidebar navigation routing |
+| **Harness** | Action button navigation |
+
+### E2E Coverage
+- `features/shell/navigation.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-ui-theme-control-nav-cross-rule.feature`

@@ -26,5 +26,5 @@ This skill provides the architectural foundation and implementation rules for bu
    - **Rule Resolution**: All modules must delegate rule lookup to `RuleResolutionService` in `pega-core` for Pega-compliant inheritance and versioning.
 
 ## Knowledge References
-- [High-Level Modules](file:///c:/projects/kotlin/PegaLikePlatform/.agents/knowledge/modules.md)
-- [Technical Architecture](file:///c:/projects/kotlin/PegaLikePlatform/.agents/knowledge/architecture.md)
+- [High-Level Modules](.agents/knowledge/modules.md)
+- [Technical Architecture](.agents/knowledge/architecture.md)

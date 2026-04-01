@@ -25,11 +25,11 @@ export default function SettingsTab({ settings, caseType, onChange, onCaseTypeCh
       {/* General */}
       <Section title="General" icon="🏷">
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-          <Field label="Case Type Name" value={caseType.name} onChange={(v) => onCaseTypeChange({ name: v })} />
+          <Field label="Case Type Name" testId="case-type-name-input" value={caseType.name} onChange={(v) => onCaseTypeChange({ name: v })} />
           <Field label="Display Label" value={caseType.label} onChange={(v) => onCaseTypeChange({ label: v })} />
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', marginTop: '1rem' }}>
-          <Field label="Case Prefix" value={general.casePrefix} onChange={(v) => updateGeneral('casePrefix', v)} />
+          <Field label="Case Prefix" testId="case-id-prefix-input" value={general.casePrefix} onChange={(v) => updateGeneral('casePrefix', v)} />
           <Field label="Category" value={general.category} onChange={(v) => updateGeneral('category', v)} />
           <Field label="Starting Process" value={general.startingProcess} onChange={(v) => updateGeneral('startingProcess', v)} />
         </div>
@@ -69,11 +69,12 @@ function Section({ title, icon, children }) {
   )
 }
 
-function Field({ label, value, onChange, placeholder }) {
+function Field({ label, value, onChange, placeholder, testId }) {
   return (
     <div>
       <label style={{ color: '#94a3b8', fontSize: '0.75rem', display: 'block', marginBottom: '0.3rem', fontWeight: 600 }}>{label}</label>
       <input
+        data-testid={testId}
         value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
         style={{ width: '100%', padding: '0.5rem 0.65rem', boxSizing: 'border-box', background: '#0f172a', border: '1px solid #334155', borderRadius: '0.375rem', color: '#f1f5f9', fontSize: '0.85rem', outline: 'none' }}
       />

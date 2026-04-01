@@ -15,11 +15,11 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * JWT Authentication Filter — extract và validate Bearer token từ Authorization header.
- * Chạy một lần mỗi request (OncePerRequestFilter).
+ * JWT Authentication Filter — extract and validate Bearer token from Authorization header.
  */
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -42,35 +42,35 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             try {
                 Claims claims = jwtTokenProvider.validateToken(token);
 
-                // Chỉ chấp nhận access token (không phải refresh token)
+                // Reject refresh tokens used as access tokens
                 if ("refresh".equals(claims.get("type"))) {
-                    log.warn("Refresh token dùng như access token bị từ chối: {}", request.getRequestURI());
+                    log.warn("Refresh token used as access token rejected: {}", request.getRequestURI());
                     filterChain.doFilter(request, response);
                     return;
                 }
 
                 String operatorId = claims.getSubject();
                 @SuppressWarnings("unchecked")
-                List<String> roles = (List<String>) claims.getOrDefault("roles", List.of());
+                List<String> roles = claims.get("roles") instanceof List<?> r ? (List<String>) r : List.of();
                 String tenantId = (String) claims.getOrDefault("tenantId", "default");
-                String portalAuthority = (String) claims.getOrDefault("portalAuthority", "PORTAL_OPERATOR");
 
-                List<SimpleGrantedAuthority> authorities = new java.util.ArrayList<>();
-                // Add role-based authorities
+                // Derive portal authority from defaultPortal claim (set by JwtService)
+                String defaultPortal = (String) claims.getOrDefault("defaultPortal", "OPERATOR");
+                String portalAuthority = "STUDIO".equalsIgnoreCase(defaultPortal)
+                        ? "PORTAL_STUDIO" : "PORTAL_OPERATOR";
+
+                List<SimpleGrantedAuthority> authorities = new ArrayList<>();
                 roles.stream()
                         .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
                         .forEach(authorities::add);
-                // Add portal authority (PORTAL_STUDIO or PORTAL_OPERATOR)
                 authorities.add(new SimpleGrantedAuthority(portalAuthority));
 
                 var authentication = new UsernamePasswordAuthenticationToken(
                         operatorId, null, authorities);
-
-                // Lưu tenantId vào details để TenantContext có thể đọc
                 authentication.setDetails(tenantId);
 
                 SecurityContextHolder.getContext().setAuthentication(authentication);
-                log.debug("JWT authenticated: operator={}, tenant={}", operatorId, tenantId);
+                log.debug("JWT authenticated: operator={}, tenant={}, portal={}", operatorId, tenantId, portalAuthority);
 
             } catch (JwtException e) {
                 log.warn("JWT validation failed for {}: {}", request.getRequestURI(), e.getMessage());
@@ -81,9 +81,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-    /**
-     * Extract Bearer token từ Authorization header.
-     */
     private String extractToken(HttpServletRequest request) {
         String header = request.getHeader("Authorization");
         if (StringUtils.hasText(header) && header.startsWith(BEARER_PREFIX)) {

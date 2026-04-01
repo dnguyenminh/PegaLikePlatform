@@ -62,3 +62,34 @@ Inherits `BaseConnectorContent` fields (endpointUrl = bootstrap servers).
 - Consumer group config
 - Offset reset policy (EARLIEST, LATEST)
 - Test panel: produce/consume test messages
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+- _(Kafka connector publishes messages, no outbound rule calls)_
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Activity** (Connect-Kafka step) | Publish message to topic |
+| **Declare Trigger** | Event publish on case save/delete |
+| **Outbox** (Transactional Outbox) | Reliable event delivery |
+
+### Error Handling
+- Broker unavailable → retry with backoff, then DLQ
+- Serialization error → message rejected, error logged
+- Topic not found → connector FAIL
+
+### Performance
+- Async publish (fire-and-forget or ack-wait)
+- Batch publishing for high throughput
+- Key-based partitioning for ordering
+
+### E2E Coverage
+- `features/cross-rule/integration-chain.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-connect-kafka-cross-rule.feature`

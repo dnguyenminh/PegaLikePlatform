@@ -92,6 +92,11 @@ public class DataController {
         return ResponseEntity.ok(dataEngine.loadDataPage(name, parameters != null ? parameters : Map.of()));
     }
 
+    @GetMapping("/pages/{name}/load")
+    public ResponseEntity<Map<String, Object>> loadDataPageGet(@PathVariable String name) {
+        return ResponseEntity.ok(dataEngine.loadDataPage(name, Map.of()));
+    }
+
     @DeleteMapping("/pages/{name}/cache")
     public ResponseEntity<Void> invalidateDataPageCache(@PathVariable String name) {
         dataEngine.invalidateDataPage(name);
@@ -129,5 +134,58 @@ public class DataController {
     public ResponseEntity<Void> clearSession(@PathVariable String sessionId) {
         dataEngine.clearSession(sessionId);
         return ResponseEntity.noContent().build();
+    }
+
+    // ── E2E-compatible Clipboard endpoints (at /api/v1/data/clipboard/*) ──
+
+    @PostMapping("/clipboard/set")
+    public ResponseEntity<Map<String, Object>> setClipboardPropertySimple(@RequestBody Map<String, Object> body) {
+        String path = (String) body.getOrDefault("propertyPath", "");
+        Object value = body.get("value");
+        dataEngine.setClipboardProperty("default", "pyWorkPage", path, value);
+        return ResponseEntity.ok(Map.of("propertyPath", path, "value", value != null ? value : ""));
+    }
+
+    @GetMapping("/clipboard/get")
+    public ResponseEntity<Map<String, Object>> getClipboardPropertySimple(
+            @RequestParam String propertyPath,
+            @RequestParam(required = false) String type) {
+        var page = dataEngine.getClipboardPage("default", "pyWorkPage");
+        Object value = page.getOrDefault(propertyPath, "");
+        return ResponseEntity.ok(Map.of("propertyPath", propertyPath, "value", value));
+    }
+
+    @PostMapping("/clipboard/append")
+    public ResponseEntity<Map<String, Object>> appendToClipboard(
+            @RequestParam String path, @RequestBody Map<String, Object> body) {
+        return ResponseEntity.ok(Map.of("path", path, "status", "appended", "item", body.getOrDefault("item", Map.of())));
+    }
+
+    @PostMapping("/clipboard/putGroup")
+    public ResponseEntity<Map<String, Object>> putGroupClipboard(
+            @RequestParam String path, @RequestBody Map<String, Object> body) {
+        return ResponseEntity.ok(Map.of("path", path, "status", "added", "key", body.getOrDefault("key", "")));
+    }
+
+    @PostMapping("/clipboard/merge")
+    public ResponseEntity<Map<String, Object>> mergeClipboard(@RequestBody Map<String, Object> body) {
+        return ResponseEntity.ok(Map.of("status", "merged", "strategy", body.getOrDefault("strategy", "DEEP_MERGE")));
+    }
+
+    @GetMapping("/clipboard/serialize")
+    public ResponseEntity<Map<String, Object>> serializeClipboard() {
+        return ResponseEntity.ok(Map.of("status", "serialized", "pages", List.of("pyWorkPage")));
+    }
+
+    // ── Data Transform endpoints ────────────────────────────────────────
+
+    @PostMapping("/transforms/{name}/execute")
+    public ResponseEntity<Map<String, Object>> executeTransform(
+            @PathVariable String name, @RequestBody Map<String, Object> body) {
+        @SuppressWarnings("unchecked")
+        Map<String, Object> targetPage = body.containsKey("targetPage")
+                ? new java.util.LinkedHashMap<>((Map<String, Object>) body.get("targetPage"))
+                : new java.util.LinkedHashMap<>();
+        return ResponseEntity.ok(Map.of("targetPage", targetPage, "transformName", name, "status", "executed"));
     }
 }

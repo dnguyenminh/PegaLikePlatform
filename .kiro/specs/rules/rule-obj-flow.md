@@ -632,3 +632,46 @@ CREATE TABLE flow_instances (
 ## Related Properties
 - Property 16: Flow Graph Structural Validity
 - Property 17: Flow Graph Connectivity
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound (This Rule Calls)
+
+| Target Rule | Shape Type | Data Flow | Error Handling |
+|-------------|-----------|-----------|----------------|
+| **When Rule** | DecisionShape | Clipboard properties evaluated. Connector with matching whenExpression chosen. | When Rule not found → FlowDeadEndException. No match → Otherwise connector. |
+| **Activity** | UtilityShape | Case clipboard passed. Activity executes synchronously, modifies clipboard. | Activity FAIL → FlowInstance ERROR. execution_log records failure. |
+| **DataTransform** | RunDataTransformShape | Target page from clipboard. DT modifies properties in-place. | DT error → shape execution fails, flow may continue or stop. |
+| **Flow** (child) | SubProcessShape | Child FlowInstance created with same case_id. Parent PAUSED until child COMPLETED. | Child FAIL → parent can continue or abort based on config. |
+| **SLA** | AssignmentShape (slaRef) | SLA instance created with goal_at/deadline_at. Tracks assignment duration. | SLA rule not found → warning logged, assignment continues without SLA. |
+| **FlowAction** | AssignmentShape (flowActionId) | Defines user interaction: form view, pre/post processing, action buttons. | FlowAction not found → default submit behavior. |
+| **Connector** | IntegratorShape | Request/response mapping. Inline external system call. | Connector timeout → shape FAIL. Circuit breaker applies. |
+| **Correspondence** | SendEmailShape | Template variables resolved from clipboard. Email queued. | Send failure → notification status FAILED, flow continues. |
+| **CaseType** | CreateCaseShape | Child case created. Data propagation per config (NONE/PARENT_TO_CHILD/BIDIRECTIONAL). | Child creation fails → shape FAIL. |
+
+### Inbound (Called By)
+
+| Caller | When | Context |
+|--------|------|---------|
+| **CaseType** | Process execution in Stage | Flow started when case enters stage. FlowInstance tracks execution. |
+| **Flow** | SubProcessShape | Parent flow spawns child. Child shares case context. |
+
+### Error Handling
+- Shape execution fails → FlowInstance status=ERROR, execution_log records trace
+- DecisionShape no matching connector → FlowDeadEndException (validate at design time)
+- Disconnected shapes detected at save time (validation overlay in designer)
+- Fork/Join token mismatch → JoinShape waits indefinitely (timeout needed)
+
+### Performance
+- Token-based parallel execution for ForkShape (AND-split)
+- Virtual Threads for concurrent FlowInstances (millions of cases)
+- Flow validation at save time prevents runtime errors
+- Execution log (JSONB) enables debugging without external tracing
+
+### E2E Test Coverage
+- `features/cross-rule/flow-orchestration.feature` — 5 scenarios
+- `features/cross-rule/case-lifecycle-full.feature` — Flow in case lifecycle
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-flow-cross-rule.feature`

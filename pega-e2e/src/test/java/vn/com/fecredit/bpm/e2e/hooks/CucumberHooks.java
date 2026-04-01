@@ -17,7 +17,8 @@ import java.time.Duration;
 
 /**
  * Cucumber hooks for WebDriver lifecycle management.
- * Creates a headless Chrome instance before each scenario and tears it down after.
+ * Only creates Chrome for @ui/@designer/@operator scenarios.
+ * API-only scenarios skip browser setup entirely.
  */
 public class CucumberHooks {
 
@@ -25,10 +26,20 @@ public class CucumberHooks {
 
     @Before(order = 1)
     public void setUpDriver(Scenario scenario) {
+        boolean needsBrowser = scenario.getSourceTagNames().stream()
+                .anyMatch(t -> t.equals("@ui") || t.equals("@designer") || t.equals("@operator"));
+
+        if (!needsBrowser) {
+            log.debug("Skipping WebDriver for API scenario: {}", scenario.getName());
+            return;
+        }
+
         WebDriverManager.chromedriver().setup();
 
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless=new");
+        if (!"false".equals(System.getProperty("webdriver.headless", "true"))) {
+            options.addArguments("--headless=new");
+        }
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--window-size=1280,800");
@@ -43,18 +54,17 @@ public class CucumberHooks {
     @After(order = 1)
     public void tearDownDriver(Scenario scenario) {
         WebDriver driver = WorldContext.getDriver();
-        if (driver == null) return;
-
-        if (scenario.isFailed()) {
+        if (driver != null) {
+            if (scenario.isFailed()) {
+                try {
+                    byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+                    scenario.attach(screenshot, "image/png", "Screenshot on failure");
+                } catch (Exception ignored) {}
+            }
             try {
-                byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-                scenario.attach(screenshot, "image/png", "Screenshot on failure");
+                driver.quit();
             } catch (Exception ignored) {}
         }
-
-        try {
-            driver.quit();
-        } catch (Exception ignored) {}
         WorldContext.clear();
         vn.com.fecredit.bpm.e2e.context.ApiHelper.clearToken();
     }

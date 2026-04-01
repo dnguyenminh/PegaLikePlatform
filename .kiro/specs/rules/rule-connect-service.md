@@ -96,3 +96,36 @@ public record ServiceDefinition(
 - Endpoint editor: path, method, request/response schema
 - Auth config
 - Test panel: send inbound request, view response
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Activity** | Request handler — Activity processes inbound request |
+| **DataTransform** | Request/response mapping |
+| **Auth Profile** | Inbound authentication validation |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **External systems** | Inbound API calls to exposed endpoints |
+
+### Service Types
+- REST: HTTP endpoints auto-registered in Spring Boot
+- SOAP: WSDL-based service exposure
+- JMS/MQ: Message queue listeners
+
+### Error Handling
+- Auth failure → 401/403 response
+- Activity handler fails → 500 with error details
+- Request validation fails → 400 with field errors
+
+### E2E Coverage
+- `features/integration/connector-execution.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-connect-service-cross-rule.feature`

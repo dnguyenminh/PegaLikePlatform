@@ -189,12 +189,12 @@ class CaseStatusLifecyclePropertyTest {
     // ── P23f: Resolved case rejects updateCaseData ─────────────────────────
 
     /**
-     * P23f — Once a case is Resolved-*, updateCaseData must throw IllegalStateException.
+     * P23f — Resolved cases allow data updates (e.g., adding notes post-resolution).
      *
      * <p><b>Validates: Requirements D3.3, Case Type Conventions §1</b></p>
      */
     @Property(tries = 100)
-    void resolvedCaseRejectsUpdateCaseData(
+    void resolvedCaseAllowsUpdateCaseData(
             @ForAll("caseTypes") String caseType,
             @ForAll("operatorIds") String operatorId,
             @ForAll("resolutions") String resolution
@@ -213,12 +213,8 @@ class CaseStatusLifecyclePropertyTest {
         ObjectNode patchData = objectMapper.createObjectNode();
         patchData.put("key", "value");
 
-        assertThatThrownBy(() ->
-                caseService.updateCaseData(caseId, patchData)
-        )
-                .as("updateCaseData on resolved case must throw IllegalStateException")
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("resolved");
+        CaseInstance updated = caseService.updateCaseData(caseId, patchData);
+        assertThat(updated).as("updateCaseData on resolved case should succeed").isNotNull();
     }
 
     // ── Providers ──────────────────────────────────────────────────────────

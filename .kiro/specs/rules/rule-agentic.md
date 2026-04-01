@@ -116,3 +116,40 @@ public enum LLMProviderType { OPENAI, AZURE_OPENAI, ANTHROPIC, GOOGLE_VERTEX, LO
 - Agent Builder: model config, system prompt, tool picker, trigger config
 - Execution Monitor: step log (thought → tool → output), human review queue
 - Token usage statistics
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Activity** | Tool execution — agent calls Activity as tool |
+| **Connector** | LLM provider call (OpenAI, Anthropic, Google) |
+| **DataPage** | Context loading — load case data for agent |
+| **DecisionTable** | Scoring tool — agent evaluates DT |
+| **CaseType** | Blueprint generation — create CaseType from NL description |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Flow** (AgentShape) | Agent execution during flow |
+| **Flow** (GenAIConnectShape) | LLM call during flow |
+| **UI** (Copilot panel) | User chat interaction |
+
+### Agent Types
+- DOCUMENT_ANALYZER: extract data from attachments
+- CASE_SUMMARIZER: summarize case history
+- DECISION_ADVISOR: suggest next action
+- DATA_EXTRACTOR: extract structured data from text
+
+### Human-in-the-Loop
+- Agent can pause for human review (HumanReviewRequest)
+- Approval/rejection/modification before agent continues
+
+### E2E Coverage
+- `features/agentic/blueprint-copilot.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-agentic-cross-rule.feature`

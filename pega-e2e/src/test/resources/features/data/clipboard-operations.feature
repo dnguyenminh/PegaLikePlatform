@@ -28,7 +28,7 @@ Tính năng: Clipboard Operations
 
   Tình huống: Type-safe getters
     Cho property ".LoanAmount" có giá trị "500000000"
-    Khi tôi gọi getDecimal(".LoanAmount")
+    Khi tôi gọi "getDecimal" với property ".LoanAmount"
     Thì kết quả là BigDecimal 500000000
 
   Tình huống: Circular reference detection

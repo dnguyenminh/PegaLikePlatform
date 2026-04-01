@@ -358,3 +358,47 @@ public interface DecisionService {
 
 ## Related Properties
 - Property 5: Decision Table Evaluation — FIRST_HIT Strategy
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound (This Rule Calls)
+
+| Target Rule | Mechanism | Data Flow |
+|-------------|-----------|-----------|
+| **When Rule** | Condition column evaluation | Each condition column compares input property against row value using operator. |
+
+### Inbound (Called By)
+
+| Caller | When | Context |
+|--------|------|---------|
+| **Flow** (DecisionShape) | Flow reaches DecisionShape | Clipboard properties as inputs. Result determines which connector to follow. |
+| **Strategy** (Score component) | NBA evaluation | Candidate properties as inputs. Score result used for ranking. |
+| **Activity** | Evaluate step | Explicit evaluation with parameter mapping. Result stored in clipboard. |
+| **Declare Expression** | Computed value | Expression references DT result. Auto-recalculates when inputs change. |
+
+### Evaluation Strategies
+
+| Strategy | Behavior | Use Case |
+|----------|----------|----------|
+| FIRST_HIT | Return first matching row. Stop evaluation. | Most common. Risk assessment, routing rules. |
+| ALL_HITS | Return all matching rows as list. | Multi-result: applicable discounts, all matching policies. |
+| WEIGHTED | Return weighted result based on row weights. | Scoring: credit risk with weighted factors. |
+
+### Error Handling
+- No rows match → return `defaultReturn` value (never null)
+- Missing input property → condition evaluates to false (row skipped)
+- Invalid operator → evaluation error logged, row skipped
+- Empty table (0 rows) → return `defaultReturn`
+
+### Performance
+- Row order matters for FIRST_HIT (put most common cases first → fewer evaluations)
+- Caffeine cache for frequently evaluated tables (key: inputs hash)
+- Circumstance-based specialization: different table per context (region, product type)
+- Otherwise row (last row, no conditions) = guaranteed fallback
+
+### E2E Test Coverage
+- `features/cross-rule/decision-composition.feature` — 6 scenarios
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-decisiontable-cross-rule.feature`

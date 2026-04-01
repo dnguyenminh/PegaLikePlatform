@@ -14,5 +14,7 @@ public record CreateRuleRequest(
         @NotBlank String name,
         @NotBlank String appliesTo,
         @NotNull JsonNode content,
-        UUID tenantId
+        UUID tenantId,
+        String rulesetName,
+        String status
 ) {}

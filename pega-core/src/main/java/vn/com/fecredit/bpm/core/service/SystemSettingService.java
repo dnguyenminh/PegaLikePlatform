@@ -44,6 +44,10 @@ public class SystemSettingService {
         return saved;
     }
 
+    public Optional<SystemSetting> findByKey(String key, String tenantId) {
+        return repository.findBySettingKeyAndTenantId(key, tenantId);
+    }
+
     public List<SystemSetting> findAll(String tenantId) {
         return repository.findByTenantId(tenantId);
     }

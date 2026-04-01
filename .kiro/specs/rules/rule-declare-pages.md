@@ -329,3 +329,50 @@ public sealed interface RefreshStrategy permits NoRefresh, TimedRefresh, OnInput
 - Refresh strategy config
 - Scope selector
 - Test panel: load data page, view results
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound (This Rule Calls)
+
+| Target Rule | Source Type | Data Flow | Error Handling |
+|-------------|-----------|-----------|----------------|
+| **Connector REST/SQL** | sourceType=CONNECTOR | Connector executes, response mapped to DataPage structure (PAGE or PAGE_LIST). | Connector fails → DataPage returns empty. Warning logged. Fallback to cache if available. |
+| **Activity** | sourceType=ACTIVITY | Activity executes with DataPage parameters. Activity populates clipboard page. | Activity FAIL → DataPage empty. |
+| **Report Definition** | sourceType=REPORT | Report query executes against case_instances/assignments. Results as PAGE_LIST. | Report error → empty list. |
+| **DataTransform** | post-load transform | After source loads data, DT enriches/transforms the page. | DT error → original data returned without enrichment. |
+
+### Inbound (Called By)
+
+| Caller | When | Context |
+|--------|------|---------|
+| **Section** (Dropdown) | Field renders with dataSource=D_xxx | DataPage loaded lazily when dropdown opens. Options populated from PAGE_LIST. |
+| **Activity** (Page-Load) | Step executes Page-Load | DataPage loaded into clipboard. Scope determines cache behavior. |
+| **Flow** (LoadDataPageShape) | Shape executes in flow | Explicit load during flow execution. |
+| **Strategy** (DataImport) | Strategy evaluation starts | Candidate list loaded from DataPage for NBA scoring. |
+
+### Cache Behavior
+
+| Strategy | Behavior | Use Case |
+|----------|----------|----------|
+| RELOAD_ONCE | Load once per scope lifetime. Never refreshes. | Static reference data (countries, currencies). |
+| RELOAD_ON_INTERVAL | Refresh after N seconds since last load. | Semi-static data (product catalog, exchange rates). |
+| NO_CACHE | Always call source. No caching. | Real-time data (account balance, stock price). |
+
+| Scope | Lifetime | Shared |
+|-------|----------|--------|
+| THREAD | Single request | No — each request loads fresh. |
+| REQUESTOR | User session | Yes — shared across requests in same session. |
+| NODE | Server JVM | Yes — shared across all users on same server. |
+
+### Performance
+- NODE scope + RELOAD_ONCE = hot cache for reference data (fastest)
+- Parameterized DataPages cache per unique parameter combination
+- GIN index on JSONB enables efficient DataPage query
+- Lazy loading: DataPage not loaded until first access
+
+### E2E Test Coverage
+- `features/cross-rule/datapage-sources.feature` — 6 scenarios
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-pages-cross-rule.feature`

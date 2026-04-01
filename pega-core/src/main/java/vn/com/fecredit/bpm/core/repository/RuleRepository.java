@@ -82,6 +82,8 @@ public interface RuleRepository extends JpaRepository<Rule, UUID> {
 
     List<Rule> findByRulesetNameAndRulesetVersion(String rulesetName, String rulesetVersion);
 
+    List<Rule> findByRulesetName(String rulesetName);
+
     // --- Count versions of a rule (same ruleType + name + appliesTo) ---
 
     @Query("SELECT COUNT(r) FROM Rule r WHERE r.ruleType = :ruleType AND r.name = :name AND r.appliesTo = :appliesTo")

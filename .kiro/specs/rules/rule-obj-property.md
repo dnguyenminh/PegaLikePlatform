@@ -669,3 +669,35 @@ public sealed interface ValidationRule permits
 - Type/mode selectors
 - Validation rule builder
 - Storage mode config
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Declare Expression** | Auto-compute when this property is target |
+| **Declare Constraint** | Auto-validate when this property changes |
+| **Declare OnChange** | Fire action when this property changes |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Section** | Field binding via propertyRef |
+| **DataTransform** | Target/source in SET/APPEND actions |
+| **DecisionTable** | Condition column property reference |
+| **Report** | Query column reference |
+| **When Rule** | Condition property reference |
+
+### Property Types
+- Scalar: TEXT, INTEGER, DECIMAL, BOOLEAN, DATE, DATETIME
+- Complex: PAGE (embedded object), PAGE_LIST (list of objects)
+- Special: PICKLIST, EMAIL, PHONE, URL, ATTACHMENT
+
+### E2E Coverage
+- `features/rules/03-core-data-model/rule-obj-property.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-property-cross-rule.feature`

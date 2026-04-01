@@ -33,6 +33,7 @@ public class RuleManagementService {
 
     private final RuleRepository ruleRepository;
     private final RuleContentValidator contentValidator;
+    private final RulesetService rulesetService;
 
     private static final String INITIAL_VERSION = "01.01.01";
 
@@ -41,11 +42,28 @@ public class RuleManagementService {
     /**
      * Creates a new Rule with status DRAFT and initial version.
      * Validates JSON content against the rule_type schema before saving.
+     * Checks ruleset status if rulesetName is provided.
      */
     @Transactional
     public Rule createRule(String ruleType, String name, String appliesTo,
-                           JsonNode content, UUID tenantId, String createdBy) {
+                           JsonNode content, UUID tenantId, String rulesetName,
+                           String requestedStatus, String createdBy) {
+        // Check ruleset write guard — reject if LOCKED or AVAILABLE
+        if (rulesetName != null && !rulesetName.isBlank()) {
+            rulesetService.ensureWritable(rulesetName, null);
+        }
+
         validateContent(ruleType, content);
+
+        // Allow caller to set initial status (e.g. AVAILABLE for test setup)
+        RuleStatus status = RuleStatus.DRAFT;
+        if (requestedStatus != null && !requestedStatus.isBlank()) {
+            try {
+                status = RuleStatus.valueOf(requestedStatus);
+            } catch (IllegalArgumentException ignored) {
+                // Keep DRAFT
+            }
+        }
 
         var now = Instant.now();
         var rule = Rule.builder()
@@ -54,16 +72,26 @@ public class RuleManagementService {
                 .name(name)
                 .appliesTo(appliesTo)
                 .version(INITIAL_VERSION)
-                .status(RuleStatus.DRAFT)
+                .status(status)
                 .content(content)
                 .tenantId(tenantId)
+                .rulesetName(rulesetName)
                 .createdBy(createdBy)
                 .createdAt(now)
                 .updatedAt(now)
                 .build();
 
-        log.info("Creating rule: type={}, name={}, appliesTo={}", ruleType, name, appliesTo);
+        log.info("Creating rule: type={}, name={}, appliesTo={}, status={}", ruleType, name, appliesTo, status);
         return ruleRepository.save(rule);
+    }
+
+    /**
+     * Backward-compatible overload without rulesetName/status.
+     */
+    @Transactional
+    public Rule createRule(String ruleType, String name, String appliesTo,
+                           JsonNode content, UUID tenantId, String createdBy) {
+        return createRule(ruleType, name, appliesTo, content, tenantId, null, null, createdBy);
     }
 
     // ─── Update (version immutability) ───────────────────────────────────────

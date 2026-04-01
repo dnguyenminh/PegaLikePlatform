@@ -129,7 +129,7 @@ export default function CaseTypeDesignerPage() {
   }
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#0f172a' }}>
+    <div data-testid="case-type-designer-form" style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#0f172a' }}>
       {/* ── Header ── */}
       <div style={{ padding: '0.75rem 1.5rem', borderBottom: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -143,7 +143,7 @@ export default function CaseTypeDesignerPage() {
         </div>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           <button style={{ padding: '0.4rem 1rem', background: 'transparent', border: '1px solid #334155', borderRadius: '0.5rem', color: '#94a3b8', cursor: 'pointer', fontSize: '0.8rem' }}>▶ Run</button>
-          <button onClick={handleSave} style={{ padding: '0.4rem 1rem', background: '#6366f1', border: 'none', borderRadius: '0.5rem', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem' }}>💾 Save</button>
+          <button data-testid="save-button" onClick={handleSave} style={{ padding: '0.4rem 1rem', background: '#6366f1', border: 'none', borderRadius: '0.5rem', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem' }}>💾 Save</button>
         </div>
       </div>
 
@@ -152,6 +152,7 @@ export default function CaseTypeDesignerPage() {
         {TABS.map(tab => (
           <button
             key={tab.key}
+            data-testid={`${tab.key === 'datamodel' ? 'data-model' : tab.key}-tab`}
             onClick={() => { setActiveTab(tab.key); closeContextPanel() }}
             style={{
               padding: '0.65rem 1.25rem', border: 'none', background: 'transparent',

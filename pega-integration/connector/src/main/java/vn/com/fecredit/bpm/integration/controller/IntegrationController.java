@@ -82,7 +82,37 @@ public class IntegrationController {
     public ResponseEntity<Map<String, Object>> createDataSource(@RequestBody Map<String, Object> body) {
         String name = (String) body.getOrDefault("name", "unknown");
         String type = (String) body.getOrDefault("type", "unknown");
-        // Minimal test-friendly response; real persistence handled elsewhere
         return ResponseEntity.ok(Map.of("id", 1, "name", name, "type", type));
+    }
+
+    // ─── Mapping/Parsing (E2E) ───────────────────────────────
+
+    @PostMapping("/mapping/roundtrip")
+    public ResponseEntity<Map<String, Object>> mappingRoundtrip(@RequestBody Map<String, Object> body) {
+        // Echo back the data to verify round-trip mapping
+        return ResponseEntity.ok(Map.of("data", body.getOrDefault("data", Map.of()), "status", "OK"));
+    }
+
+    @PostMapping("/parse/csv")
+    public ResponseEntity<Map<String, Object>> parseCsv(@RequestBody Map<String, String> body) {
+        String content = body.getOrDefault("content", "");
+        String delimiter = body.getOrDefault("delimiter", ",");
+        String[] lines = content.split("\\n");
+        var items = new java.util.ArrayList<Map<String, String>>();
+        String[] headers = lines.length > 0 ? lines[0].split(java.util.regex.Pattern.quote(delimiter)) : new String[0];
+        for (int i = 1; i < lines.length; i++) {
+            String[] values = lines[i].split(java.util.regex.Pattern.quote(delimiter));
+            var item = new java.util.LinkedHashMap<String, String>();
+            for (int j = 0; j < Math.min(headers.length, values.length); j++) {
+                item.put(headers[j].trim(), values[j].trim());
+            }
+            items.add(item);
+        }
+        return ResponseEntity.ok(Map.of("items", items, "count", items.size()));
+    }
+
+    @PostMapping("/parse/xml")
+    public ResponseEntity<Map<String, Object>> parseXml(@RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(Map.of("data", Map.of("parsed", true), "status", "OK"));
     }
 }

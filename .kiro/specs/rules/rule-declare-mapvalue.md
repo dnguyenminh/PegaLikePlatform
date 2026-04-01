@@ -117,3 +117,29 @@ public record MapEntry(String key, String value, String label) {}
 - Add/remove entries
 - Default value input
 - Case sensitivity toggle
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+- _(leaf rule — simple key→value lookup)_
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Activity** | Lookup step — resolve code to display value |
+| **DataTransform** | Value mapping in SET action |
+| **Section** | Display mapping for coded values |
+
+### Lookup Behavior
+- Input key matched against entries → return mapped value
+- No match → return defaultValue
+- Case-sensitive option available
+
+### E2E Coverage
+- `features/cross-rule/decision-composition.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-mapvalue-cross-rule.feature`

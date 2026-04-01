@@ -1,6 +1,8 @@
 package vn.com.fecredit.bpm.case_.domain;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.TextNode;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -39,8 +41,10 @@ public class CaseHistory {
     private Instant performedAt;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(columnDefinition = "jsonb")
+    @Column
     private JsonNode details;
+
+    private static final ObjectMapper SHARED_MAPPER = new ObjectMapper();
 
     protected CaseHistory() {}
 
@@ -64,5 +68,14 @@ public class CaseHistory {
     public String getNewValue() { return newValue; }
     public String getPerformedBy() { return performedBy; }
     public Instant getPerformedAt() { return performedAt; }
-    public JsonNode getDetails() { return details; }
+    public JsonNode getDetails() {
+        if (details instanceof TextNode textNode) {
+            try {
+                JsonNode parsed = SHARED_MAPPER.readTree(textNode.asText());
+                this.details = parsed;
+                return parsed;
+            } catch (Exception e) { /* not valid JSON — return as-is */ }
+        }
+        return details;
+    }
 }

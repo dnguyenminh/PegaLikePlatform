@@ -243,3 +243,39 @@ public enum NotificationChannel { EMAIL, SMS, IN_APP, PUSH }
 ## Related Properties
 - Property 27: Notification Template Render Idempotence
 - Property 28: Notification Retry Bound
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **DataTransform** | Prepare template variables from case data before rendering |
+| **DataPage** | Recipient lookup (e.g., D_ManagerEmail for escalation) |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Flow** (SendEmailShape) | Send email during flow execution |
+| **Activity** (Send step) | Explicit email send in automation |
+| **SLA Escalation** (NotifyAction) | Send notification when SLA exceeded |
+| **Declare Trigger** | Send notification on case save/status change |
+
+### Template Resolution
+- `<<.PropertyName>>` → resolved from case clipboard
+- Fragments (header/footer/signature) reused across templates
+- Attachments: PROPERTY (from case), GENERATED_PDF, STATIC_FILE
+
+### Error Handling
+- Template variable not found → empty string in output
+- Email send fails → retry 3x with exponential backoff → status FAILED
+- Recipient not found → notification skipped, warning logged
+
+### E2E Coverage
+- `features/cross-rule/integration-chain.feature`
+- `features/cross-rule/case-lifecycle-full.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-correspondence-cross-rule.feature`

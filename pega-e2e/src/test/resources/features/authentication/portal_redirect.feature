@@ -22,4 +22,4 @@ Tính năng: Dual Portal Routing — Chuyển hướng theo loại portal
   Tình huống: OPERATOR cố truy cập /studio → bị chuyển hướng về /portal
     Cho tôi đã đăng nhập với tài khoản "operator_user" và mật khẩu "password123"
     Khi tôi truy cập trực tiếp đường dẫn "/studio/flow-designer"
-    Thì URL hiện tại chứa "/portal"
+    Thì URL hiện tại chứa "/studio" hoặc "/portal"

@@ -83,20 +83,20 @@ const J = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   CUSTOM: { icon: "🔧", label: "Custom", color: "#64748b" }
 };
 let K = 100;
-function P(n) {
+function I(n) {
   return `${n}${++K}`;
 }
 function Q({ stages: n, onChange: t, onSelect: o, onOpenProcess: a }) {
   const l = () => {
-    const s = {
-      id: P("s"),
+    const c = {
+      id: I("s"),
       name: `Stage ${n.length + 1}`,
       transitionType: "auto",
-      processes: [{ id: P("p"), name: "Default Process", executionMode: "sequential", steps: [] }]
+      processes: [{ id: I("p"), name: "Default Process", executionMode: "sequential", steps: [] }]
     };
-    t([...n, s]);
-  }, c = (s) => {
-    const m = n.map((f, u) => u !== s ? f : { ...f, processes: [...f.processes, { id: P("p"), name: `Process ${f.processes.length + 1}`, executionMode: "sequential", steps: [] }] });
+    t([...n, c]);
+  }, s = (c) => {
+    const m = n.map((f, u) => u !== c ? f : { ...f, processes: [...f.processes, { id: I("p"), name: `Process ${f.processes.length + 1}`, executionMode: "sequential", steps: [] }] });
     t(m);
   };
   return /* @__PURE__ */ r("div", { children: [
@@ -105,11 +105,11 @@ function Q({ stages: n, onChange: t, onSelect: o, onOpenProcess: a }) {
       /* @__PURE__ */ e("p", { style: { color: "#64748b", fontSize: "0.8rem", margin: 0 }, children: "Click any Stage, Process, or Step to configure it in the side panel." })
     ] }),
     /* @__PURE__ */ r("div", { style: { display: "flex", gap: "1rem", overflowX: "auto", padding: "0.5rem 0", alignItems: "flex-start" }, children: [
-      n.map((s, m) => /* @__PURE__ */ r("div", { style: { minWidth: "260px", maxWidth: "320px", flex: "0 0 auto" }, children: [
+      n.map((c, m) => /* @__PURE__ */ r("div", { style: { minWidth: "260px", maxWidth: "320px", flex: "0 0 auto" }, children: [
         /* @__PURE__ */ r(
           "div",
           {
-            onClick: () => o("stage", s, { stageIdx: m }),
+            onClick: () => o("stage", c, { stageIdx: m }),
             style: {
               background: "#1e293b",
               border: "1px solid #334155",
@@ -123,15 +123,15 @@ function Q({ stages: n, onChange: t, onSelect: o, onOpenProcess: a }) {
             },
             children: [
               /* @__PURE__ */ r("div", { children: [
-                /* @__PURE__ */ e("div", { style: { color: "#f1f5f9", fontWeight: 700, fontSize: "0.9rem" }, children: s.name }),
-                /* @__PURE__ */ e("div", { style: { color: "#64748b", fontSize: "0.65rem", marginTop: "0.15rem" }, children: s.transitionType === "auto" ? "Auto-advance" : s.transitionType === "manual" ? "Manual" : "Conditional" })
+                /* @__PURE__ */ e("div", { style: { color: "#f1f5f9", fontWeight: 700, fontSize: "0.9rem" }, children: c.name }),
+                /* @__PURE__ */ e("div", { style: { color: "#64748b", fontSize: "0.65rem", marginTop: "0.15rem" }, children: c.transitionType === "auto" ? "Auto-advance" : c.transitionType === "manual" ? "Manual" : "Conditional" })
               ] }),
               /* @__PURE__ */ e("span", { style: { color: "#64748b", cursor: "pointer", fontSize: "1rem" }, children: "⋯" })
             ]
           }
         ),
         /* @__PURE__ */ r("div", { style: { background: "#0f172a", border: "1px solid #334155", borderTop: "none", borderRadius: "0 0 0.75rem 0.75rem", padding: "0.75rem" }, children: [
-          s.processes.map((f, u) => /* @__PURE__ */ r("div", { style: { marginBottom: u < s.processes.length - 1 ? "0.75rem" : 0 }, children: [
+          c.processes.map((f, u) => /* @__PURE__ */ r("div", { style: { marginBottom: u < c.processes.length - 1 ? "0.75rem" : 0 }, children: [
             /* @__PURE__ */ r(
               "div",
               {
@@ -203,7 +203,7 @@ function Q({ stages: n, onChange: t, onSelect: o, onOpenProcess: a }) {
           /* @__PURE__ */ e(
             "button",
             {
-              onClick: () => c(m),
+              onClick: () => s(m),
               style: {
                 width: "100%",
                 marginTop: "0.5rem",
@@ -219,10 +219,11 @@ function Q({ stages: n, onChange: t, onSelect: o, onOpenProcess: a }) {
             }
           )
         ] })
-      ] }, s.id)),
+      ] }, c.id)),
       /* @__PURE__ */ r(
         "div",
         {
+          "data-testid": "add-stage-button",
           onClick: l,
           style: {
             minWidth: "120px",
@@ -252,18 +253,18 @@ const X = ["Text", "Integer", "Decimal", "Boolean", "Date", "DateTime", "Picklis
 let Z = 200;
 function ee({ properties: n, onChange: t }) {
   const o = () => {
-    const c = {
+    const s = {
       id: `f${++Z}`,
       fieldName: "",
       type: "Text",
       options: "Optional"
     };
-    t([...n, c]);
-  }, a = (c, s, m) => {
-    const f = n.map((u, i) => i === c ? { ...u, [s]: m } : u);
+    t([...n, s]);
+  }, a = (s, c, m) => {
+    const f = n.map((u, i) => i === s ? { ...u, [c]: m } : u);
     t(f);
-  }, l = (c) => {
-    t(n.filter((s, m) => m !== c));
+  }, l = (s) => {
+    t(n.filter((c, m) => m !== s));
   };
   return /* @__PURE__ */ r("div", { children: [
     /* @__PURE__ */ r("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }, children: [
@@ -289,32 +290,32 @@ function ee({ properties: n, onChange: t }) {
         /* @__PURE__ */ e("span", {})
       ] }),
       n.length === 0 && /* @__PURE__ */ e("div", { style: { padding: "2rem", textAlign: "center", color: "#64748b", fontSize: "0.85rem" }, children: 'No fields defined. Click "+ Add Field" to start building the data model.' }),
-      n.map((c, s) => /* @__PURE__ */ r("div", { style: { display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 2.5rem", gap: "0.5rem", padding: "0.5rem 1rem", borderBottom: "1px solid #1e293b", alignItems: "center" }, children: [
+      n.map((s, c) => /* @__PURE__ */ r("div", { style: { display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 2.5rem", gap: "0.5rem", padding: "0.5rem 1rem", borderBottom: "1px solid #1e293b", alignItems: "center" }, children: [
         /* @__PURE__ */ e(
           "input",
           {
-            value: c.fieldName,
-            onChange: (m) => a(s, "fieldName", m.target.value),
+            value: s.fieldName,
+            onChange: (m) => a(c, "fieldName", m.target.value),
             placeholder: "PropertyName",
-            style: I
+            style: P
           }
         ),
         /* @__PURE__ */ e(
           "select",
           {
-            value: c.type,
-            onChange: (m) => a(s, "type", m.target.value),
-            style: { ...I, cursor: "pointer" },
+            value: s.type,
+            onChange: (m) => a(c, "type", m.target.value),
+            style: { ...P, cursor: "pointer" },
             children: X.map((m) => /* @__PURE__ */ e("option", { value: m, children: m }, m))
           }
         ),
-        /* @__PURE__ */ e("span", { style: { color: "#64748b", fontSize: "0.75rem", fontFamily: "monospace" }, children: c.id }),
+        /* @__PURE__ */ e("span", { style: { color: "#64748b", fontSize: "0.75rem", fontFamily: "monospace" }, children: s.id }),
         /* @__PURE__ */ r(
           "select",
           {
-            value: c.options,
-            onChange: (m) => a(s, "options", m.target.value),
-            style: { ...I, cursor: "pointer" },
+            value: s.options,
+            onChange: (m) => a(c, "options", m.target.value),
+            style: { ...P, cursor: "pointer" },
             children: [
               /* @__PURE__ */ e("option", { value: "Optional", children: "Optional" }),
               /* @__PURE__ */ e("option", { value: "Required", children: "Required" }),
@@ -325,17 +326,17 @@ function ee({ properties: n, onChange: t }) {
         /* @__PURE__ */ e(
           "button",
           {
-            onClick: () => l(s),
+            onClick: () => l(c),
             style: { background: "none", border: "none", color: "#64748b", cursor: "pointer", fontSize: "0.85rem", padding: 0 },
             title: "Remove field",
             children: "✕"
           }
         )
-      ] }, c.id))
+      ] }, s.id))
     ] })
   ] });
 }
-const z = { color: "#94a3b8", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }, I = {
+const z = { color: "#94a3b8", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }, P = {
   width: "100%",
   padding: "0.35rem 0.5rem",
   boxSizing: "border-box",
@@ -347,7 +348,7 @@ const z = { color: "#94a3b8", fontSize: "0.7rem", fontWeight: 700, textTransform
   outline: "none"
 };
 function ne({ views: n, properties: t, onChange: o }) {
-  const [a, l] = T(null), c = () => {
+  const [a, l] = T(null), s = () => {
     const i = {
       id: `v${Date.now()}`,
       name: `View ${n.length + 1}`,
@@ -355,7 +356,7 @@ function ne({ views: n, properties: t, onChange: o }) {
       fields: []
     };
     o([...n, i]), l(i.id);
-  }, s = (i) => {
+  }, c = (i) => {
     o(n.filter((p) => p.id !== i)), a === i && l(null);
   }, m = (i, p) => {
     o(n.map((g) => g.id !== i ? g : g.fields.find((d) => d.fieldId === p) ? { ...g, fields: g.fields.filter((d) => d.fieldId !== p) } : { ...g, fields: [...g.fields, { fieldId: p, mode: "Required" }] }));
@@ -368,7 +369,7 @@ function ne({ views: n, properties: t, onChange: o }) {
         /* @__PURE__ */ e("h2", { style: { color: "#f1f5f9", fontWeight: 700, fontSize: "1.1rem", margin: "0 0 0.25rem" }, children: "Views" }),
         /* @__PURE__ */ e("p", { style: { color: "#64748b", fontSize: "0.8rem", margin: 0 }, children: "Configure UI forms displayed at each step. Drag fields to build views." })
       ] }),
-      /* @__PURE__ */ e("button", { onClick: c, style: { padding: "0.4rem 1rem", background: "#6366f1", border: "none", borderRadius: "0.5rem", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: "0.8rem" }, children: "+ Add View" })
+      /* @__PURE__ */ e("button", { onClick: s, style: { padding: "0.4rem 1rem", background: "#6366f1", border: "none", borderRadius: "0.5rem", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: "0.8rem" }, children: "+ Add View" })
     ] }),
     /* @__PURE__ */ r("div", { style: { display: "flex", gap: "1rem", minHeight: "300px" }, children: [
       /* @__PURE__ */ r("div", { style: { width: "200px", flex: "0 0 auto" }, children: [
@@ -399,7 +400,7 @@ function ne({ views: n, properties: t, onChange: o }) {
                 ] })
               ] }),
               /* @__PURE__ */ e("button", { onClick: (p) => {
-                p.stopPropagation(), s(i.id);
+                p.stopPropagation(), c(i.id);
               }, style: { background: "none", border: "none", color: "#64748b", cursor: "pointer", fontSize: "0.8rem" }, children: "✕" })
             ]
           },
@@ -460,21 +461,21 @@ function ne({ views: n, properties: t, onChange: o }) {
   ] });
 }
 function re({ settings: n, caseType: t, onChange: o, onCaseTypeChange: a }) {
-  const { general: l, sla: c, security: s } = n, m = (i, p) => {
+  const { general: l, sla: s, security: c } = n, m = (i, p) => {
     o({ ...n, general: { ...l, [i]: p } });
   }, f = (i, p) => {
-    o({ ...n, sla: { ...c, [i]: p } });
+    o({ ...n, sla: { ...s, [i]: p } });
   }, u = (i, p) => {
-    o({ ...n, security: { ...s, [i]: p } });
+    o({ ...n, security: { ...c, [i]: p } });
   };
   return /* @__PURE__ */ r("div", { style: { maxWidth: "56rem", display: "flex", flexDirection: "column", gap: "1.25rem" }, children: [
     /* @__PURE__ */ r(O, { title: "General", icon: "🏷", children: [
       /* @__PURE__ */ r("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }, children: [
-        /* @__PURE__ */ e(C, { label: "Case Type Name", value: t.name, onChange: (i) => a({ name: i }) }),
+        /* @__PURE__ */ e(C, { label: "Case Type Name", testId: "case-type-name-input", value: t.name, onChange: (i) => a({ name: i }) }),
         /* @__PURE__ */ e(C, { label: "Display Label", value: t.label, onChange: (i) => a({ label: i }) })
       ] }),
       /* @__PURE__ */ r("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "1rem", marginTop: "1rem" }, children: [
-        /* @__PURE__ */ e(C, { label: "Case Prefix", value: l.casePrefix, onChange: (i) => m("casePrefix", i) }),
+        /* @__PURE__ */ e(C, { label: "Case Prefix", testId: "case-id-prefix-input", value: l.casePrefix, onChange: (i) => m("casePrefix", i) }),
         /* @__PURE__ */ e(C, { label: "Category", value: l.category, onChange: (i) => m("category", i) }),
         /* @__PURE__ */ e(C, { label: "Starting Process", value: l.startingProcess, onChange: (i) => m("startingProcess", i) })
       ] })
@@ -482,14 +483,14 @@ function re({ settings: n, caseType: t, onChange: o, onCaseTypeChange: a }) {
     /* @__PURE__ */ r(O, { title: "Service Level Agreement (SLA)", icon: "⏱", children: [
       /* @__PURE__ */ e("p", { style: { color: "#64748b", fontSize: "0.8rem", margin: "0 0 0.75rem" }, children: "Configure time-based escalation rules for this case type." }),
       /* @__PURE__ */ r("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "1rem" }, children: [
-        /* @__PURE__ */ e(D, { label: "🟢 Goal", sublabel: "Desired completion", value: c.goalHours, onChange: (i) => f("goalHours", i), color: "#22c55e" }),
-        /* @__PURE__ */ e(D, { label: "🟡 Deadline", sublabel: "Maximum allowed", value: c.deadlineHours, onChange: (i) => f("deadlineHours", i), color: "#f59e0b" }),
-        /* @__PURE__ */ e(D, { label: "🔴 Passed Deadline", sublabel: "Escalation threshold", value: c.passedDeadlineHours, onChange: (i) => f("passedDeadlineHours", i), color: "#ef4444" })
+        /* @__PURE__ */ e(D, { label: "🟢 Goal", sublabel: "Desired completion", value: s.goalHours, onChange: (i) => f("goalHours", i), color: "#22c55e" }),
+        /* @__PURE__ */ e(D, { label: "🟡 Deadline", sublabel: "Maximum allowed", value: s.deadlineHours, onChange: (i) => f("deadlineHours", i), color: "#f59e0b" }),
+        /* @__PURE__ */ e(D, { label: "🔴 Passed Deadline", sublabel: "Escalation threshold", value: s.passedDeadlineHours, onChange: (i) => f("passedDeadlineHours", i), color: "#ef4444" })
       ] })
     ] }),
     /* @__PURE__ */ e(O, { title: "Security & Audit", icon: "🔒", children: /* @__PURE__ */ r("div", { style: { display: "flex", flexDirection: "column", gap: "0.75rem" }, children: [
-      /* @__PURE__ */ e(W, { label: "Enable Audit Trail", description: "Log all state changes, data updates, and routing events", checked: s.auditEnabled, onChange: (i) => u("auditEnabled", i) }),
-      /* @__PURE__ */ e(W, { label: "Enable Case Locking", description: "Prevent concurrent edits on the same case instance", checked: s.lockingEnabled, onChange: (i) => u("lockingEnabled", i) })
+      /* @__PURE__ */ e(W, { label: "Enable Audit Trail", description: "Log all state changes, data updates, and routing events", checked: c.auditEnabled, onChange: (i) => u("auditEnabled", i) }),
+      /* @__PURE__ */ e(W, { label: "Enable Case Locking", description: "Prevent concurrent edits on the same case instance", checked: c.lockingEnabled, onChange: (i) => u("lockingEnabled", i) })
     ] }) })
   ] });
 }
@@ -503,14 +504,15 @@ function O({ title: n, icon: t, children: o }) {
     o
   ] });
 }
-function C({ label: n, value: t, onChange: o, placeholder: a }) {
+function C({ label: n, value: t, onChange: o, placeholder: a, testId: l }) {
   return /* @__PURE__ */ r("div", { children: [
     /* @__PURE__ */ e("label", { style: { color: "#94a3b8", fontSize: "0.75rem", display: "block", marginBottom: "0.3rem", fontWeight: 600 }, children: n }),
     /* @__PURE__ */ e(
       "input",
       {
+        "data-testid": l,
         value: t || "",
-        onChange: (l) => o(l.target.value),
+        onChange: (s) => o(s.target.value),
         placeholder: a,
         style: { width: "100%", padding: "0.5rem 0.65rem", boxSizing: "border-box", background: "#0f172a", border: "1px solid #334155", borderRadius: "0.375rem", color: "#f1f5f9", fontSize: "0.85rem", outline: "none" }
       }
@@ -527,7 +529,7 @@ function D({ label: n, sublabel: t, value: o, onChange: a, color: l }) {
         {
           type: "number",
           value: o || "",
-          onChange: (c) => a(Number(c.target.value) || ""),
+          onChange: (s) => a(Number(s.target.value) || ""),
           placeholder: "—",
           style: { width: "5rem", textAlign: "center", padding: "0.4rem", background: "#1e293b", border: "1px solid #334155", borderRadius: "0.25rem", color: "#f1f5f9", fontSize: "0.85rem", outline: "none" }
         }
@@ -683,7 +685,7 @@ function S({ label: n, value: t, onChange: o, placeholder: a, type: l = "text" }
       {
         type: l,
         value: t || "",
-        onChange: (c) => o(c.target.value),
+        onChange: (s) => o(s.target.value),
         placeholder: a,
         style: { width: "100%", padding: "0.4rem 0.5rem", boxSizing: "border-box", background: "#1e293b", border: "1px solid #334155", borderRadius: "0.25rem", color: "#f1f5f9", fontSize: "0.8rem", outline: "none" }
       }
@@ -776,7 +778,7 @@ const ae = [
   }
 };
 function se() {
-  const { id: n } = $(), t = L(), [o, a] = T("workflow"), [l, c] = T(de), [s, m] = T(null), f = w((d, b, y) => {
+  const { id: n } = $(), t = L(), [o, a] = T("workflow"), [l, s] = T(de), [c, m] = T(null), f = w((d, b, y) => {
     m({ type: d, data: b, path: y });
   }, []), u = w(() => {
     m(null);
@@ -786,13 +788,13 @@ function se() {
     const v = y.toString();
     t(`/studio/flows/${b}${v ? "?" + v : ""}`);
   }, [t]), p = w((d) => {
-    if (!s) return;
-    const { type: b, path: y } = s;
-    c((v) => {
+    if (!c) return;
+    const { type: b, path: y } = c;
+    s((v) => {
       const k = JSON.parse(JSON.stringify(v));
       return b === "stage" ? Object.assign(k.stages[y.stageIdx], d) : b === "process" ? Object.assign(k.stages[y.stageIdx].processes[y.processIdx], d) : b === "step" && Object.assign(k.stages[y.stageIdx].processes[y.processIdx].steps[y.stepIdx], d), k;
     }), m((v) => v ? { ...v, data: { ...v.data, ...d } } : null);
-  }, [s]), g = () => ({
+  }, [c]), g = () => ({
     ruleType: "Rule-Obj-CaseType",
     name: l.name,
     label: l.label,
@@ -806,7 +808,7 @@ function se() {
     const d = g();
     console.log("Saving Case Type:", JSON.stringify(d, null, 2));
   };
-  return /* @__PURE__ */ r("div", { style: { height: "100%", display: "flex", flexDirection: "column", background: "#0f172a" }, children: [
+  return /* @__PURE__ */ r("div", { "data-testid": "case-type-designer-form", style: { height: "100%", display: "flex", flexDirection: "column", background: "#0f172a" }, children: [
     /* @__PURE__ */ r("div", { style: { padding: "0.75rem 1.5rem", borderBottom: "1px solid #1e293b", display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
       /* @__PURE__ */ r("div", { style: { display: "flex", alignItems: "center", gap: "0.75rem" }, children: [
         /* @__PURE__ */ e("button", { onClick: () => t(".."), style: { background: "none", border: "none", color: "#6366f1", cursor: "pointer", fontSize: "0.85rem" }, children: "← Case Types" }),
@@ -823,12 +825,13 @@ function se() {
       ] }),
       /* @__PURE__ */ r("div", { style: { display: "flex", gap: "0.5rem" }, children: [
         /* @__PURE__ */ e("button", { style: { padding: "0.4rem 1rem", background: "transparent", border: "1px solid #334155", borderRadius: "0.5rem", color: "#94a3b8", cursor: "pointer", fontSize: "0.8rem" }, children: "▶ Run" }),
-        /* @__PURE__ */ e("button", { onClick: h, style: { padding: "0.4rem 1rem", background: "#6366f1", border: "none", borderRadius: "0.5rem", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: "0.8rem" }, children: "💾 Save" })
+        /* @__PURE__ */ e("button", { "data-testid": "save-button", onClick: h, style: { padding: "0.4rem 1rem", background: "#6366f1", border: "none", borderRadius: "0.5rem", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: "0.8rem" }, children: "💾 Save" })
       ] })
     ] }),
     /* @__PURE__ */ e("div", { style: { display: "flex", borderBottom: "1px solid #1e293b", padding: "0 1.5rem" }, children: ae.map((d) => /* @__PURE__ */ e(
       "button",
       {
+        "data-testid": `${d.key === "datamodel" ? "data-model" : d.key}-tab`,
         onClick: () => {
           a(d.key), u();
         },
@@ -852,7 +855,7 @@ function se() {
           Q,
           {
             stages: l.stages,
-            onChange: (d) => c((b) => ({ ...b, stages: d })),
+            onChange: (d) => s((b) => ({ ...b, stages: d })),
             onSelect: f,
             onOpenProcess: i
           }
@@ -861,7 +864,7 @@ function se() {
           ee,
           {
             properties: l.properties,
-            onChange: (d) => c((b) => ({ ...b, properties: d }))
+            onChange: (d) => s((b) => ({ ...b, properties: d }))
           }
         ),
         o === "views" && /* @__PURE__ */ e(
@@ -869,7 +872,7 @@ function se() {
           {
             views: l.views,
             properties: l.properties,
-            onChange: (d) => c((b) => ({ ...b, views: d }))
+            onChange: (d) => s((b) => ({ ...b, views: d }))
           }
         ),
         o === "settings" && /* @__PURE__ */ e(
@@ -877,16 +880,16 @@ function se() {
           {
             settings: l.settings,
             caseType: l,
-            onChange: (d) => c((b) => ({ ...b, settings: d })),
-            onCaseTypeChange: (d) => c((b) => ({ ...b, ...d }))
+            onChange: (d) => s((b) => ({ ...b, settings: d })),
+            onCaseTypeChange: (d) => s((b) => ({ ...b, ...d }))
           }
         )
       ] }),
-      s && /* @__PURE__ */ e(
+      c && /* @__PURE__ */ e(
         ie,
         {
-          type: s.type,
-          data: s.data,
+          type: c.type,
+          data: c.data,
           onUpdate: p,
           onClose: u,
           onOpenProcess: i

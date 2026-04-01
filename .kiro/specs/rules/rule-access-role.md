@@ -181,3 +181,29 @@ public enum MaskingStrategy { NONE, ALL_ASTERISKS, PARTIAL_MASK, HIDE }
 - Property 21: JWT Token Required Claims
 - Property 25: Tenant Data Isolation
 - Property 26: RBAC Before ABAC — Short-Circuit
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Privilege** | Permission grants — READ/WRITE/DELETE/EXECUTE per class |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Security Pipeline** (Step 4) | RBAC permission check |
+| **Access Group** | Role list — operator's roles determined by Access Group |
+
+### Permission Levels
+- 0: denied
+- 1-5: allowed (higher = more access)
+
+### E2E Coverage
+- `features/security/rbac.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-access-role-cross-rule.feature`

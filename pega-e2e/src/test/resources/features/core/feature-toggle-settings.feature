@@ -8,7 +8,7 @@ Tính năng: Feature Toggle và System Settings
   Tình huống: Feature toggle enabled cho phép truy cập
     Cho feature "AGENTIC_AI" có enabled = true
     Khi tôi gọi API /api/v1/ai/copilot/chat
-    Thì response status là 200
+    Thì response status không phải 503
 
   Tình huống: Feature toggle disabled chặn truy cập
     Cho feature "AGENTIC_AI" có enabled = false

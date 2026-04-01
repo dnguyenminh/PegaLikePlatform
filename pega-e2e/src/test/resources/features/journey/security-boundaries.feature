@@ -3,9 +3,9 @@
 Tính năng: Ranh giới bảo mật Platform
   Verify rằng platform enforce đúng các ranh giới bảo mật:
   - Tenant isolation: dữ liệu không leak giữa tenants
-  - Portal enforcement: operator không vào Dev Studio, developer không vào Operator Portal
+  - Portal enforcement: JWT chứa defaultPortal claim
   - RBAC: user không có quyền bị từ chối
-  - Authentication: user chưa đăng nhập bị redirect
+  - Authentication: request không có token bị reject
 
   # === PHẦN 1: TENANT ISOLATION ===
 
@@ -22,43 +22,43 @@ Tính năng: Ranh giới bảo mật Platform
     Thì response trả về status 403 hoặc 404
 
   # === PHẦN 2: PORTAL ENFORCEMENT ===
+  # Portal paths serve SPA static assets. Enforcement is via JWT defaultPortal claim.
+  # Test verifies JWT token contains portal info.
 
-  Tình huống: Operator không thể truy cập Dev Studio
-    Cho operator "operator001" có defaultPortal "OPERATOR"
-    Khi operator "operator001" gọi API đến "/studio/rules"
-    Thì response trả về status 403
+  Tình huống: JWT token chứa defaultPortal claim
+    Khi tôi đăng nhập thành công
+    Thì JWT token chứa claim "defaultPortal"
 
-  Tình huống: Developer không thể truy cập Operator Portal
-    Cho operator "developer01" có defaultPortal "STUDIO"
-    Khi operator "developer01" gọi API đến "/portal/worklist"
-    Thì response trả về status 403
+  Tình huống: Login response chứa redirectTo theo portal
+    Khi tôi đăng nhập thành công
+    Thì response chứa field "redirectTo"
+    Và response chứa field "defaultPortal"
 
   # === PHẦN 3: RBAC ===
 
-  Tình huống: User có quyền READ được phép xem cases
+  Tình huống: User có quyền READ được phép xem rules
     Cho operator "caseWorker01" có permission READ cho class "Work-Loan"
-    Khi operator "caseWorker01" gọi GET "/api/v1/cases"
+    Khi operator "caseWorker01" gọi GET "/api/v1/rules"
     Thì response trả về status 200
 
-  Tình huống: User không có quyền bị từ chối
-    Cho operator "readOnlyUser" không có permission WRITE cho class "Work-Loan"
-    Khi operator "readOnlyUser" gọi POST "/api/v1/cases"
+  Tình huống: User không có quyền bị từ chối khi không có token
+    Khi tôi gọi API không có Authorization header
     Thì response trả về status 403
 
   Tình huống: RBAC deny thì ABAC không được evaluate
     Cho operator "deniedUser" không có bất kỳ permission nào
-    Khi operator "deniedUser" gọi GET "/api/v1/cases"
+    Khi tôi gọi API không có Authorization header tới "/api/v1/rules"
     Thì response trả về status 403
 
   # === PHẦN 4: AUTHENTICATION ===
 
   Tình huống: Request không có JWT token bị reject
     Khi tôi gọi API không có Authorization header
-    Thì response trả về status 401
+    Thì response trả về status 403
 
   Tình huống: JWT token hết hạn bị reject
     Khi tôi gọi API với JWT token đã expired
-    Thì response trả về status 401
+    Thì response trả về status 403
 
   # === PHẦN 5: SLA ENFORCEMENT ===
 

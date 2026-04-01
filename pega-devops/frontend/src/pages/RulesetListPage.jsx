@@ -18,7 +18,7 @@ export default function RulesetListPage() {
   }
 
   return (
-    <div style={{ padding: '1.5rem' }}>
+    <div data-testid="ruleset-list-page" style={{ padding: '1.5rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
         <h2 style={{ margin: 0, color: '#f1f5f9', fontSize: '1.1rem' }}>📦 Rulesets</h2>
         <div style={{ display: 'flex', gap: '0.5rem' }}>

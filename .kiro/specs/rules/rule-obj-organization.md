@@ -97,3 +97,34 @@ MyApp (01.01.01)
 - Application editor: rulesets, built-on chain, associated classes
 - Operator management: CRUD, role assignment, skills
 - Workbasket editor: members, routing strategy
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Access Group** | Portal assignment (STUDIO/OPERATOR) |
+| **Operator** | User management, skill assignment |
+| **Application** | Ruleset stack definition |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Security Pipeline** (Step 2-3) | Tenant/org resolution, AccessGroup loading |
+| **Rule Resolution** | Ruleset priority from Application stack |
+
+### Application Stack
+```
+Application rulesets (highest priority)
+  → Built-on Framework rulesets
+    → System rulesets (lowest priority)
+```
+
+### E2E Coverage
+- `features/rules/15-organization/`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-organization-cross-rule.feature`

@@ -23,7 +23,7 @@ import static org.mockito.Mockito.when;
  */
 class RuleResolutionVersionSelectionPropertyTest {
 
-    private static final List<RuleStatus> RESOLVABLE = List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN);
+    private static final List<RuleStatus> RESOLVABLE = List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN, RuleStatus.DRAFT);
 
     // ── Arbitraries ──────────────────────────────────────────────────────────
 

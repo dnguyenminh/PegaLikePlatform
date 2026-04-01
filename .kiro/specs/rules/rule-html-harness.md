@@ -375,3 +375,38 @@ public record HarnessSection(String id, String sectionRef, String region,
 - Header config editor
 - Action button bar editor
 - Utilities panel config
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Section** | Region content — Sections placed in MAIN/LEFT/RIGHT/HEADER/FOOTER |
+| **FlowAction** | Action buttons rendered from flow context |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **CaseType** | Default view for Perform/Review/New/Confirm |
+| **Assignment** | Perform harness for case worker UI |
+
+### Harness Types
+- PERFORM: editable form for assignment work
+- REVIEW: read-only view for case review
+- CONFIRM: confirmation after action
+- NEW: initial form for case creation
+
+### Layout Types
+- THREE_COLUMN_CONSTELLATION: Summary | Work Area | Utilities (Pega standard)
+- TWO_COLUMN: Left | Right
+- TABBED: Tab-based sections
+- WIZARD: Step-by-step sequential
+
+### E2E Coverage
+- `features/cross-rule/ui-data-binding.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-html-harness-cross-rule.feature`

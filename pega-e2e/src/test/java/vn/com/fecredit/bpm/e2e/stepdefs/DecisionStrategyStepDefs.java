@@ -27,9 +27,13 @@ public class DecisionStrategyStepDefs {
     @Cho("hệ thống đã có Decision Table {string} với strategy ALL_HITS")
     public void dtAllHits(String name) { WorldContext.put("dtName", name); }
 
+    @Cho("hệ thống đã có Decision Table {string} với strategy FIRST_HIT")
+    public void dtFirstHit(String name) { WorldContext.put("dtName", name); }
+
     @Khi("tôi evaluate với inputs creditScore = {int}, loanAmount = {int}")
     public void evaluateDT(int creditScore, int loanAmount) {
-        resp(api().body(Map.of("inputs", Map.of("creditScore", creditScore, "loanAmount", loanAmount)))
+        resp(api().body(Map.of("className", "Work-Loan",
+                "inputs", Map.of("creditScore", creditScore, "loanAmount", loanAmount)))
             .post("/api/v1/decisions/table/" + WorldContext.get("dtName") + "/evaluate"));
     }
 
@@ -44,7 +48,8 @@ public class DecisionStrategyStepDefs {
 
     @Khi("tôi evaluate với inputs không match bất kỳ row nào")
     public void evaluateNoMatch() {
-        resp(api().body(Map.of("inputs", Map.of("creditScore", -999, "loanAmount", -999)))
+        resp(api().body(Map.of("className", "Work-Loan",
+                "inputs", Map.of("creditScore", -999, "loanAmount", -999)))
             .post("/api/v1/decisions/table/" + WorldContext.get("dtName") + "/evaluate"));
     }
 
@@ -61,7 +66,8 @@ public class DecisionStrategyStepDefs {
 
     @Khi("tôi evaluate với inputs hợp lệ")
     public void evaluateValidInputs() {
-        resp(api().body(Map.of("inputs", Map.of("creditScore", 700, "loanAmount", 300000)))
+        resp(api().body(Map.of("className", "Work-Loan",
+                "inputs", Map.of("creditScore", 700, "loanAmount", 300000)))
             .post("/api/v1/decisions/table/" + WorldContext.get("dtName") + "/evaluate"));
     }
 
@@ -80,7 +86,8 @@ public class DecisionStrategyStepDefs {
 
     @Khi("tôi evaluate Decision Tree {string} với creditScore = {int}")
     public void evaluateTree(String name, int creditScore) {
-        resp(api().body(Map.of("inputs", Map.of("creditScore", creditScore)))
+        resp(api().body(Map.of("className", "Work-Loan",
+                "inputs", Map.of("creditScore", creditScore)))
             .post("/api/v1/decisions/tree/" + name + "/evaluate"));
     }
 
@@ -94,7 +101,8 @@ public class DecisionStrategyStepDefs {
 
     @Khi("tôi evaluate với giá trị không match bất kỳ nhánh nào")
     public void evaluateTreeNoMatch() {
-        resp(api().body(Map.of("inputs", Map.of("creditScore", -1)))
+        // Send empty inputs so creditScore is null → no branch matches → otherwise
+        resp(api().body(Map.of("className", "Work-Loan", "inputs", Map.of()))
             .post("/api/v1/decisions/tree/" + WorldContext.get("treeName") + "/evaluate"));
     }
 
@@ -107,8 +115,9 @@ public class DecisionStrategyStepDefs {
 
     @Khi("tôi evaluate với A={word}, B={word}, C={word}")
     public void evaluateWhenRule(String a, String b, String c) {
-        resp(api().body(Map.of("conditions", Map.of("A", Boolean.parseBoolean(a),
-            "B", Boolean.parseBoolean(b), "C", Boolean.parseBoolean(c))))
+        resp(api().body(Map.of("className", "Work-Loan",
+                "conditions", Map.of("A", Boolean.parseBoolean(a),
+                    "B", Boolean.parseBoolean(b), "C", Boolean.parseBoolean(c))))
             .post("/api/v1/decisions/when/" + WorldContext.get("whenRuleName") + "/evaluate"));
     }
 

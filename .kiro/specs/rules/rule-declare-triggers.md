@@ -280,3 +280,51 @@ public record MatchCriterion(String sourceProperty, String targetProperty,
     String matchType, BigDecimal weight, BigDecimal threshold) {}
 // matchType: EXACT, FUZZY, PHONETIC, RANGE, CONTAINS
 ```
+
+
+---
+
+## Cross-Rule Interactions
+
+### Declare Trigger
+#### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Activity** | RunActivityAction — execute on save/delete |
+| **DataTransform** | RunDataTransformAction — transform data on event |
+
+#### Inbound
+- Fired automatically by case save (BEFORE/AFTER) or delete events
+- BEFORE triggers run in same transaction — can cancel operation
+- AFTER triggers run in separate transaction — for side effects
+
+### Declare OnChange
+#### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **DataTransform** | RUN_DATA_TRANSFORM action |
+| **Activity** | RUN_ACTIVITY action |
+| **Section** | REFRESH_SECTION action |
+
+#### Inbound
+- Fired when watched property value changes (old ≠ new)
+- Multiple property changes in same transaction → fires once
+
+### Declare Index
+#### Outbound
+- Creates/updates index entries in `declare_index_entries` table
+
+#### Inbound
+- Fired on case save — maintains searchable index for JSONB properties
+- Enables efficient search without exposed columns
+
+### Error Handling
+- Trigger Activity fails → BEFORE: operation cancelled. AFTER: error logged, case saved.
+- OnChange handler fails → error logged, property change committed
+- Index update fails → warning logged, search may return stale results
+
+### E2E Coverage
+- `features/cross-rule/declarative-triggers.feature` — 5 scenarios
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-triggers-cross-rule.feature`

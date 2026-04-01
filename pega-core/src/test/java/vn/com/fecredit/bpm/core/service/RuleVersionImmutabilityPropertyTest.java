@@ -13,6 +13,8 @@ import vn.com.fecredit.bpm.core.repository.RuleRepository;
 import java.time.Instant;
 import java.util.*;
 
+import static org.mockito.Mockito.mock;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -80,7 +82,7 @@ class RuleVersionImmutabilityPropertyTest {
         when(repo.save(any(Rule.class))).thenAnswer(inv -> inv.getArgument(0));
         when(validator.validate(any(), any())).thenReturn(List.of());
 
-        var service = new RuleManagementService(repo, validator);
+        var service = new RuleManagementService(repo, validator, mock(RulesetService.class));
 
         ObjectNode newContent = mapper.createObjectNode();
         newContent.put("updated", true);
@@ -117,7 +119,7 @@ class RuleVersionImmutabilityPropertyTest {
         when(repo.save(any(Rule.class))).thenAnswer(inv -> inv.getArgument(0));
         when(validator.validate(any(), any())).thenReturn(List.of());
 
-        var service = new RuleManagementService(repo, validator);
+        var service = new RuleManagementService(repo, validator, mock(RulesetService.class));
         String expectedVersion = RuleManagementService.incrementVersion(version);
 
         ObjectNode newContent = mapper.createObjectNode();
@@ -159,7 +161,7 @@ class RuleVersionImmutabilityPropertyTest {
         when(repo.save(any(Rule.class))).thenAnswer(inv -> inv.getArgument(0));
         when(validator.validate(any(), any())).thenReturn(List.of());
 
-        var service = new RuleManagementService(repo, validator);
+        var service = new RuleManagementService(repo, validator, mock(RulesetService.class));
 
         ObjectNode newContent = mapper.createObjectNode();
         newContent.put("updated", true);
@@ -202,7 +204,7 @@ class RuleVersionImmutabilityPropertyTest {
         when(repo.save(any(Rule.class))).thenAnswer(inv -> inv.getArgument(0));
         when(validator.validate(any(), any())).thenReturn(List.of());
 
-        var service = new RuleManagementService(repo, validator);
+        var service = new RuleManagementService(repo, validator, mock(RulesetService.class));
 
         ObjectNode newContent = mapper.createObjectNode();
         newContent.put("updated", true);

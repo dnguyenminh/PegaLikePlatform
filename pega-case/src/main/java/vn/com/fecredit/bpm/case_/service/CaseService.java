@@ -38,4 +38,10 @@ public interface CaseService {
     List<CaseInstance> searchByJsonProperty(String key, String value);
 
     List<CaseInstance> searchByJsonContains(String jsonFilter);
+
+    List<CaseInstance> getAllCases();
+
+    CaseInstance reopenCase(String caseId);
+
+    void deleteCase(String caseId);
 }

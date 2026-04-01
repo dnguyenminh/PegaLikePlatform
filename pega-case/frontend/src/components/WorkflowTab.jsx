@@ -151,6 +151,7 @@ export default function WorkflowTab({ stages, onChange, onSelect, onOpenProcess 
 
         {/* + Add stage */}
         <div
+          data-testid="add-stage-button"
           onClick={addStage}
           style={{
             minWidth: '120px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',

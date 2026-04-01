@@ -14,6 +14,12 @@ const SecurityDesigner      = lazy(() => import('./studio/SecurityDesigner.jsx')
 const AdminConsole          = lazy(() => import('./studio/AdminConsole.jsx'))
 const GenAIBlueprint        = lazy(() => import('./studio/GenAIBlueprint.jsx'))
 const PredictiveAnalyticsOps = lazy(() => import('./studio/PredictiveAnalyticsOps.jsx'))
+const ExpressionDesigner    = lazy(() => import('./studio/ExpressionDesigner.jsx'))
+const WhenRuleDesigner      = lazy(() => import('./studio/WhenRuleDesigner.jsx'))
+const HarnessDesigner       = lazy(() => import('./studio/HarnessDesigner.jsx'))
+const FlowActionDesigner   = lazy(() => import('./studio/FlowActionDesigner.jsx'))
+const CorrespondenceDesigner = lazy(() => import('./studio/CorrespondenceDesigner.jsx'))
+const RESTConnectorDesigner = lazy(() => import('./studio/RESTConnectorDesigner.jsx'))
 const GenericRuleDesigner   = lazy(() => import('./studio/GenericRuleDesigner.jsx'))
 
 export const routes = [
@@ -31,7 +37,13 @@ export const routes = [
   { path: '/admin-console/:className/:ruleName',        element: <AdminConsole /> },
   { path: '/gen-ai-blueprint/:className/:ruleName',     element: <GenAIBlueprint /> },
   { path: '/predictive-analytics/:className/:ruleName', element: <PredictiveAnalyticsOps /> },
-  { path: '/generic/:ruleType/:className/:ruleName',    element: <GenericRuleDesigner /> },
+  { path: '/expression-designer/:className/:ruleName',   element: <ExpressionDesigner /> },
+  { path: '/when-rule-designer/:className/:ruleName',    element: <WhenRuleDesigner /> },
+  { path: '/harness-designer/:className/:ruleName',            element: <HarnessDesigner /> },
+  { path: '/flow-action-designer/:className/:ruleName',       element: <FlowActionDesigner /> },
+  { path: '/correspondence-designer/:className/:ruleName',    element: <CorrespondenceDesigner /> },
+  { path: '/rest-connector-designer/:className/:ruleName',    element: <RESTConnectorDesigner /> },
+  { path: '/generic/:ruleType/:className/:ruleName',     element: <GenericRuleDesigner /> },
 ]
 
 export const navItems = [
@@ -49,5 +61,11 @@ export const navItems = [
   { label: 'Admin Console',        path: '/studio/admin-console',        icon: '🛠️' },
   { label: 'GenAI Blueprint',      path: '/studio/gen-ai-blueprint',     icon: '🤖' },
   { label: 'Predictive Analytics', path: '/studio/predictive-analytics', icon: '🔮' },
+  { label: 'Expression Designer', path: '/studio/expression-designer', icon: '📐' },
+  { label: 'When Rule Designer', path: '/studio/when-rule-designer', icon: '❓' },
+  { label: 'Harness Designer',   path: '/studio/harness-designer',         icon: '🖼️' },
+  { label: 'Flow Action Designer', path: '/studio/flow-action-designer',  icon: '▶️' },
+  { label: 'Correspondence',      path: '/studio/correspondence-designer', icon: '✉️' },
+  { label: 'REST Connector',      path: '/studio/rest-connector-designer', icon: '🌐' },
   { label: 'All Rules (Generic)',  path: '/studio/generic/Rule-Obj-Class/Default/ExampleClass', icon: '🔍' },
 ]

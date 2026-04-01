@@ -177,12 +177,12 @@ class RuleControllerTest {
         void createRule_success() throws Exception {
             when(ruleManagementService.createRule(
                     eq("Rule-Connect-REST"), eq("GetCustomer"), eq("Work-Loan"),
-                    any(JsonNode.class), any(), eq("system")))
+                    any(JsonNode.class), any(), any(), any(), eq("system")))
                     .thenReturn(sampleRule);
 
             var request = new CreateRuleRequest(
                     "Rule-Connect-REST", "GetCustomer", "Work-Loan",
-                    sampleContent, UUID.randomUUID());
+                    sampleContent, UUID.randomUUID(), null, null);
 
             mockMvc.perform(post("/api/v1/rules")
                             .contentType(MediaType.APPLICATION_JSON)
@@ -198,13 +198,13 @@ class RuleControllerTest {
         @Test
         @DisplayName("returns 400 when validation fails")
         void createRule_validationError() throws Exception {
-            when(ruleManagementService.createRule(any(), any(), any(), any(), any(), any()))
+            when(ruleManagementService.createRule(any(), any(), any(), any(), any(), any(), any(), any()))
                     .thenThrow(new RuleValidationException(List.of(
                             "Missing required field 'serviceURL' for rule type 'Rule-Connect-REST'")));
 
             var request = new CreateRuleRequest(
                     "Rule-Connect-REST", "GetCustomer", "Work-Loan",
-                    objectMapper.createObjectNode(), null);
+                    objectMapper.createObjectNode(), null, null, null);
 
             mockMvc.perform(post("/api/v1/rules")
                             .contentType(MediaType.APPLICATION_JSON)

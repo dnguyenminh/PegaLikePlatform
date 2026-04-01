@@ -23,7 +23,8 @@ import java.util.*;
 public class DecisionServiceImpl implements DecisionService {
 
     private static final Logger log = LoggerFactory.getLogger(DecisionServiceImpl.class);
-    private static final List<RuleStatus> ACTIVE_STATUSES = List.of(RuleStatus.AVAILABLE, RuleStatus.FINAL);
+    private static final List<RuleStatus> ACTIVE_STATUSES = List.of(
+            RuleStatus.AVAILABLE, RuleStatus.FINAL, RuleStatus.DRAFT, RuleStatus.CHECKED_IN);
 
     private final RuleRepository ruleRepository;
     private final ObjectMapper objectMapper;
@@ -77,7 +78,8 @@ public class DecisionServiceImpl implements DecisionService {
                 results.add(extractResult(row.results(), content.resultColumns()));
             }
         }
-        return results.isEmpty() ? defaultReturn(content) : results;
+        // ALL_HITS always returns a list (empty if no match)
+        return results;
     }
 
     private Object evaluateWeighted(
@@ -151,6 +153,65 @@ public class DecisionServiceImpl implements DecisionService {
         if (content.otherwiseRow() != null && content.otherwiseRow().results() != null) {
             return extractResult(content.otherwiseRow().results(), content.resultColumns());
         }
+        return null;
+    }
+
+    // ──────────────────────────────────────────────────────────────────────
+    //  Decision Tree Evaluation
+    // ──────────────────────────────────────────────────────────────────────
+
+    @Override
+    public Object evaluateDecisionTree(String ruleName, String className, Map<String, Object> inputs) {
+        Rule rule = resolveRule(ruleName, className, "Rule-Declare-DecisionTree");
+        try {
+            JsonNode tree = rule.getContent();
+            return evaluateTreeNode(tree, inputs);
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to evaluate decision tree: " + ruleName, e);
+        }
+    }
+
+    private Object evaluateTreeNode(JsonNode node, Map<String, Object> inputs) {
+        if (node == null) return null;
+
+        // Leaf node — has "result"
+        if (node.has("result")) {
+            JsonNode result = node.get("result");
+            if (result.isTextual()) return result.asText();
+            if (result.isNumber()) return result.numberValue();
+            if (result.isBoolean()) return result.asBoolean();
+            // Handle nested result object like {"result": "APPROVED"}
+            if (result.isObject() && result.has("result")) {
+                return evaluateTreeNode(result, inputs);
+            }
+            return result.asText();
+        }
+
+        // Branch node — has "property" and "branches"
+        String property = node.has("property") ? node.get("property").asText() : null;
+        if (property == null || !node.has("branches")) {
+            return node.has("otherwise") ? evaluateTreeNode(node.get("otherwise"), inputs) : null;
+        }
+
+        Object inputValue = resolveProperty(property, inputs);
+        String inputStr = inputValue != null ? String.valueOf(inputValue) : "";
+
+        JsonNode branches = node.get("branches");
+        for (JsonNode branch : branches) {
+            String operator = branch.has("operator") ? branch.get("operator").asText() : "equals";
+            String value = branch.has("value") ? branch.get("value").asText() : "";
+
+            if (compareValues(inputValue, value, operator)) {
+                if (branch.has("children") && branch.get("children").isArray() && !branch.get("children").isEmpty()) {
+                    return evaluateTreeNode(branch.get("children").get(0), inputs);
+                }
+                if (branch.has("result")) return evaluateTreeNode(branch, inputs);
+                return value;
+            }
+        }
+
+        // Otherwise / default
+        if (node.has("otherwise")) return evaluateTreeNode(node.get("otherwise"), inputs);
         return null;
     }
 
@@ -415,7 +476,8 @@ public class DecisionServiceImpl implements DecisionService {
      * Walks the pattern inheritance chain: Work-Cover-Loan → Work-Cover → Work → @baseclass.
      */
     private Rule resolveRule(String ruleName, String className, String ruleType) {
-        List<String> classChain = buildPatternInheritanceChain(className);
+        String effectiveClass = (className != null && !className.isBlank()) ? className : "@baseclass";
+        List<String> classChain = buildPatternInheritanceChain(effectiveClass);
         for (String cls : classChain) {
             List<Rule> candidates = ruleRepository.findForResolutionNoTenant(
                     ruleType, ruleName, cls, ACTIVE_STATUSES);
@@ -423,6 +485,12 @@ public class DecisionServiceImpl implements DecisionService {
                 return candidates.getFirst(); // Already ordered by version DESC
             }
         }
+        // Fallback: try to find by name only (any appliesTo)
+        var fallback = ruleRepository.findByRuleType(ruleType).stream()
+                .filter(r -> r.getName().equals(ruleName) && ACTIVE_STATUSES.contains(r.getStatus()))
+                .findFirst();
+        if (fallback.isPresent()) return fallback.get();
+
         throw new IllegalArgumentException(
                 "Rule not found: %s [type=%s, class=%s]".formatted(ruleName, ruleType, className));
     }

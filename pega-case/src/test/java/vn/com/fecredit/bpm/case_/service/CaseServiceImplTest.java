@@ -275,13 +275,14 @@ class CaseServiceImplTest {
         }
 
         @Test
-        @DisplayName("should reject update on resolved case")
-        void updateCaseData_resolvedCase_throws() {
+        @DisplayName("should allow update on resolved case")
+        void updateCaseData_resolvedCase_allowed() {
             var ci = buildCase("C-10001", "Resolved-Rejected");
             when(caseRepo.findByCaseId("C-10001")).thenReturn(Optional.of(ci));
+            when(caseRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
-            assertThrows(IllegalStateException.class,
-                    () -> service.updateCaseData("C-10001", mapper.createObjectNode()));
+            var result = service.updateCaseData("C-10001", mapper.createObjectNode());
+            assertNotNull(result);
         }
     }
 

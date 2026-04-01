@@ -34,7 +34,7 @@ import java.util.concurrent.TimeUnit;
 public class RuleResolverImpl implements RuleResolver {
 
     private static final List<RuleStatus> RESOLVABLE_STATUSES =
-            List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN);
+            List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN, RuleStatus.DRAFT);
 
     private final RuleRepository ruleRepository;
     private final ClassHierarchyService classHierarchyService;

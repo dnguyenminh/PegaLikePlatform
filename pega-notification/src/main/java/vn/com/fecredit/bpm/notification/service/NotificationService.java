@@ -119,4 +119,26 @@ public class NotificationService {
         prefs.setUpdatedAt(Instant.now());
         preferenceRepo.save(prefs);
     }
+
+    /** Simple notification send for E2E tests — creates in-app notification directly. */
+    public void sendSimple(String channel, String recipientId, String message) {
+        if ("IN_APP".equalsIgnoreCase(channel)) {
+            var notification = new InAppNotificationEntity();
+            notification.setOperatorId(recipientId);
+            notification.setTitle("Notification");
+            notification.setMessage(message);
+            notification.setRead(false);
+            notification.setCreatedAt(Instant.now());
+            inAppRepo.save(notification);
+        }
+        // Log the notification
+        var logEntry = new NotificationLogEntity();
+        logEntry.setChannel(channel);
+        logEntry.setRecipient(recipientId);
+        logEntry.setSubject("Notification");
+        logEntry.setBody(message);
+        logEntry.setStatus("PENDING");
+        logEntry.setSentAt(Instant.now());
+        logRepo.save(logEntry);
+    }
 }

@@ -306,3 +306,49 @@ public record StepResult(int stepNumber, String status, Duration duration, Strin
 - Step grid: step number, method, target, expression, when condition
 - Parameter editor: name, type, mode (IN/OUT/IN_OUT)
 - Step types: Property-Set, Obj-Save, Obj-Delete, Obj-Open, Connect-*, Page-New, Page-Remove, Call, Branch, Loop
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound (This Rule Calls)
+
+| Target Rule | Mechanism | Data Flow | Error Handling |
+|-------------|-----------|-----------|----------------|
+| **Activity** | `Call` step with activityName param | IN/OUT parameters mapped by name. Child Activity shares parent clipboard. | Child failure → parent step FAIL. `jumpToStep` redirects if configured. |
+| **DataTransform** | `Apply-DataTransform` step | Current clipboard page passed as context. DT modifies properties in-place. | DT error → step FAIL. Properties may be partially modified. |
+| **Connector REST** | `Connect-REST` step | Request mapping builds HTTP request from clipboard. Response mapping writes back. | Timeout → step FAIL (Resilience4j TimeLimiter). Circuit breaker OPEN → 503. |
+| **Connector SQL** | `Connect-SQL` step | Parameter binding from clipboard properties. ResultSet mapped to page/pageList. | SQL error → step FAIL. Connection pool exhaustion → timeout. |
+| **When Rule** | `Branch` step with whenRule ref | Clipboard properties evaluated against When conditions. Returns boolean. | When Rule not found → step FAIL. Invalid expression → false. |
+| **DataPage** | `Page-Load` step | DataPage name resolved, data loaded into clipboard page. | DataPage source fails → empty page returned, warning logged. |
+
+### Inbound (Called By)
+
+| Caller | When | Context |
+|--------|------|---------|
+| **Flow** (UtilityShape) | Flow reaches UtilityShape | Case clipboard as context. Activity executes synchronously. |
+| **Flow** (RunInBackgroundShape) | Async execution | Separate Virtual Thread. Fire-and-forget or wait. |
+| **FlowAction** | Pre/post processing on assignment submit | Case clipboard. Pre runs before flow advance, post runs after. |
+| **Declare Trigger** | On case save/delete (BEFORE or AFTER) | BEFORE: same transaction, can cancel. AFTER: separate transaction. |
+| **Declare OnChange** | Property value changes | Synchronous in same transaction. Watched properties trigger. |
+| **SLA Escalation** | Goal/deadline/passed-deadline exceeded | RunActivity action in escalation config. Case context. |
+| **Strategy** | Custom scoring component | Candidate data as input. Score as output. |
+| **Agent** (Agentic AI) | Tool execution in agent loop | Agent provides tool input. Activity returns tool output. |
+
+### Error Handling
+- `continueOnError=true` on step → next step executes despite failure
+- `continueOnError=false` (default) → Activity aborts, status=FAIL
+- `jumpToStep` on error → redirects to specified step number (exception handling)
+- Nested Activity failure propagates to parent unless caught
+
+### Performance
+- **Guardrail**: Max 30 steps per Activity (Pega best practice)
+- Prefer DataTransform over Activity for simple property mapping
+- Use `RunInBackgroundShape` for long-running Activities (async Virtual Thread)
+- Activity with Java step triggers guardrail warning
+
+### E2E Test Coverage
+- `features/cross-rule/activity-calls-rules.feature` — 5 scenarios
+- `features/cross-rule/integration-chain.feature` — Activity in connector chains
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-activity-cross-rule.feature`

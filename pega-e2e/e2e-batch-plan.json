@@ -1,0 +1,911 @@
+{
+  "total_scenarios": 898,
+  "total_batches": 85,
+  "qa_assignments": {
+    "QA-1": {
+      "scenarios": 223,
+      "batch_ids": [
+        1,
+        7,
+        10,
+        17,
+        20,
+        22,
+        26,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        54,
+        58,
+        62,
+        66,
+        69,
+        73,
+        79,
+        82
+      ]
+    },
+    "QA-2": {
+      "scenarios": 224,
+      "batch_ids": [
+        2,
+        6,
+        11,
+        13,
+        15,
+        18,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        77,
+        80,
+        83
+      ]
+    },
+    "QA-3": {
+      "scenarios": 222,
+      "batch_ids": [
+        3,
+        5,
+        12,
+        14,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63,
+        67,
+        71,
+        74,
+        78,
+        84
+      ]
+    },
+    "QA-4": {
+      "scenarios": 229,
+      "batch_ids": [
+        4,
+        8,
+        9,
+        16,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57,
+        61,
+        65,
+        70,
+        75,
+        76,
+        81,
+        85
+      ]
+    }
+  },
+  "batches": [
+    {
+      "id": 1,
+      "qa": "QA-1",
+      "scenarios": 11,
+      "files": [
+        "features/agentic/blueprint-copilot.feature",
+        "features/authentication/login.feature",
+        "features/authentication/portal_redirect.feature"
+      ]
+    },
+    {
+      "id": 2,
+      "qa": "QA-2",
+      "scenarios": 10,
+      "files": [
+        "features/background/job-queue-processing.feature",
+        "features/case/alternate-stage-reopen.feature"
+      ]
+    },
+    {
+      "id": 3,
+      "qa": "QA-3",
+      "scenarios": 5,
+      "files": [
+        "features/case/assignment-actions.feature"
+      ]
+    },
+    {
+      "id": 4,
+      "qa": "QA-4",
+      "scenarios": 11,
+      "files": [
+        "features/case/assignment-routing.feature",
+        "features/case/case-hierarchy.feature"
+      ]
+    },
+    {
+      "id": 5,
+      "qa": "QA-3",
+      "scenarios": 16,
+      "files": [
+        "features/case/case-lifecycle.feature"
+      ]
+    },
+    {
+      "id": 6,
+      "qa": "QA-2",
+      "scenarios": 11,
+      "files": [
+        "features/case/case-locking.feature",
+        "features/case/case_management.feature",
+        "features/case/pulse-attachments.feature"
+      ]
+    },
+    {
+      "id": 7,
+      "qa": "QA-1",
+      "scenarios": 10,
+      "files": [
+        "features/core/circumstance-rules.feature",
+        "features/core/class-hierarchy.feature"
+      ]
+    },
+    {
+      "id": 8,
+      "qa": "QA-4",
+      "scenarios": 8,
+      "files": [
+        "features/core/event-bus.feature",
+        "features/core/feature-toggle-settings.feature"
+      ]
+    },
+    {
+      "id": 9,
+      "qa": "QA-4",
+      "scenarios": 14,
+      "files": [
+        "features/core/rule-crud.feature"
+      ]
+    },
+    {
+      "id": 10,
+      "qa": "QA-1",
+      "scenarios": 14,
+      "files": [
+        "features/core/rule-resolution.feature"
+      ]
+    },
+    {
+      "id": 11,
+      "qa": "QA-2",
+      "scenarios": 6,
+      "files": [
+        "features/data/clipboard-operations.feature"
+      ]
+    },
+    {
+      "id": 12,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/data/data-page-transform.feature"
+      ]
+    },
+    {
+      "id": 13,
+      "qa": "QA-2",
+      "scenarios": 5,
+      "files": [
+        "features/data/declare-rules.feature",
+        "features/decision/business_rules.feature"
+      ]
+    },
+    {
+      "id": 14,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/decision/decision-evaluation.feature"
+      ]
+    },
+    {
+      "id": 15,
+      "qa": "QA-2",
+      "scenarios": 7,
+      "files": [
+        "features/decision/decision-strategies.feature"
+      ]
+    },
+    {
+      "id": 16,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/devops/rap-branch-guardrail.feature",
+        "features/dx/dx-api.feature"
+      ]
+    },
+    {
+      "id": 17,
+      "qa": "QA-1",
+      "scenarios": 9,
+      "files": [
+        "features/integration/connector-execution.feature",
+        "features/integration/mapping-parsing.feature"
+      ]
+    },
+    {
+      "id": 18,
+      "qa": "QA-2",
+      "scenarios": 14,
+      "files": [
+        "features/journey/developer-creates-app.feature"
+      ]
+    },
+    {
+      "id": 19,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/journey/developer-full-journey.feature"
+      ]
+    },
+    {
+      "id": 20,
+      "qa": "QA-1",
+      "scenarios": 5,
+      "files": [
+        "features/journey/full-loan-journey.feature"
+      ]
+    },
+    {
+      "id": 21,
+      "qa": "QA-4",
+      "scenarios": 10,
+      "files": [
+        "features/journey/loan-application-journey.feature"
+      ]
+    },
+    {
+      "id": 22,
+      "qa": "QA-1",
+      "scenarios": 11,
+      "files": [
+        "features/journey/security-boundaries.feature"
+      ]
+    },
+    {
+      "id": 23,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/monitoring/metrics-audit.feature",
+        "features/notification/notification-channels.feature"
+      ]
+    },
+    {
+      "id": 24,
+      "qa": "QA-2",
+      "scenarios": 11,
+      "files": [
+        "features/notification/notification.feature",
+        "features/reporting/report-execution.feature"
+      ]
+    },
+    {
+      "id": 25,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/01-process-logic/rule-obj-activity.feature",
+        "features/rules/01-process-logic/rule-obj-flow.feature"
+      ]
+    },
+    {
+      "id": 26,
+      "qa": "QA-1",
+      "scenarios": 10,
+      "files": [
+        "features/rules/01-process-logic/rule-obj-flowaction.feature",
+        "features/rules/02-ui-constellation/rule-html-harness.feature"
+      ]
+    },
+    {
+      "id": 27,
+      "qa": "QA-3",
+      "scenarios": 9,
+      "files": [
+        "features/rules/02-ui-constellation/rule-html-property.feature",
+        "features/rules/02-ui-constellation/rule-html-section.feature"
+      ]
+    },
+    {
+      "id": 28,
+      "qa": "QA-2",
+      "scenarios": 10,
+      "files": [
+        "features/rules/02-ui-constellation/rule-navigation.feature",
+        "features/rules/02-ui-constellation/rule-obj-harness.feature",
+        "features/rules/02-ui-constellation/rule-obj-section.feature"
+      ]
+    },
+    {
+      "id": 29,
+      "qa": "QA-4",
+      "scenarios": 9,
+      "files": [
+        "features/rules/02-ui-constellation/rule-ui-component.feature",
+        "features/rules/02-ui-constellation/rule-ui-control.feature",
+        "features/rules/02-ui-constellation/rule-ui-portal.feature"
+      ]
+    },
+    {
+      "id": 30,
+      "qa": "QA-1",
+      "scenarios": 7,
+      "files": [
+        "features/rules/02-ui-constellation/rule-ui-theme.feature",
+        "features/rules/02-ui-constellation/rule-uitemplate.feature"
+      ]
+    },
+    {
+      "id": 31,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/rules/03-core-data-model/rule-declare-pages.feature",
+        "features/rules/03-core-data-model/rule-obj-class.feature"
+      ]
+    },
+    {
+      "id": 32,
+      "qa": "QA-2",
+      "scenarios": 9,
+      "files": [
+        "features/rules/03-core-data-model/rule-obj-property.feature",
+        "features/rules/04-decision-logic/rule-decision-decisiontree.feature"
+      ]
+    },
+    {
+      "id": 33,
+      "qa": "QA-4",
+      "scenarios": 9,
+      "files": [
+        "features/rules/04-decision-logic/rule-declare-decisiontable.feature",
+        "features/rules/04-decision-logic/rule-declare-decisiontree.feature"
+      ]
+    },
+    {
+      "id": 34,
+      "qa": "QA-1",
+      "scenarios": 12,
+      "files": [
+        "features/rules/04-decision-logic/rule-declare-expressions.feature",
+        "features/rules/04-decision-logic/rule-declare-when.feature",
+        "features/rules/04-decision-logic/rule-obj-mapvalue.feature"
+      ]
+    },
+    {
+      "id": 35,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/rules/04-decision-logic/rule-obj-validate.feature",
+        "features/rules/04-decision-logic/rule-obj-when.feature"
+      ]
+    },
+    {
+      "id": 36,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/rules/05-integration-connectors/rule-connect-cassandra.feature",
+        "features/rules/05-integration-connectors/rule-connect-cmis.feature",
+        "features/rules/05-integration-connectors/rule-connect-dotnet.feature"
+      ]
+    },
+    {
+      "id": 37,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/05-integration-connectors/rule-connect-ejb.feature",
+        "features/rules/05-integration-connectors/rule-connect-file.feature",
+        "features/rules/05-integration-connectors/rule-connect-hbase.feature"
+      ]
+    },
+    {
+      "id": 38,
+      "qa": "QA-1",
+      "scenarios": 12,
+      "files": [
+        "features/rules/05-integration-connectors/rule-connect-http.feature",
+        "features/rules/05-integration-connectors/rule-connect-java.feature",
+        "features/rules/05-integration-connectors/rule-connect-jms.feature"
+      ]
+    },
+    {
+      "id": 39,
+      "qa": "QA-3",
+      "scenarios": 12,
+      "files": [
+        "features/rules/05-integration-connectors/rule-connect-kafka.feature",
+        "features/rules/05-integration-connectors/rule-connect-mq.feature",
+        "features/rules/05-integration-connectors/rule-connect-odata.feature"
+      ]
+    },
+    {
+      "id": 40,
+      "qa": "QA-2",
+      "scenarios": 9,
+      "files": [
+        "features/rules/05-integration-connectors/rule-connect-rest.feature",
+        "features/rules/05-integration-connectors/rule-connect-sap.feature"
+      ]
+    },
+    {
+      "id": 41,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/05-integration-connectors/rule-connect-soap.feature",
+        "features/rules/05-integration-connectors/rule-connect-sql.feature",
+        "features/rules/06-integration-services/rule-service-ejb.feature"
+      ]
+    },
+    {
+      "id": 42,
+      "qa": "QA-1",
+      "scenarios": 12,
+      "files": [
+        "features/rules/06-integration-services/rule-service-email.feature",
+        "features/rules/06-integration-services/rule-service-file.feature",
+        "features/rules/06-integration-services/rule-service-http.feature"
+      ]
+    },
+    {
+      "id": 43,
+      "qa": "QA-3",
+      "scenarios": 12,
+      "files": [
+        "features/rules/06-integration-services/rule-service-java.feature",
+        "features/rules/06-integration-services/rule-service-jms.feature",
+        "features/rules/06-integration-services/rule-service-mq.feature"
+      ]
+    },
+    {
+      "id": 44,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/rules/06-integration-services/rule-service-rest.feature",
+        "features/rules/06-integration-services/rule-service-soap.feature",
+        "features/rules/07-integration-mapping/rule-map-json.feature"
+      ]
+    },
+    {
+      "id": 45,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/07-integration-mapping/rule-map-structured.feature",
+        "features/rules/07-integration-mapping/rule-map-xml.feature",
+        "features/rules/07-integration-mapping/rule-parse-delimited.feature"
+      ]
+    },
+    {
+      "id": 46,
+      "qa": "QA-1",
+      "scenarios": 12,
+      "files": [
+        "features/rules/07-integration-mapping/rule-parse-excel.feature",
+        "features/rules/07-integration-mapping/rule-parse-json.feature",
+        "features/rules/07-integration-mapping/rule-parse-structured.feature"
+      ]
+    },
+    {
+      "id": 47,
+      "qa": "QA-3",
+      "scenarios": 12,
+      "files": [
+        "features/rules/07-integration-mapping/rule-parse-xml.feature",
+        "features/rules/08-background/rule-async-jobscheduler.feature",
+        "features/rules/08-background/rule-async-queueprocessor.feature"
+      ]
+    },
+    {
+      "id": 48,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/rules/09-security-rbac/rule-access-attribute.feature",
+        "features/rules/09-security-rbac/rule-access-deny-obj.feature",
+        "features/rules/09-security-rbac/rule-access-policy.feature"
+      ]
+    },
+    {
+      "id": 49,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/09-security-rbac/rule-access-privilege.feature",
+        "features/rules/09-security-rbac/rule-access-role-name.feature",
+        "features/rules/09-security-rbac/rule-access-role-obj.feature"
+      ]
+    },
+    {
+      "id": 50,
+      "qa": "QA-1",
+      "scenarios": 12,
+      "files": [
+        "features/rules/09-security-rbac/rule-access-setting.feature",
+        "features/rules/09-security-rbac/rule-access-when.feature",
+        "features/rules/10-security-sso/rule-security-kek.feature"
+      ]
+    },
+    {
+      "id": 51,
+      "qa": "QA-3",
+      "scenarios": 12,
+      "files": [
+        "features/rules/10-security-sso/rule-security-oauthprovider.feature",
+        "features/rules/10-security-sso/rule-security-oidcprofile.feature",
+        "features/rules/10-security-sso/rule-security-samlauthprofile.feature"
+      ]
+    },
+    {
+      "id": 52,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/rules/11-reporting/rule-obj-report-definition.feature",
+        "features/rules/12-ai-agentic/rule-agentic-copilot.feature",
+        "features/rules/12-ai-agentic/rule-decision-adaptivemodel.feature"
+      ]
+    },
+    {
+      "id": 53,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/12-ai-agentic/rule-decision-contactpolicy.feature",
+        "features/rules/12-ai-agentic/rule-decision-context.feature",
+        "features/rules/12-ai-agentic/rule-decision-predictivemodel.feature",
+        "features/rules/12-ai-agentic/rule-decision-scorecard.feature"
+      ]
+    },
+    {
+      "id": 54,
+      "qa": "QA-1",
+      "scenarios": 11,
+      "files": [
+        "features/rules/12-ai-agentic/rule-decision-strategy.feature",
+        "features/rules/12-ai-agentic/rule-decision-textanalyzer.feature",
+        "features/rules/13-case-management/rule-obj-attachresource.feature"
+      ]
+    },
+    {
+      "id": 55,
+      "qa": "QA-3",
+      "scenarios": 11,
+      "files": [
+        "features/rules/13-case-management/rule-obj-casetype.feature",
+        "features/rules/13-case-management/rule-obj-cover.feature"
+      ]
+    },
+    {
+      "id": 56,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/rules/13-case-management/rule-obj-folder.feature",
+        "features/rules/13-case-management/rule-obj-servicelevelagreement.feature",
+        "features/rules/13-case-management/rule-obj-sladefinition.feature"
+      ]
+    },
+    {
+      "id": 57,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/13-case-management/rule-obj-ticket.feature",
+        "features/rules/13-case-management/rule-obj-worklink.feature",
+        "features/rules/14-declarative/rule-declare-casematch.feature"
+      ]
+    },
+    {
+      "id": 58,
+      "qa": "QA-1",
+      "scenarios": 11,
+      "files": [
+        "features/rules/14-declarative/rule-declare-collection.feature",
+        "features/rules/14-declarative/rule-declare-index.feature",
+        "features/rules/14-declarative/rule-declare-onchange.feature"
+      ]
+    },
+    {
+      "id": 59,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/rules/14-declarative/rule-declare-trigger.feature",
+        "features/rules/14-declarative/rule-obj-datatransform.feature"
+      ]
+    },
+    {
+      "id": 60,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/rules/15-organization/rule-admin-patch.feature",
+        "features/rules/15-organization/rule-admin-product.feature",
+        "features/rules/15-organization/rule-application.feature"
+      ]
+    },
+    {
+      "id": 61,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/15-organization/rule-deployment-pipeline.feature",
+        "features/rules/15-organization/rule-deployment-profile.feature",
+        "features/rules/15-organization/rule-organization.feature",
+        "features/rules/15-organization/rule-orgdivision.feature"
+      ]
+    },
+    {
+      "id": 62,
+      "qa": "QA-1",
+      "scenarios": 11,
+      "files": [
+        "features/rules/15-organization/rule-orgunit.feature",
+        "features/rules/15-organization/rule-ruleset-name.feature",
+        "features/rules/15-organization/rule-ruleset-version.feature"
+      ]
+    },
+    {
+      "id": 63,
+      "qa": "QA-3",
+      "scenarios": 12,
+      "files": [
+        "features/rules/15-organization/rule-ruleset.feature",
+        "features/rules/16-ux-localization/rule-html-paragraph.feature",
+        "features/rules/16-ux-localization/rule-message.feature"
+      ]
+    },
+    {
+      "id": 64,
+      "qa": "QA-2",
+      "scenarios": 11,
+      "files": [
+        "features/rules/16-ux-localization/rule-obj-activitytype.feature",
+        "features/rules/16-ux-localization/rule-obj-fieldvalue.feature",
+        "features/rules/17-file-assets/rule-file-binary.feature"
+      ]
+    },
+    {
+      "id": 65,
+      "qa": "QA-4",
+      "scenarios": 11,
+      "files": [
+        "features/rules/17-file-assets/rule-file-text.feature",
+        "features/rules/18-routing/rule-obj-skill.feature",
+        "features/rules/18-routing/rule-obj-workbasket.feature"
+      ]
+    },
+    {
+      "id": 66,
+      "qa": "QA-1",
+      "scenarios": 10,
+      "files": [
+        "features/rules/18-routing/rule-router-tocaseworker.feature",
+        "features/rules/18-routing/rule-router-toreportingmanager.feature",
+        "features/rules/18-routing/rule-router-toskilledgroup.feature"
+      ]
+    },
+    {
+      "id": 67,
+      "qa": "QA-3",
+      "scenarios": 11,
+      "files": [
+        "features/rules/18-routing/rule-router-toworkbasket.feature",
+        "features/rules/18-routing/rule-router-toworklist.feature",
+        "features/rules/19-notification/rule-obj-corr.feature"
+      ]
+    },
+    {
+      "id": 68,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/rules/20-circumstance/rule-circumstance-definition.feature",
+        "features/rules/20-circumstance/rule-circumstance-template.feature",
+        "features/rules/20-circumstance/rule-circumstance.feature"
+      ]
+    },
+    {
+      "id": 69,
+      "qa": "QA-1",
+      "scenarios": 12,
+      "files": [
+        "features/rules/21-admin/rule-admin-agent.feature",
+        "features/rules/21-admin/rule-admin-agilestudio.feature",
+        "features/rules/21-admin/rule-admin-authprofile.feature",
+        "features/rules/21-admin/rule-admin-cert.feature"
+      ]
+    },
+    {
+      "id": 70,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/rules/21-admin/rule-admin-db-name.feature",
+        "features/rules/21-admin/rule-admin-db-table.feature",
+        "features/rules/21-admin/rule-admin-dictionary.feature",
+        "features/rules/21-admin/rule-admin-email-account.feature"
+      ]
+    },
+    {
+      "id": 71,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/rules/21-admin/rule-admin-feature.feature",
+        "features/rules/21-admin/rule-admin-jms-transport.feature",
+        "features/rules/21-admin/rule-admin-jndi-server.feature"
+      ]
+    },
+    {
+      "id": 72,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/rules/21-admin/rule-admin-mq-message.feature",
+        "features/rules/21-admin/rule-admin-mq-server.feature",
+        "features/rules/21-admin/rule-admin-purgearchive.feature",
+        "features/rules/21-admin/rule-admin-release.feature"
+      ]
+    },
+    {
+      "id": 73,
+      "qa": "QA-1",
+      "scenarios": 12,
+      "files": [
+        "features/rules/21-admin/rule-admin-requestorpool.feature",
+        "features/rules/21-admin/rule-admin-requestortype.feature",
+        "features/rules/21-admin/rule-admin-security-dictionary.feature",
+        "features/rules/21-admin/rule-admin-service-package.feature"
+      ]
+    },
+    {
+      "id": 74,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/rules/21-admin/rule-admin-system-node.feature",
+        "features/rules/21-admin/rule-admin-system-settings.feature",
+        "features/rules/21-admin/rule-admin-system.feature"
+      ]
+    },
+    {
+      "id": 75,
+      "qa": "QA-4",
+      "scenarios": 6,
+      "files": [
+        "features/rules/21-admin/rule-ruletest-case.feature",
+        "features/rules/21-admin/rule-ruletest-suite.feature"
+      ]
+    },
+    {
+      "id": 76,
+      "qa": "QA-4",
+      "scenarios": 8,
+      "files": [
+        "features/security/abac-accessgroup.feature"
+      ]
+    },
+    {
+      "id": 77,
+      "qa": "QA-2",
+      "scenarios": 7,
+      "files": [
+        "features/security/jwt-validation.feature",
+        "features/security/portal-enforcement.feature"
+      ]
+    },
+    {
+      "id": 78,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/security/rbac.feature",
+        "features/security/tenant-isolation.feature"
+      ]
+    },
+    {
+      "id": 79,
+      "qa": "QA-1",
+      "scenarios": 7,
+      "files": [
+        "features/shell/navigation.feature"
+      ]
+    },
+    {
+      "id": 80,
+      "qa": "QA-2",
+      "scenarios": 6,
+      "files": [
+        "features/sla/sla-escalation.feature"
+      ]
+    },
+    {
+      "id": 81,
+      "qa": "QA-4",
+      "scenarios": 12,
+      "files": [
+        "features/sla/sla-management.feature",
+        "features/sla/sla_dashboard.feature"
+      ]
+    },
+    {
+      "id": 82,
+      "qa": "QA-1",
+      "scenarios": 12,
+      "files": [
+        "features/ui/case-type-designer-interactions.feature",
+        "features/ui/case-type-designer.feature",
+        "features/ui/flow-designer-interactions.feature"
+      ]
+    },
+    {
+      "id": 83,
+      "qa": "QA-2",
+      "scenarios": 12,
+      "files": [
+        "features/ui/flow-designer.feature",
+        "features/ui/operator-full-journey.feature",
+        "features/ui/operator-portal.feature",
+        "features/ui/operator-worklist-caseworker.feature"
+      ]
+    },
+    {
+      "id": 84,
+      "qa": "QA-3",
+      "scenarios": 10,
+      "files": [
+        "features/workflow/flow-advanced.feature"
+      ]
+    },
+    {
+      "id": 85,
+      "qa": "QA-4",
+      "scenarios": 11,
+      "files": [
+        "features/workflow/flow-execution.feature",
+        "features/workflow/workflow_management.feature"
+      ]
+    }
+  ]
+}

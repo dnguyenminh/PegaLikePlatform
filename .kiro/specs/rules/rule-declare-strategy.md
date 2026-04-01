@@ -53,3 +53,37 @@ public record AdaptiveModelContent(
 - Connection editor
 - Prioritization expression builder
 - Test panel: evaluate strategy with sample data
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Component | Data Flow |
+|--------|-----------|-----------|
+| **DataPage** | DataImport | Load candidate actions list |
+| **DecisionTable** | Score | Calculate propensity score per candidate |
+| **When Rule** | Filter | Remove candidates that don't match criteria |
+| **Adaptive Model** | Score | ML-based propensity scoring |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Flow** (DecisionShape) | NBA evaluation during case processing |
+| **Activity** | Explicit strategy evaluation |
+| **Real-time API** | Web banner, next-best-action widget |
+
+### Pipeline
+DataImport → Filter → Score → Prioritize → Arbitrate → Output
+
+### Arbitration Types
+- HIGHEST_SCORE: deterministic, always picks top score
+- WEIGHTED_RANDOM: probabilistic, weighted by score
+- ROUND_ROBIN: rotate through top candidates
+
+### E2E Coverage
+- `features/cross-rule/decision-composition.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-strategy-cross-rule.feature`

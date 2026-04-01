@@ -65,6 +65,12 @@ public class RuleContentValidator {
                 errors.add("Missing required field '%s' for rule type '%s'".formatted(field, ruleType));
             }
         }
+
+        // Flow-specific validation: must have START shape, no orphan shapes
+        if ("Rule-Obj-Flow".equals(ruleType) && errors.isEmpty()) {
+            errors.addAll(validateFlow(content));
+        }
+
         return errors;
     }
 
@@ -73,6 +79,46 @@ public class RuleContentValidator {
      */
     public boolean hasSchema(String ruleType) {
         return REQUIRED_FIELDS.containsKey(ruleType);
+    }
+
+    /**
+     * Validates flow-specific rules: must have START shape, no orphan shapes.
+     */
+    private List<String> validateFlow(JsonNode content) {
+        List<String> errors = new ArrayList<>();
+        JsonNode shapes = content.get("shapes");
+        JsonNode connectors = content.get("connectors");
+
+        if (shapes == null || !shapes.isArray()) return errors;
+
+        // Check for START shape
+        boolean hasStart = false;
+        Set<String> shapeIds = new HashSet<>();
+        for (JsonNode shape : shapes) {
+            String type = shape.has("type") ? shape.get("type").asText() : "";
+            String id = shape.has("id") ? shape.get("id").asText() : "";
+            if ("START".equalsIgnoreCase(type)) hasStart = true;
+            if (!id.isEmpty()) shapeIds.add(id);
+        }
+        if (!hasStart) {
+            errors.add("Flow must have at least one START shape");
+        }
+
+        // Check for orphan shapes (not connected to any connector)
+        if (connectors != null && connectors.isArray() && shapeIds.size() > 1) {
+            Set<String> connectedIds = new HashSet<>();
+            for (JsonNode conn : connectors) {
+                if (conn.has("from")) connectedIds.add(conn.get("from").asText());
+                if (conn.has("to")) connectedIds.add(conn.get("to").asText());
+            }
+            for (String id : shapeIds) {
+                if (!connectedIds.contains(id)) {
+                    errors.add("Shape '%s' is not connected to any connector (orphan)".formatted(id));
+                }
+            }
+        }
+
+        return errors;
     }
 
     /**

@@ -130,3 +130,41 @@ public record SimpleExpression(String function, List<String> sourceProperties) {
 - Expression type toggle (Simple/Custom)
 - Simple: function dropdown + source property list
 - Custom: SpEL editor with autocomplete
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **DecisionTable** | Expression can reference DT result as computed value source |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Property change** | Auto-recalculates when any dependsOn property changes |
+
+### Change Tracking
+- WHENEVER_USED: recalculate every time target property is read
+- WHEN_INPUTS_CHANGE: recalculate only when dependsOn properties change (more efficient)
+
+### Expression Types
+- SIMPLE: function(sourceProperties) — SUM, AVG, COUNT, MAX, MIN, CONCAT
+- CUSTOM: SpEL expression for complex calculations
+
+### Error Handling
+- Source property null → expression result null
+- Division by zero → error logged, result null
+- Circular dependency → detected at save time, rejected
+
+### Performance
+- Forward chaining: change propagates through dependency graph
+- Cached until inputs change
+
+### E2E Coverage
+- `features/cross-rule/declarative-triggers.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-expression-cross-rule.feature`

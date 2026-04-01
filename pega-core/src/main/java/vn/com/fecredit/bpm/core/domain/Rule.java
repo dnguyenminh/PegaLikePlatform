@@ -1,6 +1,8 @@
 package vn.com.fecredit.bpm.core.domain;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.TextNode;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -42,6 +44,26 @@ public class Rule {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private JsonNode content;      // JSONB payload — schema-less
+
+    private static final ObjectMapper SHARED_MAPPER = new ObjectMapper();
+
+    /**
+     * Returns content as a proper ObjectNode/ArrayNode.
+     * Handles H2 double-encoding where JSONB is stored as a string,
+     * causing Hibernate to return a TextNode wrapping the JSON string.
+     */
+    public JsonNode getContent() {
+        if (content instanceof TextNode textNode) {
+            try {
+                JsonNode parsed = SHARED_MAPPER.readTree(textNode.asText());
+                this.content = parsed;
+                return parsed;
+            } catch (Exception e) {
+                // Not valid JSON string — return as-is
+            }
+        }
+        return content;
+    }
 
     @Column(name = "tenant_id")
     private UUID tenantId;

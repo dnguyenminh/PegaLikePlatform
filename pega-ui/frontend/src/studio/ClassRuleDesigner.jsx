@@ -163,6 +163,7 @@ const ClassRuleDesigner = ({ ruleName, onClose }) => {
                             title="Save changes"
                             onClick={handleSave}
                             disabled={loading}
+                            data-testid="save-button"
                         >
                             <Save size={16} />
                             <span>{loading ? 'Saving...' : 'Save'}</span>
@@ -217,7 +218,7 @@ const ClassRuleDesigner = ({ ruleName, onClose }) => {
                         <div className="form-group-row">
                             <div className="form-group flex-2">
                                 <label>Class Name</label>
-                                <input type="text" value={classData.name} readOnly className="readonly-input" />
+                                <input type="text" value={classData.name} readOnly className="readonly-input" data-testid="class-name-input" />
                             </div>
                             <div className="form-group flex-1">
                                 <label>Class Usage</label>
@@ -238,6 +239,7 @@ const ClassRuleDesigner = ({ ruleName, onClose }) => {
                                     className="premium-select"
                                     value={classData.classCategory || 'Work'}
                                     onChange={(e) => setClassData({...classData, classCategory: e.target.value})}
+                                    data-testid="class-type-select"
                                 >
                                     <option value="Work">Category - Work</option>
                                     <option value="Data">Category - Data</option>
@@ -262,6 +264,7 @@ const ClassRuleDesigner = ({ ruleName, onClose }) => {
                                 onChange={(e) => setClassData({...classData, description: e.target.value})}
                                 placeholder="Provide detailed architectural guidance for this class..."
                                 rows={3}
+                                data-testid="description-input"
                             />
                         </div>
                     </div>
@@ -286,6 +289,7 @@ const ClassRuleDesigner = ({ ruleName, onClose }) => {
                                         type="text" 
                                         value={classData.directedInheritance || ''} 
                                         onChange={(e) => setClassData({...classData, directedInheritance: e.target.value})} 
+                                        data-testid="inherits-from-input"
                                     />
                                     <Search size={14} className="search-icon" />
                                 </div>
@@ -442,7 +446,7 @@ const ClassRuleDesigner = ({ ruleName, onClose }) => {
     );
 
     return (
-        <div className="class-designer-container">
+        <div className="class-designer-container" data-testid="class-designer-form">
             <RuleHeader />
             <main className="designer-main-content">
                 {activeTab === 'GENERAL' && <GeneralTab />}

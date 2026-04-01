@@ -128,3 +128,35 @@ CREATE TABLE assignments (
     completed_at TIMESTAMPTZ
 );
 ```
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **FlowAction** | Action buttons for user interaction |
+| **Section/Harness** | Form view for assignment work |
+| **SLA** | Deadline tracking attached to assignment |
+| **Router** | Work distribution (Worklist/Workbasket/SkillBased/RoundRobin) |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Flow** (AssignmentShape) | Assignment created when flow reaches AssignmentShape |
+| **Worklist/Workbasket** | Work queue for operator claim/release |
+
+### Assignment Actions
+- Claim: operator takes from queue to personal worklist
+- Release: return to queue
+- Delegate: transfer to another operator
+- Complete: finish work, advance flow
+
+### E2E Coverage
+- `features/case/assignment-routing.feature`
+- `features/case/assignment-actions.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-assignment-cross-rule.feature`

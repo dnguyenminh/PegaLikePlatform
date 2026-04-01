@@ -23,7 +23,7 @@ import static org.mockito.Mockito.when;
  */
 class DirectedInheritanceFallbackPropertyTest {
 
-    private static final List<RuleStatus> RESOLVABLE = List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN);
+    private static final List<RuleStatus> RESOLVABLE = List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN, RuleStatus.DRAFT);
     private static final String CLASS_RULE_TYPE = "Rule-Obj-Class";
     private static final ObjectMapper MAPPER = new ObjectMapper();
 

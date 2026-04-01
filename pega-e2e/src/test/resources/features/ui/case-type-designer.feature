@@ -7,7 +7,7 @@ Tính năng: Case Type Designer UI
 
   Bối cảnh:
     Cho tôi đã đăng nhập với tài khoản "admin" và mật khẩu "password123"
-    Và tôi đang ở trang Case Type Designer
+    Và tôi đang ở "Case Type" Designer
 
   Tình huống: Hiển thị Case Type Designer page
     Thì tôi thấy giao diện Case Type Designer

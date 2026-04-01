@@ -24,9 +24,9 @@ import java.util.List;
 /**
  * Spring Security — 3 ordered filter chains for Dual Portal Architecture.
  *
- * Chain 1 (@Order 1): Studio portal + Studio APIs → requires PORTAL_STUDIO authority
- * Chain 2 (@Order 2): Operator portal + Operator APIs → requires PORTAL_OPERATOR authority
- * Chain 3 (@Order 3): Public endpoints + shared authenticated endpoints
+ * Chain 1 (@Order 1): Studio portal UI → requires PORTAL_STUDIO authority
+ * Chain 2 (@Order 2): Operator portal UI → requires PORTAL_OPERATOR authority
+ * Chain 3 (@Order 3): All API endpoints + public endpoints → authenticated (any portal)
  */
 @Configuration
 @Profile("!test")
@@ -40,23 +40,13 @@ public class SecurityConfig {
         this.jwtTokenProvider = jwtTokenProvider;
     }
 
-    // ── Chain 1: Studio Portal ─────────────────────────────────────────────
+    // ── Chain 1: Studio Portal UI ──────────────────────────────────────────
 
-    /**
-     * Secures Dev Studio portal and all Studio-specific APIs.
-     * Requires PORTAL_STUDIO authority — OPERATOR users get 403.
-     */
     @Bean
     @Order(1)
     public SecurityFilterChain studioFilterChain(HttpSecurity http) throws Exception {
         http
-            .securityMatcher(
-                "/studio/**",
-                "/api/rules/**",
-                "/api/flows/**",
-                "/api/data/classes/**",
-                "/api/connectors/**"
-            )
+            .securityMatcher("/studio/**")
             .csrf(AbstractHttpConfigurer::disable)
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -70,22 +60,13 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // ── Chain 2: Operator Portal ───────────────────────────────────────────
+    // ── Chain 2: Operator Portal UI ────────────────────────────────────────
 
-    /**
-     * Secures Operator portal and all Operator-specific APIs.
-     * Requires PORTAL_OPERATOR authority — STUDIO users get 403.
-     */
     @Bean
     @Order(2)
     public SecurityFilterChain operatorFilterChain(HttpSecurity http) throws Exception {
         http
-            .securityMatcher(
-                "/portal/**",
-                "/api/cases/**",
-                "/api/worklist/**",
-                "/api/assignments/**"
-            )
+            .securityMatcher("/portal/**")
             .csrf(AbstractHttpConfigurer::disable)
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -99,12 +80,8 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // ── Chain 3: Public + Shared Endpoints ────────────────────────────────
+    // ── Chain 3: API + Public Endpoints ───────────────────────────────────
 
-    /**
-     * Handles public endpoints (auth, static assets) and shared authenticated endpoints.
-     * Catch-all for anything not matched by chains 1 or 2.
-     */
     @Bean
     @Order(3)
     public SecurityFilterChain defaultFilterChain(HttpSecurity http) throws Exception {
@@ -116,22 +93,26 @@ public class SecurityConfig {
                 // Auth endpoints — public
                 .requestMatchers("/api/auth/**", "/api/v1/auth/**").permitAll()
                 // Swagger/OpenAPI
-                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html", "/api-docs/**").permitAll()
                 // Actuator health
-                .requestMatchers("/actuator/health", "/actuator/info").permitAll()
+                .requestMatchers("/actuator/health", "/actuator/info", "/actuator/metrics", "/actuator/prometheus").permitAll()
                 // Shell SPA static assets
                 .requestMatchers("/ui/**", "/", "/login", "/favicon.ico", "/assets/**", "/shims/**").permitAll()
                 // Module JS chunks
                 .requestMatchers("/ui/modules/**").permitAll()
-                // UI manifest — public (contains only routing metadata, no sensitive data)
+                // UI manifest — public
                 .requestMatchers("/api/ui/manifest").permitAll()
-                // All other API endpoints require authentication
+                // H2 console (dev only)
+                .requestMatchers("/h2-console/**").permitAll()
+                // All API endpoints require authentication (any portal)
                 .anyRequest().authenticated()
             )
             .addFilterBefore(
                 new JwtAuthenticationFilter(jwtTokenProvider),
                 UsernamePasswordAuthenticationFilter.class
-            );
+            )
+            // Allow H2 console frames
+            .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()));
         return http.build();
     }
 
@@ -143,6 +124,7 @@ public class SecurityConfig {
         config.setAllowedOriginPatterns(List.of(
             "http://localhost:5173",
             "http://localhost:3000",
+            "http://localhost:8080",
             "https://*.fecredit.com.vn"
         ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));

@@ -25,12 +25,21 @@ public class CommonStepDefinitions {
     public void is_an_actor_who_can_call_the_api(String actorName) {
         String baseUrl = environmentVariables.optionalProperty("restapi.baseurl")
                 .orElse("http://localhost:8080");
+        System.out.println("[E2E-DEBUG] Actor " + actorName + " using baseUrl: " + baseUrl);
         theActorCalled(actorName).can(CallAnApi.at(baseUrl));
     }
 
     @Then("the response status code should be {int}")
     public void the_response_status_code_should_be(Integer statusCode) {
-        OnStage.theActorInTheSpotlight().should(
+        // Debug: log actual response
+        var actor = OnStage.theActorInTheSpotlight();
+        try {
+            var resp = net.serenitybdd.screenplay.rest.questions.LastResponse.received().answeredBy(actor);
+            System.out.println("[E2E-DEBUG] Response status: " + resp.statusCode() + " body: " + resp.body().asString().substring(0, Math.min(200, resp.body().asString().length())));
+        } catch (Exception e) {
+            System.out.println("[E2E-DEBUG] Could not read response: " + e.getMessage());
+        }
+        actor.should(
                 seeThatResponse("Checking API response status",
                         response -> response.statusCode(statusCode))
         );

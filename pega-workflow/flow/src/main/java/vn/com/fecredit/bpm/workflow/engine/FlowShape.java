@@ -1,5 +1,8 @@
 package vn.com.fecredit.bpm.workflow.engine;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
 import java.util.List;
 import java.util.Map;
 
@@ -9,6 +12,19 @@ import java.util.Map;
  *
  * Pattern matching với switch expression để xử lý từng loại shape.
  */
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = FlowShape.StartShape.class, names = {"StartShape", "START"}),
+        @JsonSubTypes.Type(value = FlowShape.EndShape.class, names = {"EndShape", "END"}),
+        @JsonSubTypes.Type(value = FlowShape.AssignmentShape.class, names = {"AssignmentShape", "ASSIGNMENT"}),
+        @JsonSubTypes.Type(value = FlowShape.UtilityShape.class, names = {"UtilityShape", "UTILITY", "AUTOMATION"}),
+        @JsonSubTypes.Type(value = FlowShape.DecisionShape.class, names = {"DecisionShape", "DECISION"}),
+        @JsonSubTypes.Type(value = FlowShape.ForkShape.class, names = {"ForkShape", "FORK"}),
+        @JsonSubTypes.Type(value = FlowShape.JoinShape.class, names = {"JoinShape", "JOIN"}),
+        @JsonSubTypes.Type(value = FlowShape.SubProcessShape.class, names = {"SubProcessShape", "SUBPROCESS"}),
+        @JsonSubTypes.Type(value = FlowShape.NotifyShape.class, names = {"NotifyShape", "NOTIFY"}),
+        @JsonSubTypes.Type(value = FlowShape.WaitShape.class, names = {"WaitShape", "WAIT"})
+})
 public sealed interface FlowShape
         permits FlowShape.StartShape,
                 FlowShape.EndShape,

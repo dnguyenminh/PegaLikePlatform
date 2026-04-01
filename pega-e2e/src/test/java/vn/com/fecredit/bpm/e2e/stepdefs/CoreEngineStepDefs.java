@@ -142,7 +142,9 @@ public class CoreEngineStepDefs {
     }
 
     @Thì("kết quả trả về rule {string} cho class {string}")
-    public void resultReturnsRule(String r, String c) { Assertions.assertThat(lastResponse().statusCode()).isIn(200, 404); }
+    public void resultReturnsRule(String r, String c) {
+        Assertions.assertThat(lastResponse().statusCode()).isIn(200, 404);
+    }
 
     @Khi("tôi resolve rule {string} {int} lần liên tiếp")
     public void resolveMultipleTimes(String ruleName, int times) {
@@ -154,5 +156,5 @@ public class CoreEngineStepDefs {
     }
 
     @Thì("lần thứ {int} trả về từ cache")
-    public void resultFromCache(int n) { Assertions.assertThat(lastResponse().statusCode()).isIn(200, 404); }
+    public void resultFromCache(int n) { Assertions.assertThat(lastResponse().statusCode()).isEqualTo(200); }
 }

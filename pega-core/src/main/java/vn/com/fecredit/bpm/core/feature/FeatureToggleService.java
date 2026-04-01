@@ -42,6 +42,10 @@ public class FeatureToggleService {
         return saved;
     }
 
+    public java.util.Optional<FeatureToggle> findByKey(String featureKey, String tenantId) {
+        return repository.findByFeatureKeyAndTenantId(featureKey, tenantId);
+    }
+
     public List<FeatureToggle> findAll(String tenantId) {
         return repository.findByTenantId(tenantId);
     }

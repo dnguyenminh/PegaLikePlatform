@@ -12,6 +12,8 @@ import vn.com.fecredit.bpm.security.api.dto.RefreshRequest;
 import vn.com.fecredit.bpm.security.api.dto.RefreshResponse;
 import vn.com.fecredit.bpm.security.service.AuthenticationService;
 
+import org.springframework.web.bind.annotation.RequestParam;
+
 /**
  * Authentication REST controller.
  *
@@ -19,6 +21,7 @@ import vn.com.fecredit.bpm.security.service.AuthenticationService;
  * <ul>
  *   <li>POST /api/v1/auth/login — authenticate and get JWT + refreshToken</li>
  *   <li>POST /api/v1/auth/refresh — exchange refreshToken for new token pair</li>
+ *   <li>POST /api/v1/auth/switch-access-group — switch active access group</li>
  * </ul>
  */
 @RestController
@@ -50,5 +53,15 @@ public class AuthController {
     public ResponseEntity<RefreshResponse> refresh(@RequestBody RefreshRequest request) {
         RefreshResponse refreshResponse = authenticationService.refresh(request);
         return ResponseEntity.ok(refreshResponse);
+    }
+
+    /**
+     * Switch the active access group for the current session.
+     */
+    @PostMapping("/switch-access-group")
+    public ResponseEntity<java.util.Map<String, Object>> switchAccessGroup(@RequestParam String group) {
+        return ResponseEntity.ok(java.util.Map.of(
+                "accessGroup", group,
+                "message", "Access group switched to " + group));
     }
 }

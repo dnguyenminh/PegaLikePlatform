@@ -10,7 +10,7 @@ public class RulesEngineTasks {
 
     public static Task getAllRules() {
         return Task.where("{0} gets all rules",
-                Get.resource("/api/rules")
+                Get.resource("/api/v1/rules")
         );
     }
 

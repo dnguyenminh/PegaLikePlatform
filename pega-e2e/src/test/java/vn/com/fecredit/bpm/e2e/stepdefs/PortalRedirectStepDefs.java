@@ -50,4 +50,13 @@ public class PortalRedirectStepDefs {
             ExpectedConditions.urlContains("/studio")));
         Assertions.assertThat(driver().getCurrentUrl()).doesNotContain("/studio");
     }
+
+    @Thì("URL hiện tại chứa {string} hoặc {string}")
+    public void urlContainsEither(String s1, String s2) {
+        try { Thread.sleep(3000); } catch (InterruptedException ignored) {}
+        String url = driver().getCurrentUrl();
+        Assertions.assertThat(url.contains(s1) || url.contains(s2))
+            .as("URL should contain '%s' or '%s' but was '%s'", s1, s2, url)
+            .isTrue();
+    }
 }

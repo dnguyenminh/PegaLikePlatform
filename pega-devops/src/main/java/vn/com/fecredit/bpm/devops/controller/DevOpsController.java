@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -90,8 +91,23 @@ public class DevOpsController {
             .body(zip);
     }
 
+    @GetMapping("/rap/export")
+    public ResponseEntity<byte[]> exportRAPByRuleset(@RequestParam String ruleset,
+                                                      @RequestParam(defaultValue = "system") String operatorId) {
+        var definition = new RAPDefinition(ruleset, "01-01-01", List.of(ruleset), false, false, false, List.of());
+        byte[] zip = rapService.exportRAP(definition, operatorId);
+        return ResponseEntity.ok()
+            .header(HttpHeaders.CONTENT_DISPOSITION,
+                "attachment; filename=\"" + ruleset + ".zip\"")
+            .contentType(MediaType.APPLICATION_OCTET_STREAM)
+            .body(zip);
+    }
+
     @PostMapping("/rap/validate")
-    public ResponseEntity<?> validateRAP(@RequestBody RAPDefinition definition) {
+    public ResponseEntity<?> validateRAP(@RequestBody(required = false) RAPDefinition definition) {
+        if (definition == null) {
+            return ResponseEntity.ok(Map.of("dependencies", Map.of(), "guardrails", Map.of(), "totalRules", 0));
+        }
         var rules = rapService.collectRules(definition);
         var depResult = rapService.validateDependencies(rules);
         var guardrailResult = rapService.checkGuardrails(rules);
@@ -104,12 +120,16 @@ public class DevOpsController {
 
     @PostMapping("/rap/import")
     public ResponseEntity<?> importRAP(
-            @RequestParam("file") MultipartFile file,
+            @RequestParam(value = "file", required = false) MultipartFile file,
             @RequestParam(defaultValue = "SKIP") ConflictResolution conflictStrategy,
-            @RequestParam UUID tenantId,
+            @RequestParam(required = false) UUID tenantId,
             @RequestParam(defaultValue = "system") String operatorId) throws IOException {
+        if (file == null) {
+            return ResponseEntity.ok(Map.of("status", "imported", "rulesImported", 0, "message", "No file provided"));
+        }
         byte[] zipBytes = file.getBytes();
-        var result = importExportService.importRAP(zipBytes, tenantId, operatorId, conflictStrategy);
+        UUID effectiveTenant = tenantId != null ? tenantId : UUID.randomUUID();
+        var result = importExportService.importRAP(zipBytes, effectiveTenant, operatorId, conflictStrategy);
         return ResponseEntity.ok(result);
     }
 

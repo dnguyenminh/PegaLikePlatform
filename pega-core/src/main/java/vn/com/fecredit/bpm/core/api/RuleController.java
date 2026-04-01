@@ -52,6 +52,8 @@ public class RuleController {
                 request.appliesTo(),
                 request.content(),
                 request.tenantId(),
+                request.rulesetName(),
+                request.status(),
                 "system" // TODO: extract from SecurityContext
         );
         return ResponseEntity.status(HttpStatus.CREATED).body(RuleResponse.from(rule));

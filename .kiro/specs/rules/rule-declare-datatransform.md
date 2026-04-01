@@ -342,3 +342,48 @@ public record TransformAction(
 - Nested actions (indented)
 - Parameter editor
 - Test panel: input data → transform → output data
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism | Data Flow |
+|--------|-----------|-----------|
+| **DataTransform** | Nested Apply-DataTransform action | Child DT executes on same clipboard page. |
+| **When Rule** | Conditional action whenCondition | Evaluates before action executes. False → skip action. |
+
+### Inbound
+| Caller | When | Context |
+|--------|------|---------|
+| **Activity** | Apply-DataTransform step | Clipboard page as context. DT modifies properties. |
+| **FlowAction** | Pre/post processing | Runs before/after flow advance on assignment submit. |
+| **Flow** | RunDataTransformShape | Inline data transformation during flow execution. |
+| **DataPage** | Post-load transform | Enriches data after DataPage source loads. |
+| **Correspondence** | Variable preparation | Resolves template variables from case data. |
+| **Declare OnChange** | Property change action | Triggered when watched property changes value. |
+
+### Action Types
+- SET: target = source expression
+- APPEND: add item to PageList
+- REMOVE: remove property/page
+- UPDATE_PAGE: modify embedded page
+- FOR_EACH: iterate PageList, apply actions per item
+- APPLY_DATA_TRANSFORM: nested DT call
+
+### Error Handling
+- Source property not found → target set to null
+- Nested DT fails → parent DT continues (actions are independent)
+- Type mismatch → conversion attempted, error logged if fails
+
+### Performance
+- Prefer DT over Activity for data mapping (no step overhead)
+- Avoid deep nesting (max 3 levels recommended)
+
+### E2E Coverage
+- `features/cross-rule/activity-calls-rules.feature`
+- `features/cross-rule/flow-orchestration.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-datatransform-cross-rule.feature`

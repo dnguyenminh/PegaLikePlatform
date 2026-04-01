@@ -37,7 +37,7 @@ const PropertyRuleDesigner = ({ property, className, onClose, onSave }) => {
     };
 
     return (
-        <div className="class-designer-container property-designer-overlay animate-in fade-in zoom-in duration-300">
+        <div className="class-designer-container property-designer-overlay animate-in fade-in zoom-in duration-300" data-testid="property-designer-form">
             <div className="rule-header-enterprise">
                 <div className="header-main-row">
                     <div className="rule-identity">
@@ -65,7 +65,7 @@ const PropertyRuleDesigner = ({ property, className, onClose, onSave }) => {
                             <X size={16} />
                             <span>Close</span>
                         </button>
-                        <button className="enterprise-btn primary" onClick={handleSave}>
+                        <button className="enterprise-btn primary" onClick={handleSave} data-testid="save-button">
                             <Save size={16} />
                             <span>Save</span>
                         </button>
@@ -86,6 +86,7 @@ const PropertyRuleDesigner = ({ property, className, onClose, onSave }) => {
                                         value={propData.name} 
                                         onChange={(e) => setPropData({...propData, name: e.target.value})}
                                         placeholder="e.g. LoanAmount"
+                                        data-testid="property-name-input"
                                     />
                                 </div>
                                 <div className="form-group">
@@ -104,6 +105,7 @@ const PropertyRuleDesigner = ({ property, className, onClose, onSave }) => {
                                             className="premium-select"
                                             value={propData.type}
                                             onChange={(e) => setPropData({...propData, type: e.target.value})}
+                                            data-testid="property-type-select"
                                         >
                                             {types.map(t => <option key={t} value={t}>{t}</option>)}
                                         </select>

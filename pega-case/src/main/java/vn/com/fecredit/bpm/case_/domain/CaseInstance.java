@@ -1,6 +1,8 @@
 package vn.com.fecredit.bpm.case_.domain;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.TextNode;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -44,7 +46,7 @@ public class CaseInstance {
     private String workQueue;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "case_data", columnDefinition = "jsonb", nullable = false)
+    @Column(name = "case_data", nullable = false)
     private JsonNode caseData;
 
     @Column(name = "parent_case_id", length = 20)
@@ -52,7 +54,7 @@ public class CaseInstance {
 
     @Version
     @Column(name = "version_number")
-    private long versionNumber;
+    private Long versionNumber = 0L;
 
     @Column(name = "tenant_id", nullable = false)
     private UUID tenantId;
@@ -68,6 +70,8 @@ public class CaseInstance {
 
     @Column(name = "resolved_at")
     private Instant resolvedAt;
+
+    private static final ObjectMapper SHARED_MAPPER = new ObjectMapper();
 
     protected CaseInstance() {}
 
@@ -99,14 +103,23 @@ public class CaseInstance {
     public int getUrgency() { return urgency; }
     public String getAssignedTo() { return assignedTo; }
     public String getWorkQueue() { return workQueue; }
-    public JsonNode getCaseData() { return caseData; }
+    public JsonNode getCaseData() {
+        if (caseData instanceof TextNode textNode) {
+            try {
+                JsonNode parsed = SHARED_MAPPER.readTree(textNode.asText());
+                this.caseData = parsed;
+                return parsed;
+            } catch (Exception e) { /* not valid JSON — return as-is */ }
+        }
+        return caseData;
+    }
     public UUID getTenantId() { return tenantId; }
     public String getCreatedBy() { return createdBy; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public Instant getResolvedAt() { return resolvedAt; }
     public String getParentCaseId() { return parentCaseId; }
-    public long getVersionNumber() { return versionNumber; }
+    public Long getVersionNumber() { return versionNumber; }
 
     // ─── Setters (controlled mutation) ───────────────────────
 

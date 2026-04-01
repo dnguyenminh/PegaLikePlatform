@@ -7,7 +7,7 @@ Tính năng: Flow Designer UI
 
   Bối cảnh:
     Cho tôi đã đăng nhập với tài khoản "admin" và mật khẩu "password123"
-    Và tôi đang ở trang Flow Designer
+    Và tôi đang ở "Flow" Designer
 
   Tình huống: Flow Designer page hiển thị
     Thì tôi thấy giao diện Flow Designer

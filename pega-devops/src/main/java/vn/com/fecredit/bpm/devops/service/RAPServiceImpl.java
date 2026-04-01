@@ -71,27 +71,41 @@ public class RAPServiceImpl implements RAPService {
 
         for (String appName : definition.applications()) {
             var appOpt = appRepository.findByName(appName);
-            if (appOpt.isEmpty()) {
-                log.warn("Application not found: {}", appName);
-                continue;
-            }
-            var app = appOpt.get();
-
-            // Collect rules from each ruleset in the application's stack
-            if (app.getRulesets() != null) {
-                for (var ruleset : app.getRulesets()) {
-                    List<Rule> rulesetRules;
-                    if (definition.rulesetFilter().isEmpty()) {
-                        rulesetRules = ruleRepository.findByRulesetNameAndRulesetVersion(
-                            ruleset.getName(), latestVersion(ruleset));
-                    } else if (definition.rulesetFilter().contains(ruleset.getName())) {
-                        rulesetRules = ruleRepository.findByRulesetNameAndRulesetVersion(
-                            ruleset.getName(), latestVersion(ruleset));
-                    } else {
-                        continue;
+            if (appOpt.isPresent()) {
+                var app = appOpt.get();
+                // Collect rules from each ruleset in the application's stack
+                if (app.getRulesets() != null) {
+                    for (var ruleset : app.getRulesets()) {
+                        List<Rule> rulesetRules;
+                        if (definition.rulesetFilter().isEmpty()) {
+                            rulesetRules = ruleRepository.findByRulesetNameAndRulesetVersion(
+                                ruleset.getName(), latestVersion(ruleset));
+                        } else if (definition.rulesetFilter().contains(ruleset.getName())) {
+                            rulesetRules = ruleRepository.findByRulesetNameAndRulesetVersion(
+                                ruleset.getName(), latestVersion(ruleset));
+                        } else {
+                            continue;
+                        }
+                        collected.addAll(filterByDefinition(rulesetRules, definition));
                     }
-                    collected.addAll(filterByDefinition(rulesetRules, definition));
                 }
+            } else {
+                // Fallback: treat appName as "rulesetName:version" or just rulesetName
+                log.info("Application not found: {}, trying as ruleset name", appName);
+                String rsName = appName;
+                String rsVersion = null;
+                if (appName.contains(":")) {
+                    String[] parts = appName.split(":", 2);
+                    rsName = parts[0];
+                    rsVersion = parts[1].replace(".", "-");
+                }
+                List<Rule> rulesetRules;
+                if (rsVersion != null) {
+                    rulesetRules = ruleRepository.findByRulesetNameAndRulesetVersion(rsName, rsVersion);
+                } else {
+                    rulesetRules = ruleRepository.findByRulesetName(rsName);
+                }
+                collected.addAll(filterByDefinition(rulesetRules, definition));
             }
         }
 

@@ -77,3 +77,33 @@ public enum ConstraintSeverity { ERROR, WARNING, INFO }
 - Severity selector
 - Error message input
 - Dependency list
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **When Rule** | Condition evaluation — constraint passes if When Rule returns true |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Property change** | Auto-validates when target property or dependsOn properties change |
+
+### Severity Levels
+- ERROR: blocks form submission, property marked INVALID
+- WARNING: shows warning but allows submit
+- INFO: informational only
+
+### Error Handling
+- When Rule not found → constraint skipped, warning logged
+- When Rule evaluation error → constraint treated as violated (safe default)
+
+### E2E Coverage
+- `features/cross-rule/declarative-triggers.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-declare-constraint-cross-rule.feature`

@@ -7,7 +7,7 @@ Tính năng: Flow Designer — Canvas Interactions
 
   Bối cảnh:
     Cho tôi đã đăng nhập với tài khoản "admin" và mật khẩu "password123"
-    Và tôi đang ở trang Flow Designer
+    Và tôi đang ở "Flow" Designer
 
   Tình huống: Shape Palette hiển thị 3 nhóm collapsible
     Thì tôi thấy Shape Palette bên trái

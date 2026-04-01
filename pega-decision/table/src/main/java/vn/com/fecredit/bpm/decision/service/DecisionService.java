@@ -34,6 +34,16 @@ public interface DecisionService {
     Object evaluateDecisionTable(String ruleName, String className, Map<String, Object> inputs);
 
     /**
+     * Evaluate a Decision Tree rule.
+     *
+     * @param ruleName  name of the Decision Tree rule
+     * @param className class the rule applies to
+     * @param inputs    property values for branch evaluation
+     * @return evaluation result from the matched leaf node
+     */
+    Object evaluateDecisionTree(String ruleName, String className, Map<String, Object> inputs);
+
+    /**
      * Evaluate a When Rule — returns a boolean.
      * <p>
      * Parses logic string like "A AND B OR C" where AND has higher precedence than OR.

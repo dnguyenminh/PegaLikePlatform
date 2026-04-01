@@ -42,7 +42,7 @@ class RuleResolverImplTest {
 
     private RuleResolverImpl resolver;
 
-    private static final List<RuleStatus> RESOLVABLE = List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN);
+    private static final List<RuleStatus> RESOLVABLE = List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN, RuleStatus.DRAFT);
 
     @BeforeEach
     void setUp() {
@@ -311,7 +311,7 @@ class RuleResolverImplTest {
         @Test
         @DisplayName("Should ignore DRAFT and BLOCKED rules")
         void shouldIgnoreNonResolvableStatuses() {
-            // Only AVAILABLE and CHECKED_IN are passed to the query
+            // AVAILABLE, CHECKED_IN, and DRAFT are passed to the query
             when(ruleRepository.findForResolutionNoTenant(
                     "Rule-Obj-Flow", "ProcessLoan", "Work-Loan", RESOLVABLE))
                     .thenReturn(List.of());
@@ -321,7 +321,7 @@ class RuleResolverImplTest {
             // Verify the query was called with correct statuses
             verify(ruleRepository).findForResolutionNoTenant(
                     "Rule-Obj-Flow", "ProcessLoan", "Work-Loan",
-                    List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN));
+                    List.of(RuleStatus.AVAILABLE, RuleStatus.CHECKED_IN, RuleStatus.DRAFT));
         }
     }
 

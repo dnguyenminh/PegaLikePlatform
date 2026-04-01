@@ -42,12 +42,6 @@ public class UIDesignerStepDefs {
         Assertions.assertThat(driver().findElement(indicator).isDisplayed()).isTrue();
     }
 
-    @Thì("tôi thấy giao diện Flow Designer")
-    public void seeFlowDesigner() {
-        By indicator = By.xpath("//*[contains(normalize-space(),'Flow') or contains(normalize-space(),'Designer') or contains(normalize-space(),'Canvas')]");
-        longWait().until(ExpectedConditions.visibilityOfElementLocated(indicator));
-        Assertions.assertThat(driver().findElement(indicator).isDisplayed()).isTrue();
-    }
 
     @Khi("tôi truy cập trang My Worklist")
     public void navigateToWorklist() {

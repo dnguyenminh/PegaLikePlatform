@@ -88,3 +88,35 @@ public record ReportFilter(String propertyPath, ComparisonOperator operator,
 - Filter builder: property, operator, value
 - Preview with live data
 - Dashboard Designer: grid layout, widget config, chart types
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Property** | Query columns reference case/assignment properties |
+| **Class** | appliesTo determines data source table |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **DataPage** (sourceType=REPORT) | Report as data source for DataPage |
+| **Dashboard** | Widget data source |
+| **Activity** | Report execution step |
+
+### Query Modes
+- OPTIMIZED: only exposed columns (status, assigned_to, urgency) — uses indexes
+- STANDARD: JSONB properties via `case_data->>'path'` — needs GIN index
+
+### Error Handling
+- Invalid column reference → query error, empty result
+- JSONB path not found → null value in result
+
+### E2E Coverage
+- `features/cross-rule/datapage-sources.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-report-cross-rule.feature`

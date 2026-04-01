@@ -13,7 +13,7 @@ Tính năng: Mapping và Parsing — JSON, XML, CSV
     Cho có CSV content "Name,Age\nAlice,30\nBob,25"
     Khi tôi parse CSV với delimiter ","
     Thì kết quả là PageList với 2 items
-    Và item(1).Name = "Alice"
+    Và item 1 có Name = "Alice"
 
   Tình huống: Parse XML thành clipboard page
     Cho có XML content "<customer><name>Test</name></customer>"

@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import vn.com.fecredit.bpm.decision.service.DecisionService;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -40,6 +41,28 @@ public class DecisionController {
             @RequestBody DecisionTableRequest request) {
         Object result = decisionService.evaluateDecisionTable(
                 name, request.className(), request.inputs());
+        // If result is a list (ALL_HITS/WEIGHTED), expose as "results" for E2E compatibility
+        if (result instanceof List<?> list) {
+            return ResponseEntity.ok(Map.of("result", result, "results", list));
+        }
+        if (result == null) {
+            var map = new java.util.HashMap<String, Object>();
+            map.put("result", null);
+            map.put("results", List.of());
+            return ResponseEntity.ok(map);
+        }
+        return ResponseEntity.ok(Map.of("result", result));
+    }
+
+    /**
+     * POST /api/v1/decisions/tree/{name}/evaluate — Evaluate a Decision Tree.
+     */
+    @PostMapping("/tree/{name}/evaluate")
+    public ResponseEntity<Map<String, Object>> evaluateDecisionTree(
+            @PathVariable String name,
+            @RequestBody DecisionTableRequest request) {
+        Object result = decisionService.evaluateDecisionTree(
+                name, request.className(), request.inputs());
         return ResponseEntity.ok(Map.of("result", result));
     }
 
@@ -51,7 +74,7 @@ public class DecisionController {
             @PathVariable String name,
             @RequestBody WhenRuleRequest request) {
         boolean result = decisionService.evaluateWhenRule(
-                name, request.className(), request.context());
+                name, request.className(), request.effectiveContext());
         return ResponseEntity.ok(Map.of("result", result));
     }
 
@@ -103,7 +126,14 @@ public class DecisionController {
 
     public record DecisionTableRequest(String className, Map<String, Object> inputs) {}
 
-    public record WhenRuleRequest(String className, Map<String, Object> context) {}
+    public record WhenRuleRequest(String className, Map<String, Object> context, Map<String, Object> conditions) {
+        /** Merge context and conditions — E2E sends "conditions", API spec uses "context" */
+        public Map<String, Object> effectiveContext() {
+            if (context != null && !context.isEmpty()) return context;
+            if (conditions != null && !conditions.isEmpty()) return conditions;
+            return Map.of();
+        }
+    }
 
     public record ExpressionRequest(String className, Map<String, Object> context) {}
 

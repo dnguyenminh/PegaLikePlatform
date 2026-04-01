@@ -154,3 +154,31 @@ public record TestAssertion(String type, String property, Object expectedValue) 
 ## Related Properties
 - Property 15: Ruleset Lifecycle State Machine
 - Property 29: Ruleset Lifecycle State Machine — Write Blocking
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Rule** | Export/import rules in RAP packages |
+| **Ruleset** | Version management (OPEN → LOCKED → AVAILABLE) |
+| **Guardrail** | Compliance scanning on merge/import |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **CI/CD Pipeline** | Automated build/deploy |
+| **Admin Console** | Manual import/export |
+
+### Branch Ruleset
+- Shadow resolution: branch rules override base rules in branch context
+- Merge via Pull Request with guardrail scanning
+
+### E2E Coverage
+- `features/devops/rap-branch-guardrail.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-obj-devops-cross-rule.feature`

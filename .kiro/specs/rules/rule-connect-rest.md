@@ -497,3 +497,45 @@ public record ConnectorResponse(int statusCode, JsonNode responseData, Map<Strin
 
 ## Related Properties
 - Property 8: JSON Mapping Round-Trip
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **Auth Profile** | authProfileId reference — Basic, OAuth2, API Key, Certificate |
+| **Mapping** | requestMapping/responseMapping — transform clipboard ↔ HTTP |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Activity** (Connect-REST step) | Explicit connector call with input/output mapping |
+| **DataPage** (sourceType=CONNECTOR) | Data virtualization — load external data with caching |
+| **Flow** (IntegratorShape) | Inline external call during flow execution |
+
+### Resilience
+- Circuit Breaker: opens after N failures, half-open after timeout
+- Retry: exponential backoff (1s, 2s, 4s) on 500/502/503/429
+- TimeLimiter: request timeout (default 10s)
+- Fallback: return cached response or empty on circuit open
+
+### Error Handling
+- HTTP 4xx → ConnectorResponse with error details, no retry
+- HTTP 5xx → retry per config, then FAIL
+- Timeout → TimeLimiter triggers, step FAIL
+- Circuit OPEN → immediate 503, no request sent
+
+### Performance
+- Connection pooling via OkHttp/Apache HttpClient
+- Response caching when used via DataPage (RELOAD_ONCE/INTERVAL)
+
+### E2E Coverage
+- `features/cross-rule/activity-calls-rules.feature`
+- `features/cross-rule/datapage-sources.feature`
+- `features/cross-rule/integration-chain.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-connect-rest-cross-rule.feature`

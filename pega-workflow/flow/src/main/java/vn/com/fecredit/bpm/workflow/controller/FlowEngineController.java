@@ -37,8 +37,20 @@ public class FlowEngineController {
     }
 
     @GetMapping("/api/v1/flows/{id}")
-    public ResponseEntity<FlowDefinition> getFlow(@PathVariable Long id) {
-        return ResponseEntity.ok(workflowEngine.getFlowDefinition(id));
+    public ResponseEntity<?> getFlow(@PathVariable String id) {
+        // If id looks like a caseId (contains non-numeric chars), return flow instances for that case
+        try {
+            Long flowDefId = Long.parseLong(id);
+            return ResponseEntity.ok(workflowEngine.getFlowDefinition(flowDefId));
+        } catch (NumberFormatException e) {
+            // Treat as caseId — return latest flow instance
+            var instances = workflowEngine.getFlowInstances(id);
+            if (instances.isEmpty()) {
+                return ResponseEntity.ok(java.util.Map.of(
+                        "caseId", id, "status", "NO_FLOW", "currentShapeIds", java.util.List.of()));
+            }
+            return ResponseEntity.ok(instances.get(instances.size() - 1));
+        }
     }
 
     @PostMapping("/api/v1/flows/{id}/execute")
@@ -104,7 +116,71 @@ public class FlowEngineController {
     // ==================== Request DTOs ====================
 
     public record StartFlowRequest(String caseId, String operatorId) {}
+    public record CaseFlowStartRequest(String flowName, String flowRuleName, String operatorId) {
+        public String resolvedFlowName() { return flowName != null ? flowName : flowRuleName; }
+    }
+    public record CaseFlowAdvanceRequest(String action, String outcome, String operatorId, int branchIndex) {}
     public record AdvanceFlowRequest(String outcome, String operatorId) {}
     public record SuspendRequest(String reason, String operatorId) {}
     public record OperatorRequest(String operatorId) {}
+
+    // ==================== Case-Centric Flow Endpoints (E2E) ====================
+
+    /**
+     * POST /api/v1/flows/{caseId}/start — Start a flow for a case by flow name.
+     */
+    @PostMapping("/api/v1/flows/{caseId}/start")
+    public ResponseEntity<FlowInstance> startFlowForCase(
+            @PathVariable String caseId,
+            @RequestBody CaseFlowStartRequest request) {
+        String flowName = request.resolvedFlowName();
+        String operatorId = request.operatorId() != null ? request.operatorId() : "system";
+        FlowDefinition flowDef = workflowEngine.getFlowByName(flowName);
+        return ResponseEntity.ok(workflowEngine.startFlow(flowDef.getId(), caseId, operatorId));
+    }
+
+    /**
+     * GET /api/v1/flows/{caseId}/status — Get flow instances for a case.
+     * Returns the latest flow instance for the case.
+     */
+    @GetMapping("/api/v1/flows/{caseId}/status")
+    public ResponseEntity<?> getFlowStatusForCase(@PathVariable String caseId) {
+        var instances = workflowEngine.getFlowInstances(caseId);
+        if (instances.isEmpty()) {
+            return ResponseEntity.ok(java.util.Map.of(
+                    "caseId", caseId, "status", "NO_FLOW", "currentShapeIds", java.util.List.of()));
+        }
+        return ResponseEntity.ok(instances.get(instances.size() - 1));
+    }
+
+    /**
+     * POST /api/v1/flows/{caseId}/advance — Advance the latest flow for a case.
+     */
+    @PostMapping("/api/v1/flows/{caseId}/advance")
+    public ResponseEntity<?> advanceFlowForCase(
+            @PathVariable String caseId,
+            @RequestBody CaseFlowAdvanceRequest request) {
+        var instances = workflowEngine.getFlowInstances(caseId);
+        if (instances.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        FlowInstance latest = instances.get(instances.size() - 1);
+        String outcome = request.outcome() != null ? request.outcome()
+                : request.action() != null ? request.action() : "default";
+        String operatorId = request.operatorId() != null ? request.operatorId() : "system";
+        return ResponseEntity.ok(workflowEngine.advanceFlow(latest.getId(), outcome, operatorId));
+    }
+
+    /**
+     * POST /api/v1/flows/{caseId}/complete-subprocess — Complete subprocess for a case.
+     */
+    @PostMapping("/api/v1/flows/{caseId}/complete-subprocess")
+    public ResponseEntity<?> completeSubprocess(@PathVariable String caseId) {
+        var instances = workflowEngine.getFlowInstances(caseId);
+        if (instances.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        FlowInstance latest = instances.get(instances.size() - 1);
+        return ResponseEntity.ok(workflowEngine.completeFlow(latest.getId(), "system"));
+    }
 }

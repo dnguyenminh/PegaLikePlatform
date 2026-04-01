@@ -80,6 +80,7 @@ export const RuleDesignerShell = ({ ruleType, defaultPayload, renderUI }) => {
                     </div>
                     
                     <button 
+                        data-testid="save-button"
                         onClick={handleSave}
                         disabled={saveMutation.isPending}
                         style={{ backgroundColor: '#2563eb' }}

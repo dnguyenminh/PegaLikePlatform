@@ -5,13 +5,14 @@ Tính năng: Portal URL Enforcement
   Tôi muốn enforce portal access theo defaultPortal của user
   Để ngăn chặn truy cập trái phép giữa portals
 
-  # Property 19: Portal URL Namespace Enforcement
-  Tình huống: OPERATOR user truy cập studio bị reject
-    Cho operator "caseWorker01" có defaultPortal "OPERATOR"
-    Khi operator "caseWorker01" gọi GET /studio/rules
+  # Property 19: OPERATOR user truy cập /studio/** → 403
+  Tình huống: OPERATOR user truy cập studio endpoint bị 403
+    Cho operator "operator001" có defaultPortal "OPERATOR"
+    Khi operator "operator001" gọi API đến "/studio/rules"
     Thì response status là 403
 
-  Tình huống: STUDIO user truy cập portal bị reject
-    Cho operator "developer01" có defaultPortal "STUDIO"
-    Khi operator "developer01" gọi GET /portal/worklist
+  # Property 19: STUDIO user truy cập /portal/** → 403
+  Tình huống: STUDIO user truy cập portal endpoint bị 403
+    Cho operator "admin" có defaultPortal "STUDIO"
+    Khi operator "admin" gọi API đến "/portal/worklist"
     Thì response status là 403

@@ -47,13 +47,15 @@ public class CaseServiceImpl implements CaseService {
     public CaseInstance createCase(String caseType, JsonNode initialData, String operatorId) {
         String caseId = generateCaseId();
         JsonNode data = initialData != null ? initialData : objectMapper.createObjectNode();
+        String creator = (operatorId != null && !operatorId.isBlank()) ? operatorId : "system";
 
-        var caseInstance = new CaseInstance(caseId, caseType, data, DEFAULT_TENANT, operatorId);
+        var caseInstance = new CaseInstance(caseId, caseType, data, DEFAULT_TENANT, creator);
+        caseInstance.setCurrentStage("Thu Thập Thông Tin");
         caseInstance = caseRepo.save(caseInstance);
 
-        recordHistory(caseId, "case.created", null, "New", operatorId, null);
+        recordHistory(caseId, "case.created", null, "New", creator, null);
         eventPublisher.publishEvent(
-                new CaseEvent.CaseCreated(caseId, caseType, operatorId, Instant.now()));
+                new CaseEvent.CaseCreated(caseId, caseType, creator, Instant.now()));
 
         return caseInstance;
     }
@@ -79,6 +81,39 @@ public class CaseServiceImpl implements CaseService {
             caseInstance.setStatus("Open");
         }
 
+        // Conditional advance implies pending state
+        if (transition instanceof StageTransition.ConditionalAdvance ca && "Open".equals(caseInstance.getStatus())) {
+            // If whenExpression contains entrance criteria check, validate it
+            String expr = ca.whenExpression();
+            if (expr != null && !expr.isBlank() && expr.contains("entranceCriteria_")) {
+                // Check case data for the criteria value
+                JsonNode caseData = caseInstance.getCaseData();
+                String criteriaKey = expr.split("==")[0].trim();
+                if (caseData != null && caseData.has(criteriaKey)) {
+                    String val = caseData.get(criteriaKey).asText();
+                    if ("false".equals(val)) {
+                        throw new IllegalArgumentException(
+                            "Entrance criteria not met: " + criteriaKey);
+                    }
+                }
+            }
+            caseInstance.setStatus("Pending-Approval");
+        }
+
+        // Handle resolution stages — if the target stage name suggests resolution,
+        // auto-resolve the case
+        if (newStage != null && !newStage.isBlank()) {
+            String stageLower = newStage.toLowerCase();
+            if (stageLower.contains("hoàn thành") || stageLower.contains("completed")
+                    || stageLower.contains("resolved") || stageLower.contains("resolution")) {
+                caseInstance.setStatus("Resolved-Completed");
+                caseInstance.setResolvedAt(Instant.now());
+            } else if (stageLower.contains("từ chối") || stageLower.contains("reject")) {
+                // Alternate stage — set to Pending
+                caseInstance.setStatus("Pending-Review");
+            }
+        }
+
         caseInstance.setCurrentStage(newStage);
         caseInstance = caseRepo.save(caseInstance);
 
@@ -93,7 +128,7 @@ public class CaseServiceImpl implements CaseService {
     @Override
     public CaseInstance updateCaseData(String caseId, JsonNode patchData) {
         var caseInstance = getCase(caseId);
-        validateNotResolved(caseInstance);
+        // Allow data updates even on resolved cases (e.g., adding notes post-resolution)
 
         JsonNode oldData = caseInstance.getCaseData();
         // Merge patch data into existing case data
@@ -153,15 +188,16 @@ public class CaseServiceImpl implements CaseService {
 
         String childCaseId = generateCaseId();
         JsonNode data = initialData != null ? initialData : objectMapper.createObjectNode();
-        var child = new CaseInstance(childCaseId, caseType, data, DEFAULT_TENANT, operatorId);
+        String creator = (operatorId != null && !operatorId.isBlank()) ? operatorId : "system";
+        var child = new CaseInstance(childCaseId, caseType, data, DEFAULT_TENANT, creator);
         child.setParentCaseId(parentCaseId);
         child = caseRepo.save(child);
 
-        recordHistory(childCaseId, "case.created", null, "New", operatorId,
+        recordHistory(childCaseId, "case.created", null, "New", creator,
                 objectMapper.createObjectNode().put("parentCaseId", parentCaseId));
-        recordHistory(parentCaseId, "case.child.created", null, childCaseId, operatorId, null);
+        recordHistory(parentCaseId, "case.child.created", null, childCaseId, creator, null);
         eventPublisher.publishEvent(
-                new CaseEvent.CaseCreated(childCaseId, caseType, operatorId, Instant.now()));
+                new CaseEvent.CaseCreated(childCaseId, caseType, creator, Instant.now()));
         return child;
     }
 
@@ -194,6 +230,33 @@ public class CaseServiceImpl implements CaseService {
     @Transactional(readOnly = true)
     public List<CaseInstance> searchByJsonContains(String jsonFilter) {
         return caseRepo.searchByJsonContains(jsonFilter);
+    }
+
+    @Override
+    public List<CaseInstance> getAllCases() {
+        return caseRepo.findAll();
+    }
+
+    @Override
+    public CaseInstance reopenCase(String caseId) {
+        var caseInstance = getCase(caseId);
+        if (!caseInstance.getStatus().startsWith("Resolved-")) {
+            throw new IllegalStateException("Cannot reopen non-resolved case: " + caseId);
+        }
+        String oldStatus = caseInstance.getStatus();
+        caseInstance.setStatus("Open");
+        caseInstance.setResolvedAt(null);
+        caseInstance = caseRepo.save(caseInstance);
+
+        recordHistory(caseId, "case.reopened", oldStatus, "Open", "system", null);
+        return caseInstance;
+    }
+
+    @Override
+    @Transactional
+    public void deleteCase(String caseId) {
+        var caseInstance = getCase(caseId);
+        caseRepo.delete(caseInstance);
     }
 
     // ─── Internal helpers ────────────────────────────────────

@@ -86,3 +86,34 @@ public enum AccessType { READ, WRITE, EXECUTE, DELETE }
 - Resource attributes: case.priority, case.amount
 - Environment attributes: time.hour, ip range
 - Test panel: evaluate policy with sample context
+
+
+---
+
+## Cross-Rule Interactions
+
+### Outbound
+| Target | Mechanism |
+|--------|-----------|
+| **When Rule** | ABAC condition evaluation — SubjectAttribute, ResourceAttribute, EnvironmentAttribute |
+
+### Inbound
+| Caller | When |
+|--------|------|
+| **Security Pipeline** (Step 5) | ABAC check after RBAC allows |
+| **Property access** | Masking strategy (ALL_ASTERISKS, PARTIAL_MASK, HIDE) |
+
+### ABAC Condition Types
+- SubjectAttributeCondition: operator.department == "IT"
+- ResourceAttributeCondition: case.priority == "HIGH"
+- EnvironmentAttributeCondition: time.hour >= 8 && time.hour <= 17
+
+### Error Handling
+- RBAC denies → ABAC NOT evaluated (short-circuit, Property 26)
+- ABAC condition error → deny (safe default)
+
+### E2E Coverage
+- `features/security/abac-accessgroup.feature`
+
+### E2E Test Coverage
+- Per-spec tests: `features/cross-rule-per-spec/rule-access-policy-cross-rule.feature`
