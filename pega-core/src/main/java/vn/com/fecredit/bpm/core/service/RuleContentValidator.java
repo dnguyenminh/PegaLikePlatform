@@ -89,7 +89,7 @@ public class RuleContentValidator {
         JsonNode shapes = content.get("shapes");
         JsonNode connectors = content.get("connectors");
 
-        if (shapes == null || !shapes.isArray()) return errors;
+        if (shapes == null || !shapes.isArray() || shapes.isEmpty()) return errors;
 
         // Check for START shape
         boolean hasStart = false;

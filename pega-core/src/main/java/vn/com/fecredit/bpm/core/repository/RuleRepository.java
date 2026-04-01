@@ -84,6 +84,15 @@ public interface RuleRepository extends JpaRepository<Rule, UUID> {
 
     List<Rule> findByRulesetName(String rulesetName);
 
+    List<Rule> findByCheckoutBy(String checkoutBy);
+
+    @Query("SELECT r FROM Rule r WHERE r.ruleType = :ruleType AND r.name = :name " +
+            "AND r.appliesTo = :appliesTo AND r.rulesetName NOT LIKE '%:PERSONAL' " +
+            "ORDER BY r.version DESC")
+    List<Rule> findOriginals(@Param("ruleType") String ruleType,
+                             @Param("name") String name,
+                             @Param("appliesTo") String appliesTo);
+
     // --- Count versions of a rule (same ruleType + name + appliesTo) ---
 
     @Query("SELECT COUNT(r) FROM Rule r WHERE r.ruleType = :ruleType AND r.name = :name AND r.appliesTo = :appliesTo")

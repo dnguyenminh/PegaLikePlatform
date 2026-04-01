@@ -1,6 +1,7 @@
 package vn.com.fecredit.bpm.core.api;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import vn.com.fecredit.bpm.core.domain.EditMode;
 import vn.com.fecredit.bpm.core.domain.Rule;
 import vn.com.fecredit.bpm.core.domain.RuleStatus;
 
@@ -21,6 +22,7 @@ public record RuleResponse(
         UUID tenantId,
         String rulesetName,
         String rulesetVersion,
+        EditMode editMode,
         String createdBy,
         Instant createdAt,
         Instant updatedAt
@@ -38,6 +40,7 @@ public record RuleResponse(
                 rule.getTenantId(),
                 rule.getRulesetName(),
                 rule.getRulesetVersion(),
+                rule.getEditMode(),
                 rule.getCreatedBy(),
                 rule.getCreatedAt(),
                 rule.getUpdatedAt()

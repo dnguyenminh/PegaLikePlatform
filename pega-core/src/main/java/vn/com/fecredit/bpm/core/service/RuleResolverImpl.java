@@ -149,6 +149,25 @@ public class RuleResolverImpl implements RuleResolver {
 
     private Optional<Rule> resolveWithContext(ResolutionContext context, String className,
                                               String ruleName, String ruleType) {
+        // Step 0: Check Personal Ruleset of current operator (highest priority)
+        if (context.operatorId() != null) {
+            String personalRuleset = context.operatorId() + ":PERSONAL";
+            Optional<Rule> personalRule = ruleRepository.findByRuleTypeAndNameAndAppliesTo(ruleType, ruleName, className)
+                    .filter(r -> personalRuleset.equals(r.getRulesetName()));
+            if (personalRule.isEmpty()) {
+                personalRule = ruleRepository.findForResolutionNoTenant(ruleType, ruleName, className,
+                        List.of(RuleStatus.DRAFT, RuleStatus.CHECKED_IN, RuleStatus.AVAILABLE))
+                        .stream()
+                        .filter(r -> personalRuleset.equals(r.getRulesetName()))
+                        .findFirst();
+            }
+            if (personalRule.isPresent()) {
+                log.debug("Resolved rule from Personal Ruleset for operator {}: {}:{}:{}",
+                        context.operatorId(), className, ruleName, ruleType);
+                return personalRule;
+            }
+        }
+
         // Step 1: Exact match with tenant filter
         Optional<Rule> exactMatch = findBestRuleWithContext(context, className, ruleName, ruleType);
         if (exactMatch.isPresent()) {

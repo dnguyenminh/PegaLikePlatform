@@ -88,4 +88,8 @@ public class Rule {
 
     @Column(name = "checkout_at")
     private Instant checkoutAt;    // Thời điểm checkout
+
+    @Column(name = "edit_mode")
+    @Enumerated(EnumType.STRING)
+    private EditMode editMode;
 }
