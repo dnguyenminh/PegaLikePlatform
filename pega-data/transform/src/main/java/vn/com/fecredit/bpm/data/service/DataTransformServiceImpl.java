@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import vn.com.fecredit.bpm.core.command.*;
 import vn.com.fecredit.bpm.core.domain.Rule;
 import vn.com.fecredit.bpm.core.domain.RuleStatus;
 import vn.com.fecredit.bpm.core.repository.RuleRepository;
@@ -33,10 +34,13 @@ public class DataTransformServiceImpl implements DataTransformService {
 
     private final RuleRepository ruleRepository;
     private final ObjectMapper objectMapper;
+    private final RuleCommandExecutor commandExecutor;
 
-    public DataTransformServiceImpl(RuleRepository ruleRepository, ObjectMapper objectMapper) {
+    public DataTransformServiceImpl(RuleRepository ruleRepository, ObjectMapper objectMapper,
+                                     @org.springframework.lang.Nullable RuleCommandExecutor commandExecutor) {
         this.ruleRepository = ruleRepository;
         this.objectMapper = objectMapper;
+        this.commandExecutor = commandExecutor;
     }
 
     @Override
@@ -144,8 +148,19 @@ public class DataTransformServiceImpl implements DataTransformService {
     private void executeApplyDataTransform(DataTransformAction.ApplyDataTransformAction action,
                                            JsonNode sourcePage, ObjectNode target,
                                            String className, Set<String> visited, int depth) {
-        executeWithDepthTracking(action.dataTransformName(), className,
-                sourcePage, target, visited, depth + 1);
+        if (commandExecutor != null) {
+            var cmd = new InvokeDataTransformCommand(
+                    action.dataTransformName(), className, null, null);
+            var ctx = new ExecutionContext(null, null, null, target);
+            var result = commandExecutor.execute(cmd, ctx);
+            if (!result.isSuccess()) {
+                log.warn("[DT] Nested DT via Command failed: {}", action.dataTransformName());
+            }
+        } else {
+            // Fallback: direct recursive execution
+            executeWithDepthTracking(action.dataTransformName(), className,
+                    sourcePage, target, visited, depth + 1);
+        }
     }
 
     // ── Source value resolution ─────────────────────────────────────────

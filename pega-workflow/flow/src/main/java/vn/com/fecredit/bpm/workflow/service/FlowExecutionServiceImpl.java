@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.com.fecredit.bpm.core.command.*;
 import vn.com.fecredit.bpm.workflow.domain.*;
 import vn.com.fecredit.bpm.workflow.domain.FlowConnector;
 import vn.com.fecredit.bpm.workflow.domain.FlowDefinition;
@@ -34,14 +35,17 @@ public class FlowExecutionServiceImpl implements FlowExecutionService {
 
     private final FlowDefinitionResolver definitionResolver;
     private final ApplicationEventPublisher eventPublisher;
+    private final RuleCommandExecutor commandExecutor;
 
     /** In-memory store for flow instances — keyed by caseId:flowName */
     private final ConcurrentMap<String, FlowInstance> instances = new ConcurrentHashMap<>();
 
     public FlowExecutionServiceImpl(FlowDefinitionResolver definitionResolver,
-                                    ApplicationEventPublisher eventPublisher) {
+                                    ApplicationEventPublisher eventPublisher,
+                                    @org.springframework.lang.Nullable RuleCommandExecutor commandExecutor) {
         this.definitionResolver = definitionResolver;
         this.eventPublisher = eventPublisher;
+        this.commandExecutor = commandExecutor;
     }
 
     @Override
@@ -139,10 +143,20 @@ public class FlowExecutionServiceImpl implements FlowExecutionService {
         return switch (nextShape) {
             case FlowShape.EndShape end -> completeFlow(instance, end.status());
             case FlowShape.UtilityShape u -> {
+                if (commandExecutor != null) {
+                    var cmd = new InvokeActivityCommand(u.activityRef(), "@baseclass", java.util.Map.of(), false);
+                    var ctx = new ExecutionContext(instance.getCaseId(), null, null, null);
+                    commandExecutor.execute(cmd, ctx);
+                }
                 appendLog(instance, "utility.executed", u.id(), u.activityRef());
                 yield advanceFromShape(instance, flowDef, u, null);
             }
             case FlowShape.NotifyShape n -> {
+                if (commandExecutor != null) {
+                    var cmd = new InvokeCorrespondenceCommand(n.correspondenceRef(), "@baseclass", "EMAIL", java.util.Map.of());
+                    var ctx = new ExecutionContext(instance.getCaseId(), null, null, null);
+                    commandExecutor.execute(cmd, ctx);
+                }
                 appendLog(instance, "notify.sent", n.id(), n.correspondenceRef());
                 yield advanceFromShape(instance, flowDef, n, null);
             }
@@ -152,6 +166,11 @@ public class FlowExecutionServiceImpl implements FlowExecutionService {
             }
             case FlowShape.ForkShape f -> executeForkJoin(instance, flowDef, f);
             case FlowShape.SubProcessShape sp -> {
+                if (commandExecutor != null) {
+                    var cmd = new InvokeFlowCommand(sp.subFlowRef(), "@baseclass", instance.getCaseId());
+                    var ctx = new ExecutionContext(instance.getCaseId(), null, null, null);
+                    commandExecutor.execute(cmd, ctx);
+                }
                 appendLog(instance, "subprocess.started", sp.id(), sp.subFlowRef());
                 yield advanceFromShape(instance, flowDef, sp, null);
             }
