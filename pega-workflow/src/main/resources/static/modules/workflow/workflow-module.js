@@ -2213,9 +2213,9 @@ function Hr({ shapes: e, connectors: t, validationErrors: n, selectedId: r, onSe
     }
     C && N.current && D({ x: d.clientX - N.current.x, y: d.clientY - N.current.y });
   }, ae = () => {
-    A && p(null), C && (P(!1), N.current = null), b && y(null);
+    A && p(null), C && (P(!1), N.current = null);
   }, re = (d) => {
-    d.button === 1 || d.button === 0 && d.altKey ? (P(!0), N.current = { x: d.clientX - v.x, y: d.clientY - v.y }) : o == null || o(null);
+    d.button === 1 || d.button === 0 && d.altKey ? (P(!0), N.current = { x: d.clientX - v.x, y: d.clientY - v.y }) : (o == null || o(null), b && y(null));
   }, Z = ne((d) => {
     if (!d.ctrlKey && !d.metaKey) return;
     d.preventDefault();
@@ -2224,7 +2224,7 @@ function Hr({ shapes: e, connectors: t, validationErrors: n, selectedId: r, onSe
   }, [u, m]), V = (d) => {
     b ? b !== d && (f == null || f({ id: `conn_${Date.now()}`, fromShapeId: b, toShapeId: d, label: "", condition: "" }), y(null)) : y(d);
   }, W = (d) => {
-    (d.key === "Delete" || d.key === "Backspace") && r && (l == null || l(r));
+    d.key === "Escape" && b ? y(null) : (d.key === "Delete" || d.key === "Backspace") && r && (l == null || l(r));
   }, le = () => {
     const d = zr(e, t);
     i == null || i(d);

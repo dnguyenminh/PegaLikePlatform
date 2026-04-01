@@ -145,7 +145,6 @@ export default function FlowCanvas({ shapes, connectors, validationErrors, selec
   const handleMouseUp = () => {
     if (dragState) setDragState(null)
     if (isPanning) { setIsPanning(false); panStart.current = null }
-    if (connectingFrom) setConnectingFrom(null)
   }
 
   const handleCanvasMouseDown = (e) => {
@@ -154,6 +153,7 @@ export default function FlowCanvas({ shapes, connectors, validationErrors, selec
       panStart.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }
     } else {
       onSelectShape?.(null)
+      if (connectingFrom) setConnectingFrom(null)
     }
   }
 
@@ -175,7 +175,9 @@ export default function FlowCanvas({ shapes, connectors, validationErrors, selec
   }
 
   const handleKeyDown = (e) => {
-    if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+    if (e.key === 'Escape' && connectingFrom) {
+      setConnectingFrom(null)
+    } else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
       onDeleteShape?.(selectedId)
     }
   }
