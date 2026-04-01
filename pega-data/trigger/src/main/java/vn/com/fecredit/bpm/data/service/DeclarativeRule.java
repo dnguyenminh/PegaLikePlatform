@@ -28,6 +28,7 @@ public sealed interface DeclarativeRule
      * @param name           rule name
      * @param appliesTo      class this trigger applies to
      * @param triggerTiming  when to fire: BEFORE_SAVE or AFTER_SAVE
+     * @param actionType     ACTIVITY or DATA_TRANSFORM
      * @param targetActivity the activity or data-transform rule to execute
      * @param conditions     map of condition expressions that must all be true for trigger to fire
      */
@@ -35,6 +36,7 @@ public sealed interface DeclarativeRule
             String name,
             String appliesTo,
             TriggerTiming triggerTiming,
+            String actionType,
             String targetActivity,
             List<String> conditions
     ) implements DeclarativeRule {}

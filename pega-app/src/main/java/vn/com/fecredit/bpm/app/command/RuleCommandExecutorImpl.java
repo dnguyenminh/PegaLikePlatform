@@ -39,6 +39,7 @@ public class RuleCommandExecutorImpl implements RuleCommandExecutor {
     private final FlowExecutionService flowService;
     private final SLAService slaService;
     private final CorrespondenceService correspondenceService;
+    private final CommandTraceController traceController;
 
     public RuleCommandExecutorImpl(
             RuleRepository ruleRepository,
@@ -49,7 +50,8 @@ public class RuleCommandExecutorImpl implements RuleCommandExecutor {
             DataPageService dataPageService,
             FlowExecutionService flowService,
             SLAService slaService,
-            CorrespondenceService correspondenceService) {
+            CorrespondenceService correspondenceService,
+            CommandTraceController traceController) {
         this.ruleRepository = ruleRepository;
         this.activityService = activityService;
         this.dataTransformService = dataTransformService;
@@ -59,6 +61,7 @@ public class RuleCommandExecutorImpl implements RuleCommandExecutor {
         this.flowService = flowService;
         this.slaService = slaService;
         this.correspondenceService = correspondenceService;
+        this.traceController = traceController;
     }
 
     @Override
@@ -74,6 +77,7 @@ public class RuleCommandExecutorImpl implements RuleCommandExecutor {
             context.trace().add(command.getClass().getSimpleName(),
                     command.targetRuleName(), null, start, duration, "SUCCESS");
 
+            traceController.recordTrace(context.caseId(), context.trace());
             return new CommandResult.Success(result, duration);
         } catch (Exception e) {
             var duration = Duration.between(start, Instant.now());
@@ -81,6 +85,7 @@ public class RuleCommandExecutorImpl implements RuleCommandExecutor {
             context.trace().add(command.getClass().getSimpleName(),
                     command.targetRuleName(), null, start, duration, "FAIL");
 
+            traceController.recordTrace(context.caseId(), context.trace());
             log.error("[Command] Failed: {} — {}", command.targetRuleName(), e.getMessage());
             return new CommandResult.Failure(
                     "CMD-" + command.targetRuleType(), e.getMessage(),

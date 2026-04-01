@@ -2,15 +2,17 @@ package vn.com.fecredit.bpm.data.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
+import vn.com.fecredit.bpm.core.command.*;
 import vn.com.fecredit.bpm.core.domain.Rule;
 import vn.com.fecredit.bpm.core.domain.RuleStatus;
 import vn.com.fecredit.bpm.core.repository.RuleRepository;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -30,10 +32,13 @@ public class DeclarativeRuleServiceImpl implements DeclarativeRuleService {
 
     private final RuleRepository ruleRepository;
     private final ObjectMapper objectMapper;
+    private final RuleCommandExecutor commandExecutor;
 
-    public DeclarativeRuleServiceImpl(RuleRepository ruleRepository, ObjectMapper objectMapper) {
+    public DeclarativeRuleServiceImpl(RuleRepository ruleRepository, ObjectMapper objectMapper,
+                                      @Nullable RuleCommandExecutor commandExecutor) {
         this.ruleRepository = ruleRepository;
         this.objectMapper = objectMapper;
+        this.commandExecutor = commandExecutor;
     }
 
     // ── OnChange: compare old vs new JsonNode to detect changed properties ──
@@ -66,8 +71,40 @@ public class DeclarativeRuleServiceImpl implements DeclarativeRuleService {
             if (triggerRule.triggerTiming() == timing && evaluateConditions(triggerRule.conditions(), entityData)) {
                 log.info("Trigger fired: {} [class={}, timing={}, activity={}]",
                         triggerRule.name(), className, timing, triggerRule.targetActivity());
-                // Activity execution is delegated to the workflow engine;
-                // this service only evaluates which triggers should fire.
+                dispatchTriggerAction(triggerRule, className, entityData);
+            }
+        }
+    }
+
+    private void dispatchTriggerAction(DeclarativeRule.TriggerRule trigger, String className, JsonNode entityData) {
+        String actionType = trigger.actionType();
+        String actionRule = trigger.targetActivity();
+        if (actionRule.isEmpty()) return;
+
+        ObjectNode clipboard = entityData instanceof ObjectNode on ? on
+                : objectMapper.createObjectNode().set("data", entityData);
+        var ctx = new ExecutionContext(null, null, null, clipboard);
+
+        if ("DATA_TRANSFORM".equalsIgnoreCase(actionType)) {
+            if (commandExecutor != null) {
+                var cmd = new InvokeDataTransformCommand(actionRule, className, null, null);
+                var result = commandExecutor.execute(cmd, ctx);
+                if (!result.isSuccess()) {
+                    log.warn("[Trigger] DataTransform via Command failed: {} [trigger={}]", actionRule, trigger.name());
+                }
+            } else {
+                log.debug("[Trigger] No commandExecutor — skipping DataTransform: {}", actionRule);
+            }
+        } else {
+            // Default: treat as Activity
+            if (commandExecutor != null) {
+                var cmd = new InvokeActivityCommand(actionRule, className, Map.of(), false);
+                var result = commandExecutor.execute(cmd, ctx);
+                if (!result.isSuccess()) {
+                    log.warn("[Trigger] Activity via Command failed: {} [trigger={}]", actionRule, trigger.name());
+                }
+            } else {
+                log.debug("[Trigger] No commandExecutor — skipping Activity: {}", actionRule);
             }
         }
     }
@@ -203,10 +240,14 @@ public class DeclarativeRuleServiceImpl implements DeclarativeRuleService {
         String name = rule.getName();
         String appliesTo = rule.getAppliesTo();
         TriggerTiming timing = parseTriggerTiming(getText(content, "triggerTiming"));
+        String actionType = getText(content, "actionType");
         String targetActivity = getText(content, "targetActivity");
+        if (targetActivity.isEmpty()) {
+            targetActivity = getText(content, "actionRule");
+        }
         List<String> conditions = parseStringList(content.get("conditions"));
 
-        return new DeclarativeRule.TriggerRule(name, appliesTo, timing, targetActivity, conditions);
+        return new DeclarativeRule.TriggerRule(name, appliesTo, timing, actionType, targetActivity, conditions);
     }
 
     DeclarativeRule.OnChangeRule parseOnChangeRule(Rule rule) {

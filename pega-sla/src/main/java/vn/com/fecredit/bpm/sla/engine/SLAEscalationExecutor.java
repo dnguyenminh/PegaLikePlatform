@@ -5,7 +5,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
+import vn.com.fecredit.bpm.core.command.*;
 import vn.com.fecredit.bpm.sla.domain.SLAInstance;
 import vn.com.fecredit.bpm.sla.domain.sla.SLAAction;
 
@@ -18,6 +20,7 @@ import java.util.Map;
  * Dispatches to appropriate services: notification, reassignment, urgency change, auto-resolve.
  *
  * <p>Design spec §7: Escalation actions fire when goal/deadline/passed-deadline milestones are reached.
+ * Uses {@link RuleCommandExecutor} for Activity (RunActivity) and Correspondence (Notify) invocations.
  */
 @Component
 public class SLAEscalationExecutor {
@@ -26,11 +29,14 @@ public class SLAEscalationExecutor {
 
     private final ApplicationEventPublisher eventPublisher;
     private final ObjectMapper objectMapper;
+    @Nullable private final RuleCommandExecutor commandExecutor;
 
     public SLAEscalationExecutor(ApplicationEventPublisher eventPublisher,
-                                  ObjectMapper objectMapper) {
+                                  ObjectMapper objectMapper,
+                                  @Nullable RuleCommandExecutor commandExecutor) {
         this.eventPublisher = eventPublisher;
         this.objectMapper = objectMapper;
+        this.commandExecutor = commandExecutor;
     }
 
     /**
@@ -59,38 +65,80 @@ public class SLAEscalationExecutor {
 
     /**
      * Execute a typed SLAAction (from sealed interface).
+     * Uses RuleCommandExecutor for Activity (Escalate/Reroute/AutoResolve) and Correspondence (Notify).
      */
     public void executeAction(SLAAction action, SLAInstance instance, String milestone) {
+        String caseId = instance.getCaseId();
+        String appliesTo = "Work-" + (caseId != null ? caseId : instance.getAssignmentId());
+
         switch (action) {
             case SLAAction.NotifyAction notify -> {
                 log.info("[SLA-Escalation] NOTIFY: channel={}, template={}, recipient={} (milestone={})",
                         notify.channel(), notify.templateName(), notify.recipientId(), milestone);
-                eventPublisher.publishEvent(new SLANotificationEvent(
-                        instance.getAssignmentId().toString(), instance.getCaseId(),
-                        notify.channel(), notify.templateName(), notify.recipientId(),
-                        milestone, Instant.now()));
+                if (commandExecutor != null) {
+                    var cmd = new InvokeCorrespondenceCommand(
+                            notify.templateName(), appliesTo, notify.channel(),
+                            Map.of("recipientId", notify.recipientId(), "milestone", milestone));
+                    var ctx = new ExecutionContext(caseId, null, null, null);
+                    commandExecutor.execute(cmd, ctx);
+                } else {
+                    eventPublisher.publishEvent(new SLANotificationEvent(
+                            instance.getAssignmentId().toString(), caseId,
+                            notify.channel(), notify.templateName(), notify.recipientId(),
+                            milestone, Instant.now()));
+                }
             }
             case SLAAction.EscalateAction escalate -> {
                 log.info("[SLA-Escalation] ESCALATE: to={}, reason={} (milestone={})",
                         escalate.escalateTo(), escalate.reason(), milestone);
-                eventPublisher.publishEvent(new SLAEscalationEvent(
-                        instance.getAssignmentId().toString(), instance.getCaseId(),
-                        escalate.escalateTo(), escalate.reason(), milestone, Instant.now()));
+                if (commandExecutor != null) {
+                    var cmd = new InvokeActivityCommand(
+                            "SLA-Escalate", appliesTo,
+                            Map.of("escalateTo", escalate.escalateTo(),
+                                    "reason", escalate.reason(), "milestone", milestone),
+                            false);
+                    var ctx = new ExecutionContext(caseId, null, null, null);
+                    commandExecutor.execute(cmd, ctx);
+                } else {
+                    eventPublisher.publishEvent(new SLAEscalationEvent(
+                            instance.getAssignmentId().toString(), caseId,
+                            escalate.escalateTo(), escalate.reason(), milestone, Instant.now()));
+                }
             }
             case SLAAction.RerouteAction reroute -> {
                 log.info("[SLA-Escalation] REROUTE: target={}, strategy={} (milestone={})",
                         reroute.targetWorkbasket(), reroute.routingStrategy(), milestone);
-                eventPublisher.publishEvent(new SLARerouteEvent(
-                        instance.getAssignmentId().toString(), instance.getCaseId(),
-                        reroute.targetWorkbasket(), reroute.routingStrategy(),
-                        milestone, Instant.now()));
+                if (commandExecutor != null) {
+                    var cmd = new InvokeActivityCommand(
+                            "SLA-Reroute", appliesTo,
+                            Map.of("targetWorkbasket", reroute.targetWorkbasket(),
+                                    "routingStrategy", reroute.routingStrategy(), "milestone", milestone),
+                            false);
+                    var ctx = new ExecutionContext(caseId, null, null, null);
+                    commandExecutor.execute(cmd, ctx);
+                } else {
+                    eventPublisher.publishEvent(new SLARerouteEvent(
+                            instance.getAssignmentId().toString(), caseId,
+                            reroute.targetWorkbasket(), reroute.routingStrategy(),
+                            milestone, Instant.now()));
+                }
             }
             case SLAAction.AutoResolveAction resolve -> {
                 log.info("[SLA-Escalation] AUTO-RESOLVE: resolution={} (milestone={})",
                         resolve.resolution(), milestone);
-                eventPublisher.publishEvent(new SLAAutoResolveEvent(
-                        instance.getAssignmentId().toString(), instance.getCaseId(),
-                        resolve.resolution(), resolve.comment(), milestone, Instant.now()));
+                if (commandExecutor != null) {
+                    var cmd = new InvokeActivityCommand(
+                            "SLA-AutoResolve", appliesTo,
+                            Map.of("resolution", resolve.resolution(),
+                                    "comment", resolve.comment(), "milestone", milestone),
+                            false);
+                    var ctx = new ExecutionContext(caseId, null, null, null);
+                    commandExecutor.execute(cmd, ctx);
+                } else {
+                    eventPublisher.publishEvent(new SLAAutoResolveEvent(
+                            instance.getAssignmentId().toString(), caseId,
+                            resolve.resolution(), resolve.comment(), milestone, Instant.now()));
+                }
             }
         }
     }
