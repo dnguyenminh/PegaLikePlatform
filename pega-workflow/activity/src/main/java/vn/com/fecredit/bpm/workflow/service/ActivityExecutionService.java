@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import vn.com.fecredit.bpm.core.command.*;
 import vn.com.fecredit.bpm.workflow.domain.ActivityDefinition;
 import vn.com.fecredit.bpm.workflow.domain.ActivityDefinition.ActivityMethod;
 import vn.com.fecredit.bpm.workflow.domain.ActivityDefinition.ActivityStep;
@@ -41,14 +42,17 @@ public class ActivityExecutionService {
 
     private final ApplicationEventPublisher eventPublisher;
     private final ObjectMapper objectMapper;
+    private final RuleCommandExecutor commandExecutor;
 
     /** Registered activity definitions — in production loaded from Rule Resolution */
     private final Map<String, ActivityDefinition> activityRegistry = new LinkedHashMap<>();
 
     public ActivityExecutionService(ApplicationEventPublisher eventPublisher,
-                                     ObjectMapper objectMapper) {
+                                     ObjectMapper objectMapper,
+                                     @org.springframework.lang.Nullable RuleCommandExecutor commandExecutor) {
         this.eventPublisher = eventPublisher;
         this.objectMapper = objectMapper;
+        this.commandExecutor = commandExecutor;
     }
 
     /**
@@ -115,7 +119,7 @@ public class ActivityExecutionService {
 
             // Execute the method
             try {
-                executeMethod(step.method(), context, depth);
+                executeMethod(step.method(), context, depth, definition);
                 log.debug("[Activity] Step {} completed: {}", step.stepNumber(), step.description());
             } catch (Exception e) {
                 context.setLastStatus("Fail");
@@ -140,7 +144,8 @@ public class ActivityExecutionService {
         return new ActivityResult(true, null, context.getCaseData());
     }
 
-    private void executeMethod(ActivityMethod method, ActivityExecutionContext context, int depth) {
+    private void executeMethod(ActivityMethod method, ActivityExecutionContext context,
+                               int depth, ActivityDefinition definition) {
         switch (method) {
             case ActivityMethod.PropertySet ps -> {
                 String value = resolveExpression(ps.valueExpression(), context);
@@ -158,8 +163,18 @@ public class ActivityExecutionService {
                 context.getLocalPages().putIfAbsent(oo.pageName(), objectMapper.createObjectNode());
             }
             case ActivityMethod.ConnectRest cr -> {
-                log.debug("[Activity] Connect-REST: connector={}", cr.connectorName());
-                // In production: delegate to IntegrationService
+                if (commandExecutor != null) {
+                    var cmd = new InvokeConnectorCommand(cr.connectorName(),
+                            definition.appliesTo(), "REST", Map.of());
+                    var execCtx = new ExecutionContext(context.getCaseId(), context.getOperatorId(),
+                            null, context.getCaseData());
+                    var result = commandExecutor.execute(cmd, execCtx);
+                    if (!result.isSuccess()) {
+                        throw new RuntimeException("Connector failed: " + ((CommandResult.Failure) result).message());
+                    }
+                } else {
+                    log.debug("[Activity] Connect-REST: connector={} (no executor)", cr.connectorName());
+                }
                 context.setLastStatus("Good");
             }
             case ActivityMethod.PageNew pn -> {
@@ -169,29 +184,45 @@ public class ActivityExecutionService {
                 context.getLocalPages().remove(pr.pageName());
             }
             case ActivityMethod.CallActivity ca -> {
-                ActivityDefinition nested = activityRegistry.get(ca.activityName());
-                if (nested == null) {
-                    throw new IllegalArgumentException("Nested activity not found: " + ca.activityName());
-                }
-                // Map parameters
-                Map<String, String> nestedParams = new LinkedHashMap<>();
-                if (ca.parameterMapping() != null) {
-                    ca.parameterMapping().forEach((k, v) -> {
-                        String resolved = resolveExpression(v, context);
-                        nestedParams.put(k, resolved);
-                    });
-                }
-                var nestedContext = new ActivityExecutionContext(
-                        context.getCaseId(), context.getOperatorId(),
-                        context.getCaseData(), nestedParams);
-                ActivityResult result = executeDefinition(nested, nestedContext, depth + 1);
-                if (!result.success()) {
-                    throw new RuntimeException("Nested activity failed: " + ca.activityName());
+                if (commandExecutor != null) {
+                    Map<String, String> nestedParams = new LinkedHashMap<>();
+                    if (ca.parameterMapping() != null) {
+                        ca.parameterMapping().forEach((k, v) ->
+                                nestedParams.put(k, resolveExpression(v, context)));
+                    }
+                    var cmd = new InvokeActivityCommand(ca.activityName(),
+                            definition.appliesTo(), nestedParams, false);
+                    var execCtx = new ExecutionContext(context.getCaseId(), context.getOperatorId(),
+                            null, context.getCaseData());
+                    var result = commandExecutor.execute(cmd, execCtx);
+                    if (!result.isSuccess()) {
+                        throw new RuntimeException("Nested activity failed: " + ca.activityName());
+                    }
+                } else {
+                    // Fallback: direct execution via registry
+                    ActivityDefinition nested = activityRegistry.get(ca.activityName());
+                    if (nested == null) throw new IllegalArgumentException("Activity not found: " + ca.activityName());
+                    Map<String, String> nestedParams = new LinkedHashMap<>();
+                    if (ca.parameterMapping() != null) {
+                        ca.parameterMapping().forEach((k, v) ->
+                                nestedParams.put(k, resolveExpression(v, context)));
+                    }
+                    var nestedContext = new ActivityExecutionContext(
+                            context.getCaseId(), context.getOperatorId(), context.getCaseData(), nestedParams);
+                    ActivityResult result = executeDefinition(nested, nestedContext, depth + 1);
+                    if (!result.success()) throw new RuntimeException("Nested activity failed: " + ca.activityName());
                 }
             }
             case ActivityMethod.ApplyDataTransform adt -> {
-                log.debug("[Activity] Apply-DataTransform: {}", adt.transformName());
-                // In production: delegate to DataTransformService
+                if (commandExecutor != null) {
+                    var cmd = new InvokeDataTransformCommand(adt.transformName(),
+                            definition.appliesTo(), null, null);
+                    var execCtx = new ExecutionContext(context.getCaseId(), context.getOperatorId(),
+                            null, context.getCaseData());
+                    commandExecutor.execute(cmd, execCtx);
+                } else {
+                    log.debug("[Activity] Apply-DataTransform: {} (no executor)", adt.transformName());
+                }
                 context.setLastStatus("Good");
             }
             case ActivityMethod.PublishEvent pe -> {
