@@ -35,7 +35,7 @@ public class DeclarativeRuleServiceImpl implements DeclarativeRuleService {
     private final RuleCommandExecutor commandExecutor;
 
     public DeclarativeRuleServiceImpl(RuleRepository ruleRepository, ObjectMapper objectMapper,
-                                      @Nullable RuleCommandExecutor commandExecutor) {
+                                      @Nullable @org.springframework.context.annotation.Lazy RuleCommandExecutor commandExecutor) {
         this.ruleRepository = ruleRepository;
         this.objectMapper = objectMapper;
         this.commandExecutor = commandExecutor;

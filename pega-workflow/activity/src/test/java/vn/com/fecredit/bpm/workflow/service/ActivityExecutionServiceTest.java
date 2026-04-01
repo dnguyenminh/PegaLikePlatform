@@ -35,7 +35,7 @@ class ActivityExecutionServiceTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);
         objectMapper = new ObjectMapper();
-        service = new ActivityExecutionService(eventPublisher, objectMapper);
+        service = new ActivityExecutionService(eventPublisher, objectMapper, null);
     }
 
     @Test

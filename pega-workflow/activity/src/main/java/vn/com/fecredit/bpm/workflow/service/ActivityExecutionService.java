@@ -49,7 +49,7 @@ public class ActivityExecutionService {
 
     public ActivityExecutionService(ApplicationEventPublisher eventPublisher,
                                      ObjectMapper objectMapper,
-                                     @org.springframework.lang.Nullable RuleCommandExecutor commandExecutor) {
+                                     @org.springframework.lang.Nullable @org.springframework.context.annotation.Lazy RuleCommandExecutor commandExecutor) {
         this.eventPublisher = eventPublisher;
         this.objectMapper = objectMapper;
         this.commandExecutor = commandExecutor;

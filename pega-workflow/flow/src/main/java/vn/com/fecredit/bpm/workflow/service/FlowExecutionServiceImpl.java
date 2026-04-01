@@ -42,7 +42,7 @@ public class FlowExecutionServiceImpl implements FlowExecutionService {
 
     public FlowExecutionServiceImpl(FlowDefinitionResolver definitionResolver,
                                     ApplicationEventPublisher eventPublisher,
-                                    @org.springframework.lang.Nullable RuleCommandExecutor commandExecutor) {
+                                    @org.springframework.lang.Nullable @org.springframework.context.annotation.Lazy RuleCommandExecutor commandExecutor) {
         this.definitionResolver = definitionResolver;
         this.eventPublisher = eventPublisher;
         this.commandExecutor = commandExecutor;

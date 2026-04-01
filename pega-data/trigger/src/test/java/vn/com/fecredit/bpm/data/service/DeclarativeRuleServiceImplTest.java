@@ -34,7 +34,7 @@ class DeclarativeRuleServiceImplTest {
     @BeforeEach
     void setUp() {
         objectMapper = new ObjectMapper();
-        service = new DeclarativeRuleServiceImpl(ruleRepository, objectMapper);
+        service = new DeclarativeRuleServiceImpl(ruleRepository, objectMapper, null);
     }
 
     // ── Helper methods ──────────────────────────────────────────────────
@@ -554,7 +554,7 @@ class DeclarativeRuleServiceImplTest {
         void triggerRuleRecord() {
             var rule = new DeclarativeRule.TriggerRule(
                     "BeforeSave", "Work-Loan", TriggerTiming.BEFORE_SAVE,
-                    "ValidateData", List.of("isValid"));
+                    "ACTIVITY", "ValidateData", List.of("isValid"));
 
             assertEquals("BeforeSave", rule.name());
             assertEquals("Work-Loan", rule.appliesTo());
@@ -601,7 +601,7 @@ class DeclarativeRuleServiceImplTest {
         void sealedInterfacePermits() {
             // Verify all 3 implementations are valid DeclarativeRule instances
             DeclarativeRule trigger = new DeclarativeRule.TriggerRule(
-                    "t", "C", TriggerTiming.BEFORE_SAVE, "a", List.of());
+                    "t", "C", TriggerTiming.BEFORE_SAVE, "ACTIVITY", "a", List.of());
             DeclarativeRule onChange = new DeclarativeRule.OnChangeRule(
                     "o", "C", List.of("p"), "a");
             DeclarativeRule index = new DeclarativeRule.IndexRule(

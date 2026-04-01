@@ -37,7 +37,7 @@ public class DataTransformServiceImpl implements DataTransformService {
     private final RuleCommandExecutor commandExecutor;
 
     public DataTransformServiceImpl(RuleRepository ruleRepository, ObjectMapper objectMapper,
-                                     @org.springframework.lang.Nullable RuleCommandExecutor commandExecutor) {
+                                     @org.springframework.lang.Nullable @org.springframework.context.annotation.Lazy RuleCommandExecutor commandExecutor) {
         this.ruleRepository = ruleRepository;
         this.objectMapper = objectMapper;
         this.commandExecutor = commandExecutor;

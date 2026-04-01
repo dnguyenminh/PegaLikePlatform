@@ -34,7 +34,7 @@ class DataTransformServiceImplTest {
     @BeforeEach
     void setUp() {
         objectMapper = new ObjectMapper();
-        service = new DataTransformServiceImpl(ruleRepository, objectMapper);
+        service = new DataTransformServiceImpl(ruleRepository, objectMapper, null);
     }
 
     // ── Helper methods ──────────────────────────────────────────────────

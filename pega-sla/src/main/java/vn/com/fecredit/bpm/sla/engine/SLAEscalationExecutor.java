@@ -33,7 +33,7 @@ public class SLAEscalationExecutor {
 
     public SLAEscalationExecutor(ApplicationEventPublisher eventPublisher,
                                   ObjectMapper objectMapper,
-                                  @Nullable RuleCommandExecutor commandExecutor) {
+                                  @Nullable @org.springframework.context.annotation.Lazy RuleCommandExecutor commandExecutor) {
         this.eventPublisher = eventPublisher;
         this.objectMapper = objectMapper;
         this.commandExecutor = commandExecutor;
