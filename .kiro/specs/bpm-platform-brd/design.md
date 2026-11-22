@@ -555,13 +555,27 @@ public sealed interface FlowShape permits
 
 public enum JoinType { ALL, ANY }
 
-// Flow Connector
+// Flow Connector — per Pega '25 "Connecting shapes in a Process"
 public record FlowConnector(
     String id,
-    String fromShapeId,
-    String toShapeId,
-    String whenRule,      // Optional: condition for branching
-    String label
+    String fromShapeId,         // nullable when detached
+    String fromPort,            // port key (nullable)
+    Double fromFreeX,           // free position when detached (nullable)
+    Double fromFreeY,
+    String toShapeId,           // nullable when detached
+    String toPort,              // port key (nullable)
+    Double toFreeX,
+    Double toFreeY,
+    String conditionType,       // ALWAYS, ELSE, RESULT, WHEN, PERCENTAGE (nullable)
+    String whenRule,            // When Rule reference (nullable)
+    String result,              // return value for RESULT type (nullable)
+    String flowActionName,      // Flow Action reference for Assignment connectors (nullable)
+    Integer likelihood,         // expected % (1-100) (nullable)
+    String label,               // display label on connector arrow
+    Boolean isDefault,          // true if default/otherwise branch (nullable)
+    String auditNote,           // Rule reference for audit trail message (nullable)
+    String dataTransformName,   // Data Transform to set properties on advance (nullable)
+    List<Map<String,String>> setProperties // Explicit property=value pairs — mutually exclusive with dataTransformName (nullable)
 ) {}
 
 // Flow Definition (stored as Rule content JSONB)
@@ -2762,7 +2776,20 @@ Canvas features:
 - Zoom: Ctrl+Scroll, buttons (+/-), fit-to-screen
 - Pan: Middle mouse drag, Alt+drag
 - Snap-to-grid: 20px grid
-- Validation overlay: Red border on shapes with errors, tooltip with error message
+- Connection ports: 12 ports per shape (3 per side: top, right, bottom, left)
+  - Ports appear on hover and selection
+  - Drag from any port to create connector
+- Connectors:
+  - Clear arrowhead at target end indicating direction
+  - Both endpoints are draggable — drag to reconnect to different shape
+  - Endpoints can be detached (free-floating) — shown as dashed line
+  - Click connector to select, Delete key to remove
+  - Bezier curves with smart control points based on direction
+  - Label and FlowAction name displayed at midpoint
+- Shape resizing: drag bottom-right handle when selected
+  - Minimum size: 100×48, default: 140×56
+  - Ports reposition automatically on resize
+- Validation overlay: Red badge on shapes with errors, tooltip with error message
   - Shape without outgoing connector
   - Decision without branches
   - Disconnected shapes

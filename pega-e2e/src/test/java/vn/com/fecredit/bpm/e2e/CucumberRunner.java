@@ -13,7 +13,7 @@ import static io.cucumber.junit.platform.engine.Constants.*;
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value =
     "pretty," +
     "json:target/cucumber-reports/cucumber.json," +
-    "io.cucumber.core.plugin.SerenityReporterParallel")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME,    value = "vn.com.fecredit.bpm.e2e")
+    "net.serenitybdd.cucumber.core.plugin.SerenityReporterParallel")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "vn.com.fecredit.bpm.e2e")
 @ConfigurationParameter(key = FILTER_TAGS_PROPERTY_NAME, value = "not @skip")
 public class CucumberRunner {}

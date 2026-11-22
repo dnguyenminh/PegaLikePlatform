@@ -70,10 +70,10 @@ class FlowValidatorTest {
             var flow = new FlowDefinition(
                     List.of(
                             new FlowShape.StartShape("s", 0, 0),
-                            new FlowShape.ForkShape("f", 100, 0),
+                            new FlowShape.SplitJoinShape("f", 100, 0, FlowShape.JoinType.ALL),
                             new FlowShape.UtilityShape("u1", 200, 0, "TaskA"),
                             new FlowShape.UtilityShape("u2", 200, 100, "TaskB"),
-                            new FlowShape.JoinShape("j", 300, 0, JoinType.ALL),
+                            new FlowShape.SplitJoinShape("j", 300, 0, FlowShape.JoinType.ALL),
                             new FlowShape.EndShape("e", 400, 0, "Resolved-Completed")),
                     List.of(
                             new FlowConnector("c1", "s", "f", null, null),

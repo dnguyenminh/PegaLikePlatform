@@ -40,7 +40,7 @@ public class SecurityConfig {
         this.jwtTokenProvider = jwtTokenProvider;
     }
 
-    // ── Chain 1: Studio Portal UI ──────────────────────────────────────────
+    // ── Chain 1: Studio Portal UI (SPA routes → serve index.html, auth handled client-side) ──
 
     @Bean
     @Order(1)
@@ -51,16 +51,13 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .anyRequest().hasAuthority("PORTAL_STUDIO")
-            )
-            .addFilterBefore(
-                new JwtAuthenticationFilter(jwtTokenProvider),
-                UsernamePasswordAuthenticationFilter.class
+                // SPA routes are public — React Router handles auth redirect
+                .anyRequest().permitAll()
             );
         return http.build();
     }
 
-    // ── Chain 2: Operator Portal UI ────────────────────────────────────────
+    // ── Chain 2: Operator Portal UI (SPA routes → serve index.html, auth handled client-side) ──
 
     @Bean
     @Order(2)
@@ -71,11 +68,8 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .anyRequest().hasAuthority("PORTAL_OPERATOR")
-            )
-            .addFilterBefore(
-                new JwtAuthenticationFilter(jwtTokenProvider),
-                UsernamePasswordAuthenticationFilter.class
+                // SPA routes are public — React Router handles auth redirect
+                .anyRequest().permitAll()
             );
         return http.build();
     }

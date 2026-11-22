@@ -309,9 +309,9 @@ class FlowGraphConnectivityPropertyTest {
             case "Assignment" -> new FlowShape.AssignmentShape(id, 0, 0, "action", "router", null);
             case "Decision" -> new FlowShape.DecisionShape(id, 0, 0, "whenRule");
             case "Utility" -> new FlowShape.UtilityShape(id, 0, 0, "activityRef");
-            case "Notify" -> new FlowShape.NotifyShape(id, 0, 0, "corrRef");
+            case "Notify" -> new FlowShape.SendNotificationShape(id, 0, 0, "notifRule");
             case "Wait" -> new FlowShape.WaitShape(id, 0, 0, "condition", 60);
-            case "SubProcess" -> new FlowShape.SubProcessShape(id, 0, 0, "subFlowRef");
+            case "SubProcess" -> new FlowShape.SubprocessShape(id, 0, 0, "subFlowRef");
             default -> new FlowShape.UtilityShape(id, 0, 0, "fallback");
         };
     }

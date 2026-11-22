@@ -36,7 +36,7 @@ function validateFlow(shapes, connectors) {
   if (starts.length === 0) errors.push({ shapeId: null, message: 'Flow must have exactly 1 Start shape' })
   if (starts.length > 1) starts.forEach((s) => errors.push({ shapeId: s.id, message: 'Only 1 Start shape allowed' }))
   if (ends.length === 0) errors.push({ shapeId: null, message: 'Flow must have at least 1 End shape' })
-  const NON_CONNECTABLE = new Set(['Start', 'Annotation', 'Swimlane', 'PersistCase'])
+  const NON_CONNECTABLE = new Set(['Annotation', 'Swimlane'])
   shapes.forEach((s) => {
     if (s.type !== 'Start' && s.type !== 'Annotation' && s.type !== 'Swimlane' && !connectors.some((c) => c.toShapeId === s.id))
       errors.push({ shapeId: s.id, message: `${s.name || s.type} has no incoming connector` })
@@ -69,6 +69,7 @@ function toFlowPayload(flowName, shapes, connectors, flowActions) {
       conditionType: c.conditionType, isDefault: c.isDefault || undefined,
     })),
     ...(flowActions?.length ? { flowActions } : {}),
+    ...(flowParameters?.length ? { parameters: flowParameters } : {}),
   }
 }
 
@@ -84,6 +85,7 @@ export default function FlowDesignerPage() {
   const [shapes, setShapes] = useState([])
   const [connectors, setConnectors] = useState([])
   const [flowActions, setFlowActions] = useState([])
+  const [flowParameters, setFlowParameters] = useState([]) // Flow input/output parameters
   const [selectedId, setSelectedId] = useState(null)
   const [zoom, setZoom] = useState(1)
   const [loading, setLoading] = useState(!isNew)
@@ -111,6 +113,7 @@ export default function FlowDesignerPage() {
         setShapes(data?.shapes || [])
         setConnectors(data?.connectors || [])
         setFlowActions(data?.flowActions || [])
+        setFlowParameters(data?.parameters || [])
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
@@ -205,7 +208,9 @@ export default function FlowDesignerPage() {
           onUpdateShapes={handleUpdateShapes}
           onAddShape={handleAddShape}
           onAddConnector={handleAddConnector}
+          onUpdateConnector={handleUpdateConnector}
           onDeleteShape={handleDeleteShape}
+          onDeleteConnector={(connId) => handleDeleteShape(connId)}
           zoom={zoom}
           onZoomChange={setZoom}
         />
@@ -215,10 +220,12 @@ export default function FlowDesignerPage() {
           shapes={shapes}
           validationErrors={validationErrors}
           flowActions={flowActions}
+          flowParameters={flowParameters}
           onUpdateShape={handleUpdateShape}
           onUpdateConnector={handleUpdateConnector}
           onDeleteShape={handleDeleteShape}
           onUpdateFlowActions={setFlowActions}
+          onUpdateFlowParameters={setFlowParameters}
         />
       </div>
     </div>

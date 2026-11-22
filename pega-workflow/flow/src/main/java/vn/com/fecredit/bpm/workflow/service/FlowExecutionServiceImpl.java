@@ -151,21 +151,21 @@ public class FlowExecutionServiceImpl implements FlowExecutionService {
                 appendLog(instance, "utility.executed", u.id(), u.activityRef());
                 yield advanceFromShape(instance, flowDef, u, null);
             }
-            case FlowShape.NotifyShape n -> {
+            case FlowShape.SendNotificationShape n -> {
                 if (commandExecutor != null) {
-                    var cmd = new InvokeCorrespondenceCommand(n.correspondenceRef(), "@baseclass", "EMAIL", java.util.Map.of());
+                    var cmd = new InvokeCorrespondenceCommand(n.notificationRule(), "@baseclass", "EMAIL", java.util.Map.of());
                     var ctx = new ExecutionContext(instance.getCaseId(), null, null, null);
                     commandExecutor.execute(cmd, ctx);
                 }
-                appendLog(instance, "notify.sent", n.id(), n.correspondenceRef());
+                appendLog(instance, "notify.sent", n.id(), n.notificationRule());
                 yield advanceFromShape(instance, flowDef, n, null);
             }
             case FlowShape.DecisionShape d -> {
                 String branch = evaluateDecisionShape(instance, flowDef, d);
                 yield advanceFromShape(instance, flowDef, d, branch);
             }
-            case FlowShape.ForkShape f -> executeForkJoin(instance, flowDef, f);
-            case FlowShape.SubProcessShape sp -> {
+            case FlowShape.SplitJoinShape f -> executeSplitJoin(instance, flowDef, f);
+            case FlowShape.SubprocessShape sp -> {
                 if (commandExecutor != null) {
                     var cmd = new InvokeFlowCommand(sp.subFlowRef(), "@baseclass", instance.getCaseId());
                     var ctx = new ExecutionContext(instance.getCaseId(), null, null, null);
@@ -186,7 +186,8 @@ public class FlowExecutionServiceImpl implements FlowExecutionService {
                 yield instance;
             }
             case FlowShape.StartShape s -> advanceFromShape(instance, flowDef, s, null);
-            case FlowShape.JoinShape j -> advanceFromShape(instance, flowDef, j, null);
+            // All other shapes (41 total — automations, conversation, etc.): auto-advance
+            default -> advanceFromShape(instance, flowDef, nextShape, null);
         };
     }
 
@@ -214,22 +215,22 @@ public class FlowExecutionServiceImpl implements FlowExecutionService {
                 .orElse(null);
     }
 
-    private FlowInstance executeForkJoin(FlowInstance instance, FlowDefinition flowDef,
-                                         FlowShape.ForkShape fork) {
+    private FlowInstance executeSplitJoin(FlowInstance instance, FlowDefinition flowDef,
+                                         FlowShape.SplitJoinShape splitJoin) {
         List<FlowConnector> branches = flowDef.connectors().stream()
-                .filter(c -> c.fromShapeId().equals(fork.id()))
+                .filter(c -> c.fromShapeId().equals(splitJoin.id()))
                 .toList();
 
-        appendLog(instance, "fork.started", fork.id(), "branches=" + branches.size());
+        appendLog(instance, "splitjoin.started", splitJoin.id(), "branches=" + branches.size());
 
         // Execute branches (simplified — in production would use StructuredTaskScope)
         for (FlowConnector branch : branches) {
             appendLog(instance, "fork.branch", branch.toShapeId(), null);
         }
 
-        // Find the JoinShape that collects these branches
+        // Find the shape that collects these branches
         FlowShape joinShape = flowDef.shapes().stream()
-                .filter(s -> s instanceof FlowShape.JoinShape)
+                .filter(s -> s instanceof FlowShape.SplitJoinShape)
                 .filter(s -> flowDef.connectors().stream()
                         .anyMatch(c -> c.toShapeId().equals(s.id())))
                 .findFirst()

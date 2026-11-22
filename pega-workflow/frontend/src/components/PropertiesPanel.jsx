@@ -349,7 +349,7 @@ function ShapeFields({ shape, onChange }) {
 
 function ConnectorFields({ connector, shapes, onChange }) {
   const fromShape = shapes?.find((s) => s.id === connector.fromShapeId)
-  const isFromAssignment = fromShape?.type === 'Assignment' || fromShape?.type === 'Approval'
+  const isFromAssignment = fromShape?.type === 'Assignment' || fromShape?.type === 'Approval' || fromShape?.type === 'AssignmentService'
   const set = (key) => (val) => onChange(key, val)
 
   return (
@@ -365,8 +365,8 @@ function ConnectorFields({ connector, shapes, onChange }) {
           <Field label="Flow Action Name" hint="Name of the action button (e.g. Submit, Approve)">
             <TextInput value={connector.flowActionName} placeholder="e.g. Submit" onChange={set('flowActionName')} />
           </Field>
-          <Field label="Likelihood (%)" hint="Expected % of users choosing this path">
-            <TextInput value={connector.likelihood} placeholder="50" type="number" onChange={set('likelihood')} />
+          <Field label="Likelihood (%)" hint="Expected % of users choosing this path (1-100)">
+            <TextInput value={connector.likelihood} placeholder="100" type="number" onChange={set('likelihood')} />
           </Field>
         </div>
       )}
@@ -381,19 +381,88 @@ function ConnectorFields({ connector, shapes, onChange }) {
               { value: 'WHEN', label: 'When Rule' },
               { value: 'RESULT', label: 'Result value match' },
               { value: 'ELSE', label: 'Otherwise (else)' },
+              { value: 'PERCENTAGE', label: 'Percentage (for Decision Fork)' },
             ]} />
           </Field>
-          {(connector.conditionType === 'WHEN' || (!connector.conditionType && connector.condition)) && (
-            <Field label="When Rule">
-              <TextInput value={connector.whenRule || connector.condition} placeholder="When rule name" onChange={set('whenRule')} />
+          {connector.conditionType === 'WHEN' && (
+            <Field label="When Rule" hint="When Rule reference to evaluate at run time">
+              <TextInput value={connector.whenRule} placeholder="IsApproved" onChange={set('whenRule')} />
             </Field>
           )}
+          {connector.conditionType === 'RESULT' && (
+            <Field label="Result Value" hint="Return value to match (e.g. True, False, or property value)">
+              <TextInput value={connector.result} placeholder="True" onChange={set('result')} />
+            </Field>
+          )}
+          <Field label="Likelihood (%)" hint="Expected % — connectors evaluated in decreasing order">
+            <TextInput value={connector.likelihood} placeholder="50" type="number" onChange={set('likelihood')} />
+          </Field>
           <Field label="">
-            <Checkbox label="Default branch" checked={connector.isDefault} onChange={set('isDefault')} />
+            <Checkbox label="Default branch (otherwise)" checked={connector.isDefault} onChange={set('isDefault')} />
           </Field>
         </div>
       )}
+
+      {/* ── Common: Set Properties on advance (explicit list OR Data Transform — mutually exclusive per Pega) ── */}
+      <div style={S.section}>
+        <div style={S.sectionTitle}>📋 Set Properties on Advance</div>
+        <Field label="Method">
+          <Select value={connector.setPropertiesMode || (connector.dataTransformName ? 'DATA_TRANSFORM' : connector.setProperties?.length ? 'EXPLICIT' : '')} onChange={(v) => {
+            if (v === 'DATA_TRANSFORM') {
+              onChange('setPropertiesMode', 'DATA_TRANSFORM')
+              onChange('setProperties', null)
+            } else if (v === 'EXPLICIT') {
+              onChange('setPropertiesMode', 'EXPLICIT')
+              onChange('dataTransformName', null)
+            } else {
+              onChange('setPropertiesMode', '')
+              onChange('dataTransformName', null)
+              onChange('setProperties', null)
+            }
+          }} options={[
+            { value: '', label: '(none)' },
+            { value: 'EXPLICIT', label: 'Set properties explicitly' },
+            { value: 'DATA_TRANSFORM', label: 'Use a Data Transform' },
+          ]} />
+        </Field>
+        {connector.setPropertiesMode === 'DATA_TRANSFORM' && (
+          <Field label="Data Transform" hint="Data Transform rule to set properties when advancing">
+            <TextInput value={connector.dataTransformName} placeholder="SetApprovalData" onChange={set('dataTransformName')} />
+          </Field>
+        )}
+        {connector.setPropertiesMode === 'EXPLICIT' && (
+          <SetPropertiesList items={connector.setProperties || []} onChange={set('setProperties')} />
+        )}
+      </div>
+
+      {/* ── Audit Note ── */}
+      <Field label="Audit Note" hint="Rule reference for audit trail message">
+        <TextInput value={connector.auditNote} placeholder="AuditNote rule name" onChange={set('auditNote')} />
+      </Field>
     </>
+  )
+}
+
+// ─── Set Properties list (explicit property=value pairs on connector) ────────
+
+function SetPropertiesList({ items, onChange }) {
+  const list = items || []
+  const add = () => onChange([...list, { property: '', value: '' }])
+  const update = (idx, field, val) => onChange(list.map((p, i) => i === idx ? { ...p, [field]: val } : p))
+  const remove = (idx) => onChange(list.filter((_, i) => i !== idx))
+
+  return (
+    <div style={{ marginTop: '0.25rem' }}>
+      {list.map((p, idx) => (
+        <div key={idx} style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.25rem', alignItems: 'center' }}>
+          <input style={{ ...S.input, flex: 1, padding: '0.25rem' }} value={p.property || ''} placeholder=".Status" onChange={(e) => update(idx, 'property', e.target.value)} />
+          <span style={{ color: '#64748b', fontSize: '0.7rem' }}>=</span>
+          <input style={{ ...S.input, flex: 1, padding: '0.25rem' }} value={p.value || ''} placeholder="Approved" onChange={(e) => update(idx, 'value', e.target.value)} />
+          <button style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', fontSize: '0.7rem', padding: '0.25rem' }} onClick={() => remove(idx)}>✕</button>
+        </div>
+      ))}
+      <button style={{ background: 'none', border: '1px dashed #475569', borderRadius: '0.25rem', color: '#94a3b8', fontSize: '0.7rem', padding: '0.25rem 0.5rem', cursor: 'pointer', width: '100%' }} onClick={add}>+ Add Property</button>
+    </div>
   )
 }
 
@@ -488,9 +557,54 @@ function FlowActionsPanel({ flowActions, onUpdateFlowActions }) {
   )
 }
 
+// ─── Flow Parameters panel (input/output parameters for the flow rule) ───────
+
+function FlowParametersPanel({ parameters, onUpdate }) {
+  if (!onUpdate) return null
+  const items = parameters || []
+  const add = () => onUpdate([...items, { name: '', type: 'TEXT', direction: 'IN', required: false }])
+  const update = (idx, field, val) => onUpdate(items.map((p, i) => i === idx ? { ...p, [field]: val } : p))
+  const remove = (idx) => onUpdate(items.filter((_, i) => i !== idx))
+
+  return (
+    <div style={{ marginTop: '1rem', borderTop: '1px solid #334155', paddingTop: '0.75rem' }}>
+      <div style={{ ...S.label, marginBottom: '0.5rem' }}>📥 Flow Parameters</div>
+      {items.map((p, idx) => (
+        <div key={idx} style={{ marginBottom: '0.5rem', padding: '0.4rem', background: '#0f172a', borderRadius: '0.25rem', border: '1px solid #334155' }}>
+          <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.25rem' }}>
+            <input style={{ ...S.input, flex: 1, padding: '0.25rem' }} value={p.name || ''} placeholder="paramName" onChange={(e) => update(idx, 'name', e.target.value)} />
+            <select style={{ ...S.select, width: '30%', padding: '0.25rem' }} value={p.direction} onChange={(e) => update(idx, 'direction', e.target.value)}>
+              <option value="IN">IN</option>
+              <option value="OUT">OUT</option>
+              <option value="IN_OUT">IN/OUT</option>
+            </select>
+            <button style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', fontSize: '0.7rem' }} onClick={() => remove(idx)}>✕</button>
+          </div>
+          <div style={{ display: 'flex', gap: '0.25rem' }}>
+            <select style={{ ...S.select, flex: 1, padding: '0.25rem' }} value={p.type} onChange={(e) => update(idx, 'type', e.target.value)}>
+              <option value="TEXT">Text</option>
+              <option value="INTEGER">Integer</option>
+              <option value="DECIMAL">Decimal</option>
+              <option value="BOOLEAN">Boolean</option>
+              <option value="DATE">Date</option>
+              <option value="DATETIME">DateTime</option>
+              <option value="PAGE">Page</option>
+              <option value="PAGE_LIST">Page List</option>
+            </select>
+            <label style={{ color: '#94a3b8', fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
+              <input type="checkbox" checked={p.required || false} onChange={(e) => update(idx, 'required', e.target.checked)} /> Req
+            </label>
+          </div>
+        </div>
+      ))}
+      <button style={{ background: 'none', border: '1px dashed #475569', borderRadius: '0.25rem', color: '#94a3b8', fontSize: '0.7rem', padding: '0.3rem 0.5rem', cursor: 'pointer', width: '100%' }} onClick={add}>+ Add Parameter</button>
+    </div>
+  )
+}
+
 // ─── Main PropertiesPanel ────────────────────────────────────────────────────
 
-export default function PropertiesPanel({ shape, connector, shapes, validationErrors, flowActions, onUpdateShape, onUpdateConnector, onDeleteShape, onUpdateFlowActions }) {
+export default function PropertiesPanel({ shape, connector, shapes, validationErrors, flowActions, flowParameters, onUpdateShape, onUpdateConnector, onDeleteShape, onUpdateFlowActions, onUpdateFlowParameters }) {
   // Connector selected
   if (connector) {
     const handleChange = (field, value) => onUpdateConnector?.(connector.id, { [field]: value })
@@ -518,6 +632,7 @@ export default function PropertiesPanel({ shape, connector, shapes, validationEr
         <div style={S.title}>Properties</div>
         <p style={S.empty}>Chọn một Shape hoặc Connector trên canvas để xem thuộc tính.</p>
         <FlowActionsPanel flowActions={flowActions} onUpdateFlowActions={onUpdateFlowActions} />
+        <FlowParametersPanel parameters={flowParameters} onUpdate={onUpdateFlowParameters} />
       </div>
     )
   }

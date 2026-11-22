@@ -37,7 +37,7 @@ app:
     secret: ${JWT_SECRET:bpm-platform-fecredit-secret-key-must-be-at-least-256-bits-long-for-security}
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8081}
 
 management:
   endpoints:

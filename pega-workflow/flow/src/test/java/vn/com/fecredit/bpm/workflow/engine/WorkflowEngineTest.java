@@ -1,6 +1,7 @@
 package vn.com.fecredit.bpm.workflow.engine;
 
 import vn.com.fecredit.bpm.workflow.domain.workflow.*;
+import vn.com.fecredit.bpm.workflow.domain.FlowShape;
 import vn.com.fecredit.bpm.core.engine.event.BpmEventBus;
 import vn.com.fecredit.bpm.workflow.repository.*;
 import vn.com.fecredit.bpm.workflow.service.*;
@@ -232,42 +233,36 @@ class WorkflowEngineTest {
     // ─── FlowShape sealed interface ───────────────────────────────────────────
 
     @Test
-    @DisplayName("FlowShape.AssignmentShape — outcomes và connectors đúng")
+    @DisplayName("FlowShape.AssignmentShape — fields đúng")
     void flowShape_assignmentShape() {
         var shape = new FlowShape.AssignmentShape(
-                "assign_1", "Review Application",
-                "ReviewStep", "Worklist", "op-001",
-                "ReviewSection",
-                List.of("Approve", "Reject"),
-                java.util.Map.of("Approve", "notify_1", "Reject", "end_1"));
+                "assign_1", 100, 200,
+                "ReviewAction", "ToWorklist:op-001", "DefaultSLA");
 
-        assertThat(shape.outcomes()).containsExactly("Approve", "Reject");
-        assertThat(shape.connectors().get("Approve")).isEqualTo("notify_1");
+        assertThat(shape.id()).isEqualTo("assign_1");
+        assertThat(shape.flowAction()).isEqualTo("ReviewAction");
+        assertThat(shape.router()).isEqualTo("ToWorklist:op-001");
     }
 
     @Test
-    @DisplayName("FlowShape.DecisionShape — branches đúng")
+    @DisplayName("FlowShape.DecisionShape — whenRule đúng")
     void flowShape_decisionShape() {
         var shape = new FlowShape.DecisionShape(
-                "decision_1", "Check Amount",
-                List.of(new FlowShape.DecisionShape.DecisionBranch(
-                        "IsHighValue", "WhenRule-HighValue", "high_value_path")),
-                "default_path");
+                "decision_1", 200, 200,
+                "IsHighValue");
 
-        assertThat(shape.conditions()).hasSize(1);
-        assertThat(shape.defaultShapeId()).isEqualTo("default_path");
+        assertThat(shape.whenRule()).isEqualTo("IsHighValue");
     }
 
     @Test
-    @DisplayName("FlowShape.WaitShape — waitType TIMER đúng")
+    @DisplayName("FlowShape.WaitShape — condition và timeout đúng")
     void flowShape_waitShape() {
         var shape = new FlowShape.WaitShape(
-                "wait_1", "Wait 5 minutes",
-                FlowShape.WaitShape.WaitType.TIMER,
-                300L, null, null, null, "next_shape");
+                "wait_1", 300, 200,
+                "childCase.status == Resolved", 300);
 
-        assertThat(shape.waitType()).isEqualTo(FlowShape.WaitShape.WaitType.TIMER);
-        assertThat(shape.durationSeconds()).isEqualTo(300L);
+        assertThat(shape.waitCondition()).isEqualTo("childCase.status == Resolved");
+        assertThat(shape.timeoutMinutes()).isEqualTo(300);
     }
 
     // ─── Helpers ──────────────────────────────────────────────────────────────

@@ -27,7 +27,74 @@ Lưu blueprint của một flow (tương đương Pega Flow Rule).
 | `created_by` | String | Người tạo |
 | `updated_at` | Timestamp | Lần cập nhật cuối |
 
-### 2.2. Flow Shapes (Nodes)
+### 2.2. Flow Shapes (Nodes) — 41 shapes per Pega '25
+
+Source: Pega Platform '25 Official Documentation — "Process shapes" (updated Mar 13, 2026).
+
+All shapes are defined as records in the `FlowShape` sealed interface at
+`vn.com.fecredit.bpm.workflow.domain.FlowShape`.
+
+**General/Core (19 shapes):**
+
+| Shape | Description | Dev Studio Only |
+|-------|-------------|-----------------|
+| StartShape | Designates the start of the Process | No |
+| EndShape | Designates the end of the Process | No |
+| AssignmentShape | Creates a task in a Work Queue or Worklist | No |
+| DecisionShape | Evaluates expression to determine next step | No |
+| SubprocessShape | Calls another Process from the current Process | No |
+| AnnotationShape | Adds notes/comments without affecting execution | No |
+| SwimlaneShape | Groups shapes by organizational unit | Yes |
+| UtilityShape | Calls an activity or Automation | Yes |
+| IntegratorShape | Connects to external system synchronously | Yes |
+| SplitJoinShape | Creates parallel subprocesses that rejoin | Yes |
+| SplitForEachShape | Iterates subprocess over a page list | Yes |
+| AssignmentServiceShape | Routes assignment to external system | Yes |
+| AssignToRobotQueueShape | Routes to robotic work queue (RPA) | Yes |
+| QuestionShape | Asks single question | Yes |
+| QuestionPageShape | Asks group of related questions | Yes |
+| QuestionnaireShape | Runs a questionnaire child Case | No |
+| LoadDataPageShape | Preloads a Data Page | Yes |
+| SaveDataPageShape | Saves Case data to a Data Page | Yes |
+| RunInBackgroundShape | Runs activity asynchronously via queue processor | No |
+
+**Automation Smart Shapes (18 shapes):**
+
+| Shape | Description |
+|-------|-------------|
+| AgentShape | Runs GenAI-powered Agent Rule |
+| ApprovalShape | Routes Case for approval |
+| AttachContentShape | Attaches file/URL to Case |
+| ChangeToStageShape | Moves Case to specific Stage |
+| ChangeToNextStageShape | Moves Case to next Stage |
+| ChangeToPreviousStageShape | Moves Case to previous Stage |
+| GenAIConnectShape | Calls Generative AI Rule |
+| CreateCaseShape | Creates child or top-level Case |
+| CreatePDFShape | Creates PDF from section |
+| GenerateDocumentShape | Generates document from Case data |
+| PostToPulseShape | Posts message to Pulse stream |
+| PushNotificationShape | Sends push notification |
+| RunDataTransformShape | Calls Data Transform |
+| SearchDuplicateCasesShape | Finds similar Cases |
+| SendEmailShape | Sends email via Correspondence |
+| SendNotificationShape | Sends notification via channels |
+| UpdateCaseShape | Updates selected Case data |
+| WaitShape | Pauses until condition met or timeout |
+
+**Conversation Shapes (4 shapes):**
+
+| Shape | Description |
+|-------|-------------|
+| AskQuestionShape | Asks user a question in chatbot format |
+| SendMessageShape | Displays text message to user |
+| ConversationFlowShape | Starts another conversation process |
+| CustomEventShape | Fires custom client-side event |
+
+**Important notes:**
+- Tickets are NOT shapes — they are icons/markers on Assignment shapes
+- Automation shapes only available for Work- class processes
+- GenAI shapes require `EnableGenerativeAI` toggle
+- Conversation shapes only for conversation-type flows
 Mỗi shape là một node trong flow diagram, lưu trong JSONB `shapes`:
 
 ```java
@@ -289,25 +356,51 @@ sealed interface WaitCondition permits
 ```
 
 ### 2.3. Connectors (Edges)
-Mỗi connector nối 2 shapes, lưu trong JSONB `connectors`:
+Mỗi connector nối 2 shapes (hoặc có thể detached), lưu trong JSONB `connectors`:
 
 ```java
 record FlowConnector(
     String connectorId,
-    String fromShapeId,
-    String toShapeId,
+    String fromShapeId,         // nullable — null khi detached (free-floating)
+    String fromPort,            // port key: "top-l", "top-c", "top-r", etc. (nullable)
+    Double fromFreeX,           // free position khi detached (nullable)
+    Double fromFreeY,
+    String toShapeId,           // nullable — null khi detached
+    String toPort,              // port key (nullable)
+    Double toFreeX,
+    Double toFreeY,
+    // ── Condition & routing ──
+    String conditionType,       // ALWAYS, ELSE, RESULT, WHEN, PERCENTAGE (nullable)
+    String whenRule,            // When Rule reference khi conditionType=WHEN (nullable)
+    String result,              // return value khi conditionType=RESULT (nullable)
+    // ── Assignment connector ──
+    String flowActionName,      // Flow Action reference — cho Assignment connectors (nullable)
+    Integer likelihood,         // expected % (1-100) — thứ tự đánh giá (nullable)
+    // ── Common ──
     String label,               // nhãn hiển thị trên mũi tên
-    String whenExpression,      // điều kiện (null = default/unconditional)
-    int order                   // thứ tự đánh giá (cho Decision shapes)
+    Boolean isDefault,          // true nếu là nhánh default/otherwise (nullable)
+    String auditNote,           // Rule reference cho audit trail message (nullable)
+    String dataTransformName    // Data Transform để set properties khi advance qua connector (nullable)
 ) {}
 ```
+
+**Set Properties trên connector** (per Pega '25 "Connecting shapes in a Process"):
+- Khi advance qua connector, có thể set properties bằng 1 trong 2 cách (mutually exclusive):
+  - **Explicit**: Danh sách property=value pairs (`setProperties` field)
+  - **Data Transform**: Tham chiếu Data Transform rule (`dataTransformName` field)
+- UI hiển thị radio choice, chỉ 1 trong 2 hiện ra tại 1 thời điểm.
+- Khi có set properties, connector hiển thị Clipboard icon trên canvas.
 
 Quy tắc:
 - `StartShape` chỉ có connector đi ra, không có connector đi vào.
 - `EndShape` chỉ có connector đi vào, không có connector đi ra.
 - `DecisionShape` phải có ≥ 2 connectors đi ra, mỗi connector có `whenExpression`. Connector cuối cùng (order cao nhất) có thể để `whenExpression = null` làm nhánh `Otherwise`.
-- `SplitShape` có nhiều connectors đi ra (mỗi nhánh song song).
-- `JoinShape` có nhiều connectors đi vào (chờ các nhánh hội tụ).
+- `SplitJoinShape` có nhiều connectors đi ra (mỗi nhánh song song) và đi vào (hội tụ).
+- Mỗi shape có **12 connection ports** (3 per side: top, right, bottom, left).
+- Connector endpoints **có thể kéo thả** (drag) để chuyển từ shape này sang shape khác mà không cần xóa.
+- Connector endpoints **có thể tách rời** (detach) — hiển thị dạng dashed line khi một đầu không gắn vào shape.
+- Connector hiển thị **mũi tên rõ ràng** ở đầu target để chỉ hướng.
+- Shape **có thể thay đổi kích thước** (resize) — kéo handle ở góc dưới phải. Minimum: 100×48, default: 140×56.
 
 ## 3. Flow Execution Engine
 

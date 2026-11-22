@@ -1,6 +1,7 @@
 package vn.com.fecredit.bpm.workflow.engine;
 
 import vn.com.fecredit.bpm.workflow.domain.workflow.*;
+import vn.com.fecredit.bpm.workflow.domain.FlowShape;
 import vn.com.fecredit.bpm.core.engine.event.*;
 import vn.com.fecredit.bpm.workflow.repository.*;
 import vn.com.fecredit.bpm.workflow.service.*;
@@ -259,7 +260,7 @@ public class WorkflowEngine {
         try {
             List<FlowShape> shapes = MAPPER.readValue(flowDef.getShapesJson(), new TypeReference<>() {});
             FlowShape currentShape = shapes.stream()
-                    .filter(s -> s.shapeId().equals(currentId))
+                    .filter(s -> s.id().equals(currentId))
                     .findFirst()
                     .orElse(null);
 
@@ -269,16 +270,9 @@ public class WorkflowEngine {
             }
 
             return switch (currentShape) {
-                case FlowShape.StartShape s -> s.nextShapeId();
-                case FlowShape.AssignmentShape s -> s.connectors().getOrDefault(outcome, "end");
-                case FlowShape.UtilityShape s -> s.nextShapeId();
+                case FlowShape.AssignmentShape s -> outcome != null ? outcome : "end";
                 case FlowShape.DecisionShape s -> resolveDecision(s, outcome);
-                case FlowShape.WaitShape s -> s.nextShapeId();
-                case FlowShape.NotifyShape s -> s.nextShapeId();
-                case FlowShape.SubProcessShape s -> s.nextShapeId();
-                case FlowShape.JoinShape s -> s.nextShapeId();
-                case FlowShape.ForkShape s -> s.joinShapeId();
-                default -> "end";
+                default -> "end"; // Connector-based navigation handled by FlowExecutionServiceImpl
             };
         } catch (Exception e) {
             log.warn("Failed to resolve next shape for flow {}: {}", flowDef.getId(), e.getMessage());
@@ -287,22 +281,13 @@ public class WorkflowEngine {
     }
 
     private String findNextFromWaitShape(FlowDefinition flowDef, String shapeId) {
-        try {
-            List<FlowShape> shapes = MAPPER.readValue(flowDef.getShapesJson(), new TypeReference<>() {});
-            return shapes.stream()
-                    .filter(s -> s instanceof FlowShape.WaitShape && s.shapeId().equals(shapeId))
-                    .map(s -> ((FlowShape.WaitShape) s).nextShapeId())
-                    .findFirst()
-                    .orElse("end");
-        } catch (Exception e) { return "end"; }
+        // Navigation handled by connectors in FlowExecutionServiceImpl
+        return "end";
     }
 
     private String resolveDecision(FlowShape.DecisionShape shape, String outcome) {
-        return shape.conditions().stream()
-                .filter(b -> b.conditionName().equals(outcome))
-                .map(FlowShape.DecisionShape.DecisionBranch::nextShapeId)
-                .findFirst()
-                .orElse(shape.defaultShapeId());
+        // Decision routing handled by connectors + whenRule in FlowExecutionServiceImpl
+        return outcome != null ? outcome : "end";
     }
 
     private String resolveTicketTarget(FlowDefinition flowDef, String ticketName) {

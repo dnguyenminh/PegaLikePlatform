@@ -3,47 +3,69 @@ package vn.com.fecredit.bpm.workflow.domain;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
- * Kết nối giữa hai Shape trong Flow.
+ * Kết nối giữa hai Shape trong Flow — per Pega Platform '25 "Connecting shapes in a Process".
  *
- * <p>Connectors FROM Assignment shapes carry:
+ * <p>Connectors support draggable endpoints and detachment:
  * <ul>
- *   <li>{@code flowActionName} — reference to FlowActionDefinition</li>
- *   <li>{@code likelihood} — expected % users choose this path</li>
+ *   <li>Each endpoint can be attached to a shape port or free-floating (detached)</li>
+ *   <li>When detached, {@code fromShapeId}/{@code toShapeId} is null and free coordinates are used</li>
+ *   <li>Port keys: "top-l", "top-c", "top-r", "right-t", "right-c", "right-b",
+ *       "bottom-l", "bottom-c", "bottom-r", "left-t", "left-c", "left-b" (12 ports, 3 per side)</li>
  * </ul>
  *
- * <p>Connectors FROM Decision/other shapes carry:
+ * <p>Connectors FROM Assignment/AssignmentService shapes:
  * <ul>
- *   <li>{@code whenRule} — When Rule for conditional branching</li>
- *   <li>{@code conditionType} — ALWAYS, ELSE, RESULT, WHEN</li>
+ *   <li>{@code flowActionName} — Flow Action that displays instructions to the user</li>
+ *   <li>{@code likelihood} — expected % (1-100) users choose this path</li>
  * </ul>
  *
- * <p>All new fields are nullable for backward compatibility with existing flows.
+ * <p>Connectors FROM any other shape:
+ * <ul>
+ *   <li>{@code conditionType} — ALWAYS, ELSE, RESULT, WHEN, PERCENTAGE</li>
+ *   <li>{@code result} — return value to match when conditionType=RESULT</li>
+ *   <li>{@code whenRule} — When Rule reference when conditionType=WHEN</li>
+ *   <li>{@code likelihood} — expected % for evaluation order</li>
+ * </ul>
  *
- * @param id            unique identifier within the flow
- * @param fromShapeId   source shape ID
- * @param toShapeId     target shape ID
- * @param whenRule      When Rule reference for conditional branching (nullable)
- * @param label         display label on the connector arrow (nullable)
- * @param flowActionName reference to FlowActionDefinition name — for Assignment connectors (nullable)
- * @param likelihood    expected % (1-100) — for Assignment connectors (nullable)
- * @param conditionType ALWAYS/ELSE/RESULT/WHEN — for non-Assignment connectors (nullable)
- * @param isDefault     true if this is the default/otherwise branch (nullable)
+ * <p>Common properties on all connectors:
+ * <ul>
+ *   <li>{@code label} — display label on the connector arrow</li>
+ *   <li>{@code auditNote} — Rule reference for audit trail message</li>
+ *   <li>{@code dataTransformName} — Data Transform to set properties as work advances over this connector</li>
+ *   <li>{@code isDefault} — true if this is the default/otherwise (Else) branch</li>
+ * </ul>
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record FlowConnector(
         String id,
+        // ── Endpoint: source ──
         String fromShapeId,
+        String fromPort,
+        Double fromFreeX,
+        Double fromFreeY,
+        // ── Endpoint: target ──
         String toShapeId,
+        String toPort,
+        Double toFreeX,
+        Double toFreeY,
+        // ── Condition & routing ──
+        String conditionType,
         String whenRule,
-        String label,
-        // ── Phase 0 additions (all nullable for backward compat) ──
+        String result,
+        // ── Assignment connector ──
         String flowActionName,
         Integer likelihood,
-        String conditionType,
-        Boolean isDefault
+        // ── Common ──
+        String label,
+        Boolean isDefault,
+        String auditNote,
+        String dataTransformName,
+        // ── Set Properties (explicit list — mutually exclusive with dataTransformName) ──
+        java.util.List<java.util.Map<String, String>> setProperties
 ) {
     /** Backward-compatible constructor for existing code using 5 args */
     public FlowConnector(String id, String fromShapeId, String toShapeId, String whenRule, String label) {
-        this(id, fromShapeId, toShapeId, whenRule, label, null, null, null, null);
+        this(id, fromShapeId, null, null, null, toShapeId, null, null, null,
+                null, whenRule, null, null, null, label, null, null, null, null);
     }
 }
